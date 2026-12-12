@@ -3,7 +3,7 @@
 //
 //   live (human, mainnet):   tsx scripts/seal.ts --block 2026-W50 --cluster mainnet --keypair ~/.config/weekender/desk-mainnet.json --confirm-mainnet
 //   rehearsal (agent):       tsx scripts/seal.ts --block 2026-W49 --cluster devnet --replay
-//   compute only:            tsx scripts/seal.ts --block 2026-W50 --dry-run [--no-fetch]
+//   compute only:            tsx scripts/seal.ts --block 2026-W50 --dry-run        (fetches the inputs; --no-fetch is replay-only: add --replay for a past block)
 //
 // Mainnet needs --confirm-mainnet AND --keypair, and the key must be the registered desk (desk.json); any other key is refused.
 // A replay (a past weekend) never writes to data/calls/: rehearsals go to data/rehearsal/<cluster>-<block>/ and are labelled replay: true.

@@ -7,7 +7,10 @@ import webJson from "../data/web/weekends.json";
 import backtestJson from "../data/backtest.json";
 import ruleFreeze from "../docs/receipts/rule-freeze.json";
 import recordDevnet from "../docs/receipts/record-devnet.json";
-import { weekendFor, sundayOfBlock, isoWeekId, ymd } from "../lib/calendar.ts";
+import { weekendFor, sundayOfBlock } from "../lib/calendar.ts";
+import { checkJson } from "../lib/score.ts";
+import { loadRule } from "../lib/ruleConstants.ts";
+import type { CallJson } from "../lib/canonical.ts";
 import { DESK, deskMemos, getTx, txSigner, explorerTx, rpcFor, type Cluster } from "./chain.ts";
 import type { LiveCall, LiveItem, WebData } from "./types.ts";
 
@@ -34,20 +37,7 @@ export function rollOf(blockId: string) {
   return Math.round((s - first) / (7 * 86400e3)) + 1;
 }
 
-/** The weekend the front page is about: this coming (or current) Sunday's block until its Monday open + 1 day. */
-export function upcomingBlock(nowMs = Date.now()): string {
-  let d = new Date(nowMs);
-  for (let k = 0; k < 9; k++) {
-    const day = ymd(Math.floor(d.getTime() / 1000));
-    if (d.getUTCDay() === 0) {
-      const w = weekendFor(day);
-      if (nowMs / 1000 < w.open + 86400) return w.id;
-    }
-    d = new Date(d.getTime() + 86400e3);
-  }
-  // Sunday logic covers every case; a Monday after open+1d rolls to next Sunday inside the loop.
-  return isoWeekId(ymd(Math.floor(nowMs / 1000)));
-}
+export { upcomingBlock } from "../lib/calendar.ts";
 
 export const latestReplay = () => web.weekends.at(-1)!;
 /**
@@ -93,13 +83,16 @@ export async function liveCall(blockId: string): Promise<{ call: LiveCall | null
   try { memos = await deskMemos("mainnet"); } catch (e: any) { return { call: null, error: `mainnet RPC read failed: ${e.message}`, rpc: rpcInfo }; }
   // the first valid desk call for the block (one-seal-per-block: a later duplicate never replaces it)
   const cands = memos.filter((m) => m.parsed.kind === "call" && m.parsed.blockId === blockId).sort((a, b) => a.slot - b.slot);
-  for (const m of cands) {
+  // At most MAX_SIGNER_CHECKS candidates are signer-checked (anyone can post a wd1| memo to the desk address; only the desk's counts).
+  for (const m of cands.slice(0, 25)) {
     let tx: any = null;
     try { tx = await getTx(m.signature, "mainnet"); } catch { /* fall through to the next candidate */ }
     if (!tx || txSigner(tx) !== DESK.mainnet) continue;
     const p = m.parsed as Extract<typeof m.parsed, { kind: "call" }>;
     const w = weekendFor(sundayOfBlock(blockId));
-    const json = readJson(`data/calls/${blockId}.call.json`);
+    // The committed call JSON is used only when it hashes to the memo and reproduces its call field (the scorer's own check); else chain-only.
+    const jsonRaw = readJson(`data/calls/${blockId}.call.json`) as CallJson | null;
+    const json = jsonRaw && checkJson(p, jsonRaw).label === "verified" ? jsonRaw : null;
     const jsonItems: Record<string, any> = {};
     if (json?.items) for (const it of json.items) jsonItems[it.ticker] = it;
     const items: LiveItem[] = p.items.map((it) => ({
@@ -107,14 +100,15 @@ export async function liveCall(blockId: string): Promise<{ call: LiveCall | null
       floorBps: jsonItems[it.ticker]?.floorBps, rBps: jsonItems[it.ticker]?.rBps, sBps: jsonItems[it.ticker]?.sBps,
       restBps: jsonItems[it.ticker]?.restBps, reason: jsonItems[it.ticker]?.reason ?? null,
     }));
-    const score = readJson(`data/calls/${blockId}.score.json`);
+    const scoreRaw = readJson(`data/calls/${blockId}.score.json`);
+    const score = scoreRaw?.signature === m.signature ? scoreRaw : null; // a score file for some other signature is never shown
     const sealLagMin = Math.round((m.blockTime - w.A) / 60);
     return {
       call: {
         blockId, cluster: "mainnet", signature: m.signature, slot: m.slot, blockTime: m.blockTime, signer: DESK.mainnet,
         memo: m.memo, sha256: p.sha256, ruleHash8: p.ruleHash8, anchor: p.anchor, items,
         json: json ? "committed" : "chain-only", late: m.blockTime >= w.open,
-        cohort: m.blockTime > w.A + 60 * 60 ? "later-information" : "main", sealLagMin,
+        cohort: m.blockTime > w.A + loadRule().constants.laterInformationMin * 60 ? "later-information" : "main", sealLagMin,
         score: score?.items ? { items: score.items, scoredAtUtc: score.scoredAtUtc ?? null } : null,
       },
       error: null, rpc: rpcInfo,

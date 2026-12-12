@@ -132,3 +132,19 @@ export const FIRST_SUNDAY = "2025-06-29"; // the first Sunday after the xStocks 
 export function weekendsThrough(blockId: string): Weekend[] {
   return weekendsBetween(FIRST_SUNDAY, sundayOfBlock(blockId));
 }
+
+/**
+ * The weekend a page is about: the Sunday whose Monday open + 1 day is still in the future. A Monday (before the bell, through scoring) and
+ * Tuesday up to open + 1 day therefore still belong to the weekend that just ended; Saturday and Sunday belong to the coming one.
+ * Looks back three days so a Monday/Tuesday (and a holiday-shifted open) finds the Sunday that just passed. Pure function of its argument.
+ */
+export function upcomingBlock(nowMs: number = Date.now()): string {
+  const nowSec = nowMs / 1000;
+  for (let k = -3; k <= 8; k++) {
+    const d = new Date(nowMs + k * 86400e3);
+    if (d.getUTCDay() !== 0) continue;
+    const w = weekendFor(ymd(Math.floor(d.getTime() / 1000)));
+    if (nowSec < w.open + 86400) return w.id;
+  }
+  throw new Error("upcomingBlock: no Sunday found in the window (calendar corrupt)");
+}

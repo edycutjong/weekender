@@ -38,7 +38,15 @@ export async function ledger(): Promise<{ rows: LedgerEntry[]; errors: string[] 
   for (const cluster of ["mainnet", "devnet"] as Cluster[]) {
     try {
       const memos = await deskMemos(cluster);
-      const signers = await Promise.all(memos.map((m) => getTx(m.signature, cluster).then(txSigner).catch(() => null)));
+      // Signer lookups are bounded: desk-style memos (call/rule/record/other) always, reader memos only for the newest MAX_READER_LOOKUPS. Anyone can
+      // post memos to the desk address, so an unbounded per-memo getTransaction would be a way to make this page fail. Rows past the bound show "—".
+      const MAX_READER_LOOKUPS = 25;
+      let readers = 0;
+      const want = memos.map((m) => m.parsed.kind !== "outside" || readers++ < MAX_READER_LOOKUPS);
+      const signers: (string | null)[] = [];
+      for (let i = 0; i < memos.length; i += 8) {
+        signers.push(...(await Promise.all(memos.slice(i, i + 8).map((m, j) => want[i + j] ? getTx(m.signature, cluster).then(txSigner).catch(() => null) : Promise.resolve(null)))));
+      }
       for (const [k, m] of memos.entries()) {
         let timing: string | null = null;
         if (m.parsed.kind === "outside") {

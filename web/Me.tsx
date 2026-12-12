@@ -50,7 +50,7 @@ export default function Me({ example }: { example: string }) {
                         <td className="data">{h.balance.toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
                         <td className="data">{usd(h.valueUsd)}</td>
                         <td className="data">{h.call === "no-call" ? "NO CALL" : `${h.shat! > 0 ? "+" : h.shat! < 0 ? "−" : ""}${Math.abs(h.shat!)} bps`}</td>
-                        <td className="data">{h.loUsd === null ? (h.call === "no-call" ? "none: the desk abstains" : "none: not enough history for a band") : `${signed(h.loUsd)} … ${signed(h.hiUsd!)} (mid ${signed(h.midUsd!)})`}</td>
+                        <td className="data">{h.loUsd === null ? (h.call === "no-call" ? "none: no call (abstained or data-gated)" : "none: not enough history for a band") : `${signed(h.loUsd)} … ${signed(h.hiUsd!)} (mid ${signed(h.midUsd!)})`}</td>
                       </tr>
                     ))}</tbody>
                     <tfoot><tr><th className="txt">All</th><td /><td className="data">{usd(e.totalValueUsd)}</td><td />

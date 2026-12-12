@@ -4,6 +4,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getTx, rpcFor, type Cluster } from "../../../web/chain";
+import { Brake, clientKey } from "../../../lib/brake.ts";
+
+const brake = new Brake(30, 60_000, 300); // a page load verifies a handful of transactions; recorded copies below are not rate-limited
 
 export const dynamic = "force-dynamic";
 const SIG = /^[1-9A-HJ-NP-Za-km-z]{64,90}$/;
@@ -14,6 +17,7 @@ export async function GET(req: Request) {
   const cluster = (u.searchParams.get("cluster") ?? "mainnet") as Cluster;
   if (!SIG.test(sig) || !["mainnet", "devnet"].includes(cluster)) return Response.json({ error: "bad sig or cluster" }, { status: 400 });
   const rec = join(process.cwd(), "data/chain", `${cluster}-${sig}.json`);
+  if (!existsSync(rec) && !brake.take(clientKey(req))) return Response.json({ error: "Too many verifications this minute; wait a minute." }, { status: 429 });
   try {
     const tx = await getTx(sig, cluster);
     if (tx) return Response.json({ tx, source: `${cluster} RPC (${rpcFor(cluster).keyed ? "the server's keyed endpoint" : "public endpoint"})` }, { headers: { "cache-control": "public, s-maxage=300" } });

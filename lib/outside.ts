@@ -25,7 +25,7 @@ export function scoreOutsideSeals(block: string, rows: OutsideRow[], desk: strin
   const asRows: SealRow[] = parsed.map(({ r, p }) => ({
     signature: r.signature, signer: r.signer, slot: r.slot, blockTime: r.blockTime, failed: r.failed,
     kind: p?.kind ?? "none", blockId: p && p.kind === "outside" ? p.blockId : null,
-    accepted: !!p && p.kind === "outside" && p.blockId === block && !!r.blockTime && r.signer !== desk && checkSeal(p, r.blockTime, w, laterInformationMin).accepted,
+    accepted: !!p && p.kind === "outside" && p.blockId === block && !!r.blockTime && r.signer != null && r.signer !== desk && checkSeal(p, r.blockTime, w, laterInformationMin).accepted,
   }));
   const st = standings(asRows, desk);
   const out: OutsideScored[] = [];
