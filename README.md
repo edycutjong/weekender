@@ -79,12 +79,12 @@ CoinGecko is the engine: the weekend series does not exist anywhere else in usab
 | `/rwas/{id}?tokens=true` | issuer → Solana mint list for each xStock | [`scripts/fetch.ts:136`](scripts/fetch.ts), [`scripts/spike.ts:32`](scripts/spike.ts) |
 | `/onchain/networks/solana/tokens/{mint}/pools` | every USDC/USDT/SOL-quoted pool per token, paged up to 100 pages (2,000 pools; 5 of 6 tickers hit that cap, dead pools sort last) | [`scripts/fetch.ts:41`](scripts/fetch.ts); the HTTP client is [`lib/cg.ts`](lib/cg.ts) |
 | `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | the price series: hourly candles per pool, paged by time (`before_timestamp`) back to June 2025, stitched into one series per ticker | fetched in [`scripts/fetch.ts:77`](scripts/fetch.ts), stitched in [`lib/stitch.ts`](lib/stitch.ts) |
-| `/onchain/networks/solana/pools/{pool}/trades` | measured that a candle's label is its START (an in-progress candle's close matched the latest trade: one candle, one pool) | [`scripts/spike.ts`](scripts/spike.ts), [`docs/receipts/spike.json`](docs/receipts/spike.json) |
-| `/coins/solana/market_chart/range` | hourly SOL, the "crypto beta" leg of the decomposition | [`scripts/fetch.ts:116`](scripts/fetch.ts), [`lib/rawstore.ts:68`](lib/rawstore.ts) |
-| `/coins/{id}/market_chart/range` | CoinGecko's own xStock coin series as an independent check on the pool stitching (median deviation 12–22 bps, p90 33–67) | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
+| `/onchain/networks/solana/pools/{pool}/trades` | measured that a candle's label is its START (an in-progress candle's close matched the latest trade: one candle, one pool) | [`scripts/spike.ts:84`](scripts/spike.ts), [`docs/receipts/spike.json`](docs/receipts/spike.json) |
+| `/coins/solana/market_chart/range` | hourly SOL, the "crypto beta" leg of the decomposition | [`scripts/fetch.ts:98`](scripts/fetch.ts) (called with `solana` at :116), [`lib/rawstore.ts:68`](lib/rawstore.ts) |
+| `/coins/{id}/market_chart/range` | CoinGecko's own xStock coin series as an independent check on the pool stitching (median deviation 12–22 bps, p90 33–67) | [`scripts/fetch.ts:98`](scripts/fetch.ts) and `:139`; result in [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
 | `/onchain/wallets/{address}/balances` | `/me`: a wallet's xStock holdings × the call's band, shown as dollars only when the call has a band | [`app/api/me/route.ts:35`](app/api/me/route.ts) |
 
-The spike hit 9 distinct endpoints (three more than the table: `/key`, `/tokens/{token}/ohlcv`, `/rwas/{id}/market_chart`), 33/33 OK ([`docs/receipts/spike.json`](docs/receipts/spike.json)); run 3, the fetch the backtest uses, was 1,347 requests (1,011 + 336), all HTTP 200, 0 × 429 ([`logs/fetch-run3a.log`](logs/fetch-run3a.log), [`logs/fetch-run3b.log`](logs/fetch-run3b.log); two earlier runs are in [`logs/README.md`](logs/README.md)). The key's rate limit is 500 requests per minute. Data by CoinGecko API is printed on every page, share card and will be on every video frame that shows data (the video is not recorded yet).
+The spike hit 9 distinct endpoints (three more than the table: `/key`, `/tokens/{token}/ohlcv`, `/rwas/{id}/market_chart`), 33/33 OK ([`docs/receipts/spike.json`](docs/receipts/spike.json)); run 3 was 1,347 requests (1,011 for the six tickers the backtest uses + 336 for the spare MSTRx), all HTTP 200, 0 × 429 ([`logs/fetch-run3a.log`](logs/fetch-run3a.log), [`logs/fetch-run3b.log`](logs/fetch-run3b.log); two earlier runs are in [`logs/README.md`](logs/README.md)). The key's rate limit is 500 requests per minute. Data by CoinGecko API is printed on every page, share card and will be on every video frame that shows data (the video is not recorded yet).
 
 ### A worked row of `data/kappa-inputs.csv`
 Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each column is defined in [`RULE.md`](RULE.md) §3–§4).
@@ -103,14 +103,14 @@ Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each
 
 Solana is the notary, not decoration: a call only counts if its transaction landed **before the NYSE bell** and was signed by the desk. No wallet is needed to read anything; every page is a read-only call.
 
-- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself: 163 bytes measured with all six NO CALL, 245 bytes with six tickers called on devnet, ≤ 260 worst case, [`tests/canonical.test.ts:58`](tests/canonical.test.ts)), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
+- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself: 163 bytes measured with all six NO CALL, 245 bytes with six placeholder tickers (−999) on devnet, ≤ 260 worst case, [`tests/canonical.test.ts:58`](tests/canonical.test.ts)), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
 - **Seal path** ([`scripts/seal.ts`](scripts/seal.ts)): fetches the inputs twice, ≥ 10 minutes apart, refuses to sign if any input row at or before the anchor changed, sends the memo, and recovers if the process dies after sending (localnet rehearsal 11/11 checks, including a kill-after-broadcast run that finalises the same signature, [`data/rehearsal/`](data/rehearsal/)).
 - **Scoring** ([`scripts/score.ts`](scripts/score.ts), [`lib/score.ts`](lib/score.ts)): reads the memo back with `getTransaction`, takes the fee payer as the signer, and accepts only `blockTime` before the open. A seal after the anchor + 60 min is labelled "later information"; at or after the bell it is listed and never scored; an edited JSON whose hash does not match the memo withholds the score.
 - **Seal mine** (`/seal`): a reader signs their own `wd1u` memo from any Wallet Standard wallet; the page shows the exact memo before signing. Outside wallets are counted from the chain, never from a claim: **0 outside wallets so far** (rows 2 and 6 of the table are test-only wallets generated and funded by the desk).
 
 ### Receipts
 
-All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainnet address was funded with 0.02 SOL by one plain transfer, [`3WBZaMK6…FhJp`](https://explorer.solana.com/tx/3WBZaMK6zMWSmcfkWDaszKuUo9XzSDWtwkr2kxJt6t8jB7iEJdJ1ERuEibBqsFnRYC7HRycbj4hq6QQrbErFhJp6), 2026-12-12 03:41:22Z, no memo): the 2026-W50 seal is a human-signed step on Sun 13 Dec, 22:15–22:45 UTC from desk `96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz`, and a mainnet row will be added after it lands. Raw receipts: [`docs/receipts/`](docs/receipts/), [`data/chain/`](data/chain/).
+All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainnet address was funded with 0.02 SOL by one plain transfer, [`3WBZaMK6…ErFhJp6`](https://explorer.solana.com/tx/3WBZaMK6zMWSmcfkWDaszKuUo9XzSDWtwkr2kxJt6t8jB7iEJdJ1ERuEibBqsFnRYC7HRycbj4hq6QQrbErFhJp6), 2026-12-12 03:41:22Z, no memo): the 2026-W50 seal is a human-signed step on Sun 13 Dec, 22:15–22:45 UTC from desk `96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz`, and a mainnet row will be added after it lands. Raw receipts: [`docs/receipts/`](docs/receipts/), [`data/chain/`](data/chain/).
 
 | What | Signature | Slot | Block time (UTC) | Signer | Explorer |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainn
 | Backtest from the committed fixture | byte-identical `data/backtest.json`, 25.2 s | `pnpm backtest` |
 | Offline verify, no network | 28/28 checks | `pnpm verify` |
 | Clone → first page, zero config | 25.1 s (no API key needed) | `pnpm bench` ([`docs/receipts/bench-2026-12-12.md`](docs/receipts/bench-2026-12-12.md)) |
-| Live site | 13 URLs 200 and in-browser verify 3/3 MATCH at the time of the receipt (earlier commit); `/seal` and `/me` re-checked 200 on 2026-12-12 | [`docs/receipts/web-p1d.md`](docs/receipts/web-p1d.md) |
+| Live site | 13 URLs 200 and in-browser verify 3/3 MATCH at the time of the receipt (earlier commit); `/seal` and `/me` returned 200 on 2026-12-12 (manual check, not in that receipt) | [`docs/receipts/web-p1d.md`](docs/receipts/web-p1d.md) |
 | Kill test (K1) | ≥ 40 evaluable weekends for all 6 tickers: 49 each | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
 
 ### Attacks defeated
@@ -190,7 +190,7 @@ DESK_KEYPAIR=~/.config/weekender/desk-devnet.json   # devnet only; never inside 
 | See the product | `pnpm dev` | none | first page in 25 s from a clean clone |
 | Re-derive every backtest number | `pnpm backtest` | none | 25.2 s, byte-identical |
 | Check the claims offline | `pnpm verify` | none | 28/28, 24.3 s |
-| Re-fetch from CoinGecko | `pnpm fetch` | `COINGECKO_API_KEY` | 1,347 requests in the first full run |
+| Re-fetch from CoinGecko | `pnpm fetch` | `COINGECKO_API_KEY` | 1,347 requests in run 3 |
 | Prove the sponsor calls | `pnpm spike` | `COINGECKO_API_KEY` | 9 endpoints, 33/33 OK |
 | Rehearse seal → score on devnet | `pnpm rehearse:devnet` | funded devnet desk | PASS, 9/9 |
 | Seal a live call on mainnet | `pnpm seal --block <id> --cluster mainnet --keypair <file> --confirm-mainnet` | human, funded mainnet desk | not run yet |
