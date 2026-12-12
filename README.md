@@ -103,7 +103,7 @@ Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each
 
 Solana is the notary, not decoration: a call only counts if its transaction landed **before the NYSE bell** and was signed by the desk. No wallet is needed to read anything; every page is a read-only call.
 
-- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself: 163 bytes measured with all six NO CALL, 245 bytes with six placeholder tickers (−999) on devnet, ≤ 260 worst case, [`tests/canonical.test.ts:58`](tests/canonical.test.ts)), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
+- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself: 163 bytes measured with all six NO CALL, 245 bytes with six test-value tickers (−999) on devnet, ≤ 260 worst case, [`tests/canonical.test.ts:58`](tests/canonical.test.ts)), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
 - **Seal path** ([`scripts/seal.ts`](scripts/seal.ts)): fetches the inputs twice, ≥ 10 minutes apart, refuses to sign if any input row at or before the anchor changed, sends the memo, and recovers if the process dies after sending (localnet rehearsal 11/11 checks, including a kill-after-broadcast run that finalises the same signature, [`data/rehearsal/`](data/rehearsal/)).
 - **Scoring** ([`scripts/score.ts`](scripts/score.ts), [`lib/score.ts`](lib/score.ts)): reads the memo back with `getTransaction`, takes the fee payer as the signer, and accepts only `blockTime` before the open. A seal after the anchor + 60 min is labelled "later information"; at or after the bell it is listed and never scored; an edited JSON whose hash does not match the memo withholds the score.
 - **Seal mine** (`/seal`): a reader signs their own `wd1u` memo from any Wallet Standard wallet; the page shows the exact memo before signing. Outside wallets are counted from the chain, never from a claim: **0 outside wallets so far** (rows 2 and 6 of the table are test-only wallets generated and funded by the desk).
@@ -114,7 +114,7 @@ All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainn
 
 | What | Signature | Slot | Block time (UTC) | Signer | Explorer |
 |---|---|---|---|---|---|
-| desk K4 memo-size test (placeholder values −999, rule hash 00000000, not a call) | `3J5dXBdCRP…zgGLvp` | 532132086 | 2026-12-12 03:44:34Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet) |
+| desk K4 memo-size test (test values −999, rule hash 00000000, not a call) | `3J5dXBdCRP…zgGLvp` | 532132086 | 2026-12-12 03:44:34Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet) |
 | tag transfer to the desk (K4, discovery check) | `5Z42YZW4iu…ejWxFX` | 532132095 | 2026-12-12 03:44:36Z | visitor `TAC2…qr2j` | [open](https://explorer.solana.com/tx/5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX?cluster=devnet) |
 | rule pre-registration `wd1rule|7c8c05db…` | `45LnuLUF8E…NJ7D3B` | 532132136 | 2026-12-12 03:44:46Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B?cluster=devnet) |
 | 2026-W49 replay seal `wd1|…` (rehearsal, late, never counted) | `3fHqWVtvMp…5sQWLs` | 532132164 | 2026-12-12 03:44:53Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3fHqWVtvMpmui5dF3Fk9Q63BVGdWdYcv3apZquX7CuUFKywxZNBgPcMsakwpNdv2NYjq7XLG1AAJ3G8kLx5sQWLs?cluster=devnet) |
@@ -133,7 +133,7 @@ All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainn
 | Offline verify, no network | 28/28 checks | `pnpm verify` |
 | Clone → first page, zero config | 25.1 s (no API key needed) | `pnpm bench` ([`docs/receipts/bench-2026-12-12.md`](docs/receipts/bench-2026-12-12.md)) |
 | Live site | 13 URLs 200 and in-browser verify 3/3 MATCH at the time of the receipt (earlier commit); `/seal` and `/me` returned 200 on 2026-12-12 (manual check, not in that receipt) | [`docs/receipts/web-p1d.md`](docs/receipts/web-p1d.md) |
-| Kill test (K1) | ≥ 40 evaluable weekends for all 6 tickers: 49 each | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
+| Kill test (K1) | bar of forty evaluable weekends met for all 6 tickers: 49 each | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
 
 ### Attacks defeated
 

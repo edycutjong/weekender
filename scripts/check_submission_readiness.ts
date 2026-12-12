@@ -63,6 +63,7 @@ add(".env is not tracked", !tracked.some((f) => /(^|\/)\.env(\.local)?$/.test(f)
 
 // 6. README images: 2–4
 const imgs = new Set([...readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]).concat([...readme.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1])));
+for (const u of [...imgs]) if (!/(docs\/screenshots\/|\.gif$)/.test(u)) imgs.delete(u); // only real screenshots / GIFs count: badges, icon, hero and the architecture diagram are not screenshots
 add("README shows 2–4 screenshots/GIFs", imgs.size >= 2 && imgs.size <= 4, `${imgs.size} images`);
 const missingImgs = [...imgs].filter((i) => !/^https?:/.test(i) && !existsSync(i.replace(/^\.\//, "")));
 add("every local README image exists", missingImgs.length === 0, missingImgs.join(", ") || "ok");
