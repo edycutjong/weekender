@@ -13,5 +13,4 @@ Live URL: https://weekend-desk.vercel.app (Vercel, Next.js 15.5, deployed from t
 | 375/390 px | `documentElement.scrollWidth` = 375 on `/`, `/weekends`, `/method`, `/ledger` |
 | Hover/focus feedback | byte-diff screenshot before/after hover on 17 element classes: 17 PASS |
 | Tests | `pnpm test` 137 passed (15 files), `tsc` clean |
-
 | Percentages | every % on the site and the share card is `exp(bps/10⁴) − 1` of log-return bps (RULE.md: `S = 10⁴ × ln(P(O)/P(A))`), e.g. +652 → +6.7 %, +2,286 → +25.7 % |
