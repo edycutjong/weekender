@@ -1,0 +1,27 @@
+{
+  "name": "weekend-desk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "tsx scripts/fetch.ts",
+    "spike": "tsx scripts/spike.ts",
+    "killtest": "tsx scripts/killtest.ts",
+    "devnet:memo": "tsx scripts/devnet-memo.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0"
+  }
+}
