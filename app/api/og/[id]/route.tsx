@@ -120,16 +120,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       {head(`WEEKEND DESK · ${w.id} · REPLAYED BY THE FROZEN RULE`)}
       <div style={{ display: "flex", flexDirection: "column", padding: "14px 40px 0" }}>
         <div style={{ display: "flex", fontFamily: "Sans", fontSize: 22, color: C.muted }}>xStocks trade on Solana all weekend while the NYSE is shut. Pool prices, not the NYSE print.</div>
-        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 52, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
-          <span style={{ textTransform: "none" }}>{tk}</span><span>{":\u00a0rule said\u00a0"}</span><span style={{ color: called ? C.before : C.muted }}>{called ? `${big(Math.round(it.shat!))} bps` : "no call"}</span><span>{"\u00a0·\u00a0"}</span><span style={{ color: C.after }}>{`it went ${big(S)} bps`}</span><span style={{ fontSize: 34, color: C.after }}>{`\u00a0(${pc(S)})`}</span>
+        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
+          <span style={{ textTransform: "none" }}>{tk}</span><span>{":\u00a0rule said\u00a0"}</span><span style={{ color: called ? C.before : C.muted }}>{called ? `${big(Math.round(it.shat!))} bps` : "no call"}</span><span>{"\u00a0·\u00a0"}</span><span style={{ color: C.after }}>{`it went ${big(S)} bps`}</span><span style={{ fontSize: 32, color: C.after }}>{`\u00a0(${pc(S)} PRICE)`}</span>
         </div>
-        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 20, color: C.muted, marginTop: 2 }}>
-          {`Sun ${w.A.slice(11, 16)} → Mon ${w.O.slice(11, 16)} UTC${when ? `, ${when} the ${w.open.slice(11, 16)} bell` : ""}${coin !== null ? ` · CoinGecko’s own ${tk} price, same hours: ${big(coin)} bps` : ""}`}
+        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 19, color: C.muted, marginTop: 2 }}>
+          {`bps are log returns · Sun ${w.A.slice(11, 16)} → Mon ${w.O.slice(11, 16)} UTC${when ? `, ${when} the ${w.open.slice(11, 16)} bell` : ""}${coin !== null ? ` · CoinGecko’s own ${tk} price: ${big(coin)} bps` : ""}`}
         </div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 10, gap: 16 }}>
           <div style={{ display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 26, letterSpacing: 1, color: C.before }}>{`THE WEEKEND, NYSE SHUT: ${big(d.R)} BPS =`}</div>
           <div style={{ display: "flex", width: 470, height: 44, border: `3px solid ${C.ink}`, fontFamily: "BS", fontWeight: 800, fontSize: 24, letterSpacing: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, minWidth: 112, flexShrink: 1, padding: "0 8px", fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{`${big(d.s)} SOL`}</div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, minWidth: 188, flexShrink: 1, padding: "0 8px", fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{`${big(d.s)} SOL EXPLAINS`}</div>
             <div style={{ display: "flex", alignItems: "center", paddingLeft: 14, paddingRight: 8, flexGrow: 1, minWidth: 150, whiteSpace: "nowrap", background: C.before, color: "#EDF2F3" }}>{`${big(d.rest)} THE REST`}</div>
           </div>
         </div>
@@ -141,7 +141,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
       </div>
       <div style={{ position: "absolute", left: 70, top: 316, display: "flex", background: "rgba(227,234,235,0.86)", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>
-            {called ? `REPLAY · ${hit ? "RIGHT" : "WRONG"} WAY${inBand === null ? "" : inBand ? " · IN BAND" : " · OUT OF BAND"}` : "REPLAY · NO CALL"}
+            <span style={{ color: C.ink }}>{"REPLAY\u00a0·\u00a0"}</span><span>{called ? `${hit ? "RIGHT" : "WRONG"} WAY${inBand === null ? "" : inBand ? " · IN BAND" : " · OUT OF BAND"}` : "NO CALL"}</span>
           </div>
     </div>,
     { width: 1200, height: 630, fonts },
