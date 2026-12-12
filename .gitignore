@@ -24,3 +24,5 @@ data/calls/*.pending.json
 data/rehearsal/*/*.unsent-*
 data/rehearsal/*/*.void-*
 data/rehearsal/*/seal.pending.json
+data/calls/*.seal.lock
+data/rehearsal/*/seal.lock

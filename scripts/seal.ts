@@ -10,13 +10,15 @@
 // One seal per block: refused when seal.json exists, when the desk already has a wd1|<block> memo on chain, or while an earlier run's signed
 // transaction (seal.pending.json, written BEFORE broadcast) may still land. A pending that landed is finalised instead of re-signed.
 import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync, unlinkSync } from "node:fs";
+import { takeLock } from "../lib/lock.ts";
+import { preimageProblem } from "../lib/preimage.ts";
 import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { loadRule } from "../lib/ruleConstants.ts";
 import { loadPools, loadSol, topup } from "../lib/rawstore.ts";
 import { callFromSnapshot, toCallJson } from "../lib/callbuild.ts";
-import { makeSnapshot, snapshotBytes, readSnapshotGz } from "../lib/snapshot.ts";
+import { makeSnapshot, snapshotBytes } from "../lib/snapshot.ts";
 import { weekendsThrough } from "../lib/calendar.ts";
-import { callSha256, canonical, deskMemo, memoBody, parseMemo, sha256Hex } from "../lib/canonical.ts";
+import { callSha256, canonical, deskMemo, memoBody, parseMemo } from "../lib/canonical.ts";
 import { loadDesk, memosInTx, readLedger, recordTx, resolvePending, rpcUrl, sendMemo, signerFor, type Cluster, type SentMemo, type Signed } from "../lib/chain.ts";
 import { CoinGecko } from "../lib/cg.ts";
 import type { Ticker } from "../lib/tickers.ts";
@@ -73,14 +75,12 @@ const fetchLogs: unknown[] = [];
 function finalize(sent: SentMemo, callSha: string, inputsSha: string, fetches: unknown[] = fetchLogs): never {
   const onChain = memosInTx(sent.tx);
   if (!onChain.includes(sent.memo)) throw new Error(`read-back mismatch: the transaction's memo is not the memo sent (${JSON.stringify(onChain)})`);
-  // The files on disk must be this memo's pre-images, whatever path led here (fresh send or a recovered pending).
-  const pm = parseMemo(sent.memo);
-  const fileSha = existsSync(`${base}call.json`) ? sha256Hex(readFileSync(`${base}call.json`)) : null;
-  const gzSha = existsSync(`${base}inputs.json.gz`) ? readSnapshotGz(readFileSync(`${base}inputs.json.gz`)).sha256 : null;
-  const callOnDisk = fileSha ? JSON.parse(readFileSync(`${base}call.json`, "utf8")) : null;
-  const why = pm.kind !== "call" ? "memo does not parse" : pm.blockId !== blockId ? `memo is for ${pm.blockId}` : pm.sha256 !== callSha ? "memo sha256 ≠ the call hash"
-    : fileSha !== callSha ? `${base}call.json is not the memo's pre-image` : gzSha !== inputsSha || callOnDisk?.inputsSha256 !== inputsSha ? `${base}inputs.json.gz is not the sealed input snapshot`
-    : sent.signer !== kp!.publicKey.toBase58() ? "signed by another key" : null;
+  // The files on disk must be this memo's pre-images, whatever path led here (fresh send or a recovered pending). lib/preimage.ts, unit-tested.
+  const why = preimageProblem({
+    memo: sent.memo, blockId, callSha, inputsSha, signer: sent.signer, expectedSigner: kp!.publicKey.toBase58(),
+    callBytes: existsSync(`${base}call.json`) ? readFileSync(`${base}call.json`) : null,
+    gzBytes: existsSync(`${base}inputs.json.gz`) ? readFileSync(`${base}inputs.json.gz`) : null,
+  });
   if (why) throw new Error(`refusing to finalise ${sent.signature}: ${why}. The pending record is kept; nothing was deleted.`);
   const chainFile = recordTx(sent.signature, cluster, sent.tx);
   const seal = {
@@ -100,12 +100,21 @@ function finalize(sent: SentMemo, callSha: string, inputsSha: string, fetches: u
   process.exit(0);
 }
 
+// ---- one seal run per block at a time (lib/lock.ts): a second terminal cannot pass pre-flight while the first is fetching ----
+function lockRun() {
+  mkdirSync(dir, { recursive: true });
+  const release = takeLock(`${base}seal.lock`, blockId, log);
+  process.on("exit", release);
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(sig, () => process.exit(130));
+}
+
 // ---- pre-flight BEFORE any fetch: key, balance, one seal per block (file, pending, chain) ----
 let conn: Connection | null = null;
 let kp: ReturnType<typeof signerFor> | null = null;
 if (!dryRun) {
   kp = signerFor(cluster, { keypairPath: opt("--keypair"), confirmMainnet: flag("--confirm-mainnet"), desk: loadDesk() });
   conn = new Connection(rpcUrl(cluster), "confirmed");
+  lockRun();
   if (existsSync(`${base}seal.json`) && !forceNew) throw new Error(`${base}seal.json exists: this block is already sealed on ${cluster} (one seal per block)`);
   if (existsSync(pendingFile)) {
     const p: Signed & { callSha256: string; inputsSha256: string; fetches?: unknown[] } = JSON.parse(readFileSync(pendingFile, "utf8"));
@@ -189,5 +198,14 @@ for (const f of ["call.json", "inputs.json.gz"]) if (existsSync(`${base}${f}`)) 
 writeFileSync(`${base}call.json`, canonical(call)); // the exact pre-image of the memo's sha256 field
 writeFileSync(`${base}inputs.json.gz`, run.bytes.gz);
 const callSha = callSha256(call);
-const sent = await sendMemo(conn!, kp!, memo, cluster, (s) => writeFileSync(pendingFile, JSON.stringify({ ...s, callSha256: callSha, inputsSha256: call.inputsSha256, fetches: fetchLogs }, null, 1) + "\n"));
+// re-asserted immediately before signing (the fetches took minutes): no pending, no seal.json, no desk memo for this block on chain
+if (existsSync(pendingFile) || existsSync(`${base}seal.json`)) throw new Error(`refusing: ${existsSync(pendingFile) ? pendingFile : `${base}seal.json`} appeared during this run`);
+const late = (await readLedger(conn!, kp!.publicKey, 1)).filter((r) => !r.err && r.parsed?.kind === "call" && r.parsed.blockId === blockId && r.signer === kp!.publicKey.toBase58());
+if (late.length && !forceNew) throw new Error(`refusing: a ${blockId} seal appeared on chain during this run: ${late.map((r) => r.signature).join(", ")}`);
+// Rehearsal-only: WD_REHEARSAL_CRASH_AFTER_SEND=1 kills this run right after broadcast (before confirm), so scripts/rehearse.ts can prove the re-run
+// recovers the same signature from seal.pending.json. Refused on mainnet and on any non-replay run.
+const crash = process.env.WD_REHEARSAL_CRASH_AFTER_SEND === "1";
+if (crash && (cluster === "mainnet" || !replay)) throw new Error("WD_REHEARSAL_CRASH_AFTER_SEND is for replayed rehearsals only");
+const sent = await sendMemo(conn!, kp!, memo, cluster, (s) => writeFileSync(pendingFile, JSON.stringify({ ...s, callSha256: callSha, inputsSha256: call.inputsSha256, fetches: fetchLogs }, null, 1) + "\n"),
+  crash ? () => { log("REHEARSAL CRASH: exiting after broadcast, before confirmation (seal.pending.json kept)"); process.exit(75); } : undefined);
 finalize(sent, callSha, call.inputsSha256);

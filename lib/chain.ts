@@ -60,7 +60,7 @@ export interface Signed { signature: string; blockhash: string; lastValidBlockHe
  * One shot: fresh blockhash → sign → onSigned (the caller persists the signature BEFORE anything is broadcast) → send → confirm →
  * getTransaction. Throws on any error; nothing is retried blindly. A throw after onSigned leaves a pending record that resolvePending() settles.
  */
-export async function sendMemo(conn: Connection, kp: Keypair, text: string, cluster: Cluster, onSigned?: (s: Signed) => void): Promise<SentMemo> {
+export async function sendMemo(conn: Connection, kp: Keypair, text: string, cluster: Cluster, onSigned?: (s: Signed) => void, afterSend?: () => void): Promise<SentMemo> {
   const bytes = Buffer.byteLength(text, "utf8");
   const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("confirmed");
   const tx = new Transaction({ feePayer: kp.publicKey, blockhash, lastValidBlockHeight }).add(memoIx(kp.publicKey, text));
@@ -69,6 +69,7 @@ export async function sendMemo(conn: Connection, kp: Keypair, text: string, clus
   onSigned?.({ signature, blockhash, lastValidBlockHeight, memo: text, signer: kp.publicKey.toBase58(), cluster, signedAtUtc: new Date().toISOString() });
   const sent = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false, preflightCommitment: "confirmed" });
   if (sent !== signature) throw new Error(`RPC returned signature ${sent}, expected ${signature}`);
+  afterSend?.(); // rehearsal-only crash point (scripts/seal.ts); never set on mainnet
   const conf = await conn.confirmTransaction({ signature, blockhash, lastValidBlockHeight }, "confirmed");
   if (conf.value.err) throw new Error(`transaction ${signature} failed: ${JSON.stringify(conf.value.err)}`);
   return fetchSent(conn, signature, text, bytes, kp.publicKey.toBase58(), cluster);

@@ -1,7 +1,8 @@
 // The seal → score rehearsal on a replayed past weekend, end to end, using the SAME scripts the live seal uses:
 //   1 rule_memo (wd1rule|<sha256>) · 2 seal --replay · 3 ledger read-back · 4 score --rehearsal · 5 recompute (call bytes, inputs, call from the
 //   stored snapshot, memo body) · receipt docs/receipts/rehearsal-<cluster>.json (localnet: data/rehearsal/, an ephemeral validator proves code paths, not time)
-//   tsx scripts/rehearse.ts --cluster devnet [--block 2026-W49]
+//   tsx scripts/rehearse.ts --cluster devnet [--block 2026-W49] [--crash-after-send]
+//   --crash-after-send: the first seal run exits right after broadcast; the re-run must settle seal.pending.json and finalise the SAME signature
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { loadRule } from "../lib/ruleConstants.ts";
@@ -20,6 +21,17 @@ const ruleReceipt = cluster === "localnet" ? "data/rehearsal/localnet-rule.json"
 
 const ruleDone = existsSync(ruleReceipt) && JSON.parse(readFileSync(ruleReceipt, "utf8")).chain?.[cluster];
 if (!ruleDone) sh("rule_memo.ts", "--cluster", cluster);
+// --crash-after-send: the first seal run is killed right after broadcast; the second run must settle seal.pending.json from chain and finalise the SAME signature.
+const crashTest = args.includes("--crash-after-send");
+let recovery: { crashedExit: number | null; pendingSignature: string; finalSignature?: string } | null = null;
+if (crashTest && existsSync(`${dir}seal.json`)) throw new Error(`--crash-after-send needs an unsealed block; ${dir}seal.json exists`);
+if (crashTest) {
+  let code: number | null = 0;
+  try { execFileSync("npx", ["tsx", "scripts/seal.ts", "--block", block, "--cluster", cluster, "--replay"], { encoding: "utf8", env: { ...process.env, WD_REHEARSAL_CRASH_AFTER_SEND: "1" } }); }
+  catch (e: any) { code = e.status; console.log(String(e.stdout ?? "").trim().split("\n").slice(-3).join("\n")); }
+  if (code !== 75 || !existsSync(`${dir}seal.pending.json`)) throw new Error(`crash run: expected exit 75 with seal.pending.json, got exit ${code}`);
+  recovery = { crashedExit: code, pendingSignature: JSON.parse(readFileSync(`${dir}seal.pending.json`, "utf8")).signature };
+}
 if (!existsSync(`${dir}seal.json`)) sh("seal.ts", "--block", block, "--cluster", cluster, "--replay");
 sh("ledger.ts", "--cluster", cluster);
 sh("score.ts", "--block", block, "--cluster", cluster, "--rehearsal", "--no-fetch");
@@ -46,6 +58,11 @@ if (existsSync(`${dir}inputs.json.gz`)) {
   checks["inputs.json.gz decompresses to the sealed inputsSha256"] = sha256 === stored.inputsSha256;
   checks["the call recomputed from the snapshot alone is byte-identical"] = canonical(re) === file;
 }
+if (recovery) {
+  recovery.finalSignature = seal.signature;
+  checks["a run killed after broadcast is recovered: the re-run finalises the SAME signature (no second signing)"] = seal.signature === recovery.pendingSignature && !existsSync(`${dir}seal.pending.json`);
+  checks["the desk has exactly one call memo for this block on chain"] = ledger.rows.filter((r: any) => r.kind === "call" && r.blockId === block).length === 1;
+}
 const pass = Object.values(checks).every(Boolean);
 const receipt = {
   cluster, block, ranAtUtc: new Date().toISOString(), verdict: pass ? "PASS" : "FAIL",
@@ -54,6 +71,7 @@ const receipt = {
   seal: { signature: seal.signature, memo: seal.memo, bytes: seal.bytes, blockTimeUtc: seal.blockTimeUtc, explorer: seal.explorer },
   score: score.items.map((x: any) => ({ ticker: x.ticker, call: x.nc ? "NC" : x.shat, S: x.S, outcomeHourUtc: x.outcomeHourUtc })),
   checks,
+  recovery,
 };
 const out = cluster === "localnet" ? "data/rehearsal/rehearsal-localnet.json" : `docs/receipts/rehearsal-${cluster}.json`;
 mkdirSync("data/rehearsal", { recursive: true });
