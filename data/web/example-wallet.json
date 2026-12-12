@@ -1,0 +1,83 @@
+{
+ "recordedFrom": "/onchain/wallets/{address}/balances?networks=solana",
+ "recordedAtUtc": "2026-12-12",
+ "note": "A public address found on chain in K0 (a recent NVDAx buyer). Not ours. Only the six xStock rows are kept.",
+ "wallet_address": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+ "balances": [
+  {
+   "network": "solana",
+   "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "token_type": "spl",
+   "name": "NVIDIA xStock",
+   "symbol": "NVDAx",
+   "decimals": 8,
+   "coingecko_coin_id": "nvidia-xstock",
+   "balance_raw": "103422769387",
+   "balance": "1034.22769387",
+   "price_usd": "128.7087784386",
+   "value_usd": "133114.183105378",
+   "h24_price_change_percentage": "3.4468392065",
+   "total_reserve_in_usd": "4016296.5"
+  },
+  {
+   "network": "solana",
+   "address": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+   "token_type": "spl",
+   "name": "Circle xStock",
+   "symbol": "CRCLx",
+   "decimals": 8,
+   "coingecko_coin_id": "circle-xstock",
+   "balance_raw": "125522280910",
+   "balance": "1255.2228091",
+   "price_usd": "45.1483027864",
+   "value_usd": "56671.1794496424",
+   "h24_price_change_percentage": "-0.622343698600607",
+   "total_reserve_in_usd": "2375534.0"
+  },
+  {
+   "network": "solana",
+   "address": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "token_type": "spl",
+   "name": "Tesla xStock",
+   "symbol": "TSLAx",
+   "decimals": 8,
+   "coingecko_coin_id": "tesla-xstock",
+   "balance_raw": "15631210365",
+   "balance": "156.31210365",
+   "price_usd": "351.8105572482",
+   "value_usd": "54992.2482897449",
+   "h24_price_change_percentage": "1.7116261597",
+   "total_reserve_in_usd": "2007180.0"
+  },
+  {
+   "network": "solana",
+   "address": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "token_type": "spl",
+   "name": "Nasdaq xStock",
+   "symbol": "QQQx",
+   "decimals": 8,
+   "coingecko_coin_id": "nasdaq-xstock",
+   "balance_raw": "7750069202",
+   "balance": "77.50069202",
+   "price_usd": "645.9065759346",
+   "value_usd": "50058.2066152002",
+   "h24_price_change_percentage": "2.402737535",
+   "total_reserve_in_usd": "1770924.9"
+  },
+  {
+   "network": "solana",
+   "address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+   "token_type": "spl",
+   "name": "SP500 xStock",
+   "symbol": "SPYx",
+   "decimals": 8,
+   "coingecko_coin_id": "sp500-xstock",
+   "balance_raw": "5930747583",
+   "balance": "59.30747583",
+   "price_usd": "711.8947016438",
+   "value_usd": "42220.6778112447",
+   "h24_price_change_percentage": "0.5664207078",
+   "total_reserve_in_usd": "2610776.5"
+  }
+ ]
+}
