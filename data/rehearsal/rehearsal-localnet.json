@@ -1,7 +1,7 @@
 {
  "cluster": "localnet",
- "block": "2026-W49",
- "ranAtUtc": "2026-12-12T03:31:55.549Z",
+ "block": "2026-W47",
+ "ranAtUtc": "2026-12-12T03:39:51.315Z",
  "verdict": "PASS",
  "note": "solana-test-validator (ephemeral local chain): proves the code path end to end, not a public timestamp",
  "rule": {
@@ -11,48 +11,48 @@
   "explorer": "https://explorer.solana.com/tx/3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
  },
  "seal": {
-  "signature": "4GuBJsK3ymXduKxQbV1vj5GkjXEve4MyHbvqsiy6n4icdymeat7yiQUV5PYLE3FZFDMNDDc2zDzqExbL37UpeHjk",
-  "memo": "wd1|2026-W49|2026-12-06T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:5a3bbcc7d5c28c5dca7f9530a8f8a343a42bac841ddeb8da85f4c6d5a1b0d46a",
-  "bytes": 163,
-  "blockTimeUtc": "2026-12-12T03:31:17Z",
-  "explorer": "https://explorer.solana.com/tx/4GuBJsK3ymXduKxQbV1vj5GkjXEve4MyHbvqsiy6n4icdymeat7yiQUV5PYLE3FZFDMNDDc2zDzqExbL37UpeHjk?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
+  "signature": "5iwiw6fcnqhJAa6aE9rpw2jG36NiA9m2PfrBkAxgv56Xr1sXFrTm6HRPRZbestu64rSSGfJQCiTtFVwsi9FfdDYE",
+  "memo": "wd1|2026-W47|2026-11-22T22:00Z|7c8c05db|SPYx:-116:-203:-12,QQQx:-130:-255:18,NVDAx:-293:-509:-38,TSLAx:-177:-446:141,AAPLx:-84:-228:87,CRCLx:-228:-749:387|sha256:0a889371dc9ee45dca39492a3ef863832fdc874b4e4ee6ec135d39d31412d371",
+  "bytes": 226,
+  "blockTimeUtc": "2026-12-12T03:36:29Z",
+  "explorer": "https://explorer.solana.com/tx/5iwiw6fcnqhJAa6aE9rpw2jG36NiA9m2PfrBkAxgv56Xr1sXFrTm6HRPRZbestu64rSSGfJQCiTtFVwsi9FfdDYE?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
  },
  "score": [
   {
    "ticker": "SPYx",
-   "call": "NC",
-   "S": -100.9,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -116,
+   "S": 261.3,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   },
   {
    "ticker": "QQQx",
-   "call": "NC",
-   "S": -219.2,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -130,
+   "S": 412.6,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   },
   {
    "ticker": "NVDAx",
-   "call": "NC",
-   "S": -802,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -293,
+   "S": 2285.8,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   },
   {
    "ticker": "TSLAx",
-   "call": "NC",
-   "S": -1416.1,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -177,
+   "S": 777.2,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   },
   {
    "ticker": "AAPLx",
-   "call": "NC",
-   "S": 66.4,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -84,
+   "S": 28.8,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   },
   {
    "ticker": "CRCLx",
-   "call": "NC",
-   "S": 483.4,
-   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+   "call": -228,
+   "S": 421.6,
+   "outcomeHourUtc": "2026-11-23T15:00:00Z"
   }
  ],
  "checks": {
