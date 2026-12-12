@@ -1,0 +1,10 @@
+{
+ "kind": "record commitment (not a pre-open call)",
+ "memo": "wd1rec|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602|5f14d414f60ac9388a11d25bbbd8353f970bd5b28f31b364956fa878ce2b1b3f",
+ "backtest": "data/backtest.json",
+ "signature": "32XqgJ9RJF2PAQNmqq2qT4RAWKNNsJgvyFnHieAXRJ1PaT8LrJCxnWycucRyAsMANNqXUDXqEkV3ovSDZKx2e8df",
+ "blockTimeUtc": "2026-12-12T04:11:26.000Z",
+ "explorer": "https://explorer.solana.com/tx/32XqgJ9RJF2PAQNmqq2qT4RAWKNNsJgvyFnHieAXRJ1PaT8LrJCxnWycucRyAsMANNqXUDXqEkV3ovSDZKx2e8df?cluster=devnet",
+ "record": "data/chain/devnet-32XqgJ9RJF2PAQNmqq2qT4RAWKNNsJgvyFnHieAXRJ1PaT8LrJCxnWycucRyAsMANNqXUDXqEkV3ovSDZKx2e8df.json",
+ "note": "Devnet timestamp of the P1c backtest result (data/backtest.json, which binds the fixture sha256) under rule v1, sealed by the agent's devnet desk before the 2026-W50 live call. Not the backtest-only branch's mainnet record (that one is human-signed, only if the live call is dropped)."
+}

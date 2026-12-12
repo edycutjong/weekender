@@ -1,0 +1,66 @@
+{
+ "blockTime": 1797048686,
+ "meta": {
+  "computeUnitsConsumed": 63031,
+  "costUnits": 64109,
+  "err": null,
+  "fee": 5000,
+  "innerInstructions": [],
+  "loadedAddresses": {
+   "readonly": [],
+   "writable": []
+  },
+  "logMessages": [
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+   "Program log: Signed by Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "Program log: Memo (len 136): \"wd1rec|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602|5f14d414f60ac9388a11d25bbbd8353f970bd5b28f31b364956fa878ce2b1b3f\"",
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 63031 of 200000 compute units",
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+  ],
+  "postBalances": [
+   39975000,
+   41509631334
+  ],
+  "postTokenBalances": [],
+  "preBalances": [
+   39980000,
+   41509631334
+  ],
+  "preTokenBalances": [],
+  "rewards": [],
+  "status": {
+   "Ok": null
+  }
+ },
+ "slot": 532138801,
+ "transaction": {
+  "message": {
+   "header": {
+    "numReadonlySignedAccounts": 0,
+    "numReadonlyUnsignedAccounts": 1,
+    "numRequiredSignatures": 1
+   },
+   "accountKeys": [
+    "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+    "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+   ],
+   "recentBlockhash": "DFMsVx8fKxoUn9k5zJu1GhvgpCu8Xh9KmKSqvT1yn9sq",
+   "instructions": [
+    {
+     "accounts": [
+      0
+     ],
+     "data": "A2967Sghev9omUysgWDkhTY2r3capU4jvQt1w5vDguBHypZYHdHKW7k2AXKQgkZ1zUrQ6DpNvsaExhUpjVR4sNsDnWWfT2gVSBchxQcUxf6S4ZoaqiRWpgNpneRi1Ud3DeGpjaNdECu9TEqLnB9GsYxJmRteTCbPenTrzWGfehMWsc79EEmkUMcfSD",
+     "programIdIndex": 1,
+     "stackHeight": 1
+    }
+   ],
+   "indexToProgramIds": {}
+  },
+  "signatures": [
+   "32XqgJ9RJF2PAQNmqq2qT4RAWKNNsJgvyFnHieAXRJ1PaT8LrJCxnWycucRyAsMANNqXUDXqEkV3ovSDZKx2e8df"
+  ]
+ },
+ "transactionIndex": 0,
+ "version": "legacy"
+}
