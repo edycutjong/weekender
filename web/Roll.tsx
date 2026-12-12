@@ -5,6 +5,7 @@
 // prefers-reduced-motion: the roll is drawn complete with the change already applied.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { WebItem, WebWeekend } from "./types";
+import { decomposition } from "./format";
 
 const H = 100; // lane viewBox height
 const HOUR = 3600e3;
@@ -139,7 +140,7 @@ export default function Roll({ weekend, tickers, pools, autoplayMs = 3600, focus
           if (!it) return null;
           return (
             <Lane key={tk} tk={tk} it={it} n={n} t={t} kA={kA} kBell={kBell} kO={kO} days={days} marks={marks} sol={weekend.sol}
-              xf={xf} dim={focus !== null && focus !== tk} wrapRef={tk === tickers[0] ? svgWrap : undefined}
+              xf={xf} dim={focus !== null && focus !== tk} wrapRef={tk === tickers[0] ? svgWrap : undefined} primary={tk === tickers[0]} valueText={stamp(nowMs)}
               onScrub={scrubTo} onKey={onKey} pools={pools?.[tk]?.length} />
           );
         })}
@@ -162,10 +163,10 @@ export default function Roll({ weekend, tickers, pools, autoplayMs = 3600, focus
 interface LaneProps {
   tk: string; it: WebItem; n: number; t: number; kA: number; kBell: number; kO: number;
   days: { k: number }[]; marks: { k: number; cls: string }[]; sol: (number | null)[];
-  xf: (k: number) => number; dim: boolean; wrapRef?: React.Ref<HTMLDivElement>; onScrub: (x: number) => void; onKey: (e: React.KeyboardEvent) => void; pools?: number;
+  xf: (k: number) => number; dim: boolean; primary: boolean; valueText: string; wrapRef?: React.Ref<HTMLDivElement>; onScrub: (x: number) => void; onKey: (e: React.KeyboardEvent) => void; pools?: number;
 }
 
-function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, wrapRef, onScrub, onKey, pools }: LaneProps) {
+function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary, valueText, wrapRef, onScrub, onKey, pools }: LaneProps) {
   const levelA = it.trace[it.kA] ?? 0;
   const called = it.status === "call" && it.shat !== null;
   const ghost = useMemo(() => sol.map((v, k) => (v === null || k > it.kA ? null : it.beta * v)), [sol, it]);
@@ -213,7 +214,7 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, wrapRef,
     return { x: X(k), y: Y(v), v };
   })();
   const pastA = t >= kA - 1e-9, pastO = t >= kO - 1e-9;
-  const moveNow = pastA ? it.rBps : head ? head.v : null;
+  const moveNow = pastA ? decomposition(it.rBps, it.sBps).R : head ? head.v : null;
   const outcome = pastO ? it.S : null;
   const hit = called && pastO ? Math.sign(it.S) === Math.sign(it.shat!) : null;
   const inBand = called && pastO && it.lo !== null && it.hi !== null ? it.S >= it.lo && it.S <= it.hi : null;
@@ -224,8 +225,10 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, wrapRef,
         <span className="tk">{tk}</span>
         {pools ? <span className="lane-sub">{pools} pools</span> : null}
       </div>
-      <div className="lane-chart" ref={wrapRef} tabIndex={0} role="slider" aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={Math.round(t)}
-        aria-label={`${tk} trace, hour ${Math.round(t)} of ${n - 1}`} onKeyDown={onKey}
+      <div className="lane-chart" ref={wrapRef} {...(primary
+          ? { tabIndex: 0, role: "slider", "aria-valuemin": 0, "aria-valuemax": n - 1, "aria-valuenow": Math.round(t), "aria-valuetext": valueText,
+              "aria-label": "Playhead for all six traces (arrow keys move one hour)", onKeyDown: onKey }
+          : { "aria-hidden": true })}
         onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); onScrub(e.clientX); }}
         onPointerMove={(e) => { if (e.buttons) onScrub(e.clientX); }}>
         <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true">
@@ -253,7 +256,7 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, wrapRef,
         <div className="rd-row">
           <span className="rd-k">WEEKEND</span>
           <span className="data rd-v">{bps(moveNow, 0)}<small> bps</small></span>
-          {pastA && <span className="rd-split data">= {bps(it.sBps, 0)} SOL {bps(it.restBps, 0)} rest</span>}
+          {pastA && (() => { const d = decomposition(it.rBps, it.sBps); return <span className="rd-split data">= {bps(d.s, 0)} SOL {bps(d.rest, 0)} rest</span>; })()}
         </div>
         <div className="rd-row">
           <span className="rd-k">CALL</span>

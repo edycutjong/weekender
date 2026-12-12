@@ -1,14 +1,16 @@
 "use client";
 // /weekends: one tick per evaluated weekend; ticker chips; two jump chips chosen by rule (lib/featured.ts). Moving either redraws the
 // traces, the band, s, Ŝ, S and the baselines' errors from the frozen rule's own numbers (data/backtest.json via data/web/weekends.json).
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Roll, { bps } from "./Roll";
 import type { WebData } from "./types";
+import { decomposition } from "./format";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dshort = (iso: string) => { const d = new Date(iso); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
 
-export default function Replay({ data, initial }: { data: Pick<WebData, "weekends" | "tickers" | "featured" | "pools">; initial?: string }) {
+type Excl = Record<string, { tickerWeekends: number; evaluated: number; "pre-data": number; "warm-up": number; "data-quality": number; "outcome-unavailable": number }>;
+export default function Replay({ data, initial, exclusions }: { data: Pick<WebData, "weekends" | "tickers" | "featured" | "pools">; initial?: string; exclusions: Excl }) {
   const W = data.weekends;
   const [idx, setIdx] = useState(() => { const i = W.findIndex((w) => w.id === initial); return i >= 0 ? i : W.length - 1; });
   const [focus, setFocus] = useState<string | null>(null);
@@ -16,9 +18,13 @@ export default function Replay({ data, initial }: { data: Pick<WebData, "weekend
   useEffect(() => { const u = new URL(window.location.href); u.searchParams.set("w", w.id); if (focus) u.searchParams.set("t", focus); else u.searchParams.delete("t"); window.history.replaceState(null, "", u); }, [w.id, focus]);
   const jump = (block: string, ticker: string) => { const i = W.findIndex((x) => x.id === block); if (i >= 0) { setIdx(i); setFocus(ticker); } };
   const feat = new Set([data.featured.largestSol?.block, data.featured.largestError?.block]);
+  const tickRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const go = (i: number, focus = false) => { const j = Math.max(0, Math.min(W.length - 1, i)); setIdx(j); if (focus) tickRefs.current[j]?.focus(); };
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") { setIdx((i) => Math.min(W.length - 1, i + 1)); e.preventDefault(); }
-    if (e.key === "ArrowLeft") { setIdx((i) => Math.max(0, i - 1)); e.preventDefault(); }
+    if (e.key === "ArrowRight") { go(idx + 1, true); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { go(idx - 1, true); e.preventDefault(); }
+    if (e.key === "Home") { go(0, true); e.preventDefault(); }
+    if (e.key === "End") { go(W.length - 1, true); e.preventDefault(); }
   };
   const rows = useMemo(() => data.tickers.map((t) => ({ t, it: w.items[t] })).filter((r) => r.it), [w, data.tickers]);
   const sumErr = (k: "model" | "b0" | "b1" | "b2") => rows.reduce((s, r) => s + r.it.err[k], 0) / rows.length;
@@ -28,14 +34,18 @@ export default function Replay({ data, initial }: { data: Pick<WebData, "weekend
     <>
       <div className="scrub">
         <div className="scrub-top">
-          <div className="scrub-title" aria-live="polite">{w.id} <span className="muted" style={{ fontSize: "0.5em" }}>· Fri {dshort(w.F)} → Mon {dshort(w.open)}{w.holidayMonday ? " (holiday Monday)" : ""} · {w.season}</span></div>
-          <span className="caption">weekend {idx + 1} of {W.length} evaluated · ← → keys</span>
+          <div className="scrub-title" aria-live="polite">{w.id} <span className="muted" style={{ fontSize: "0.5em" }}>· Fri {dshort(w.F)} → {w.holidayMonday ? "Tue" : "Mon"} {dshort(w.open)}{w.holidayMonday ? " (Monday holiday)" : ""} · {w.season === "EDT" ? "US daylight time" : "US standard time"}</span></div>
+          <span className="scrub-nav">
+            <button type="button" className="btn btn-ghost" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label="Earlier weekend">◀ Earlier</button>
+            <span className="caption">{idx + 1} of {W.length}</span>
+            <button type="button" className="btn btn-ghost" onClick={() => go(idx + 1)} disabled={idx === W.length - 1} aria-label="Later weekend">Later ▶</button>
+          </span>
         </div>
-        <div className="ticks" role="group" aria-label="Evaluated weekends" onKeyDown={onKey}>
+        <div className="ticks" role="group" aria-label="Evaluated weekends (arrow keys move between weekends)" onKeyDown={onKey}>
           {W.map((x, i) => {
             const mag = Math.max(...data.tickers.map((t) => Math.abs(x.items[t]?.S ?? 0)));
             return (
-              <button key={x.id} type="button" className={`tick${feat.has(x.id) ? " t-feat" : ""}`} aria-pressed={i === idx} aria-label={`${x.id}, largest outcome ${mag.toFixed(0)} bps`}
+              <button key={x.id} ref={(el) => { tickRefs.current[i] = el; }} tabIndex={i === idx ? 0 : -1} type="button" className={`tick${feat.has(x.id) ? " t-feat" : ""}`} aria-pressed={i === idx} aria-label={`${x.id}, largest outcome ${mag.toFixed(0)} bps`}
                 title={`${x.id} · largest |S| ${mag.toFixed(0)} bps`} style={{ height: `${Math.min(100, 22 + Math.sqrt(mag) * 2.2)}%` }} onClick={() => setIdx(i)} />
             );
           })}
@@ -63,7 +73,7 @@ export default function Replay({ data, initial }: { data: Pick<WebData, "weekend
             <tbody>
               {rows.map(({ t, it }) => (
                 <tr key={t} style={{ opacity: focus && focus !== t ? 0.4 : 1 }}>
-                  <td><b>{t}</b></td><td className="data">{bps(it.rBps, 0)}</td><td className="data">{bps(it.sBps, 0)}</td><td className="data">{bps(it.restBps, 0)}</td>
+                  <td><b>{t}</b></td>{(() => { const d = decomposition(it.rBps, it.sBps); return <><td className="data">{bps(d.R, 0)}</td><td className="data">{bps(d.s, 0)}</td><td className="data">{bps(d.rest, 0)}</td></>; })()}
                   <td className="data">{it.status === "call" ? bps(it.shat, 0) : "NO CALL"}</td><td className="data" style={{ color: "var(--after)" }}>{bps(it.S, 0)}</td>
                   <td className="data">{it.err.model.toFixed(0)}</td><td className="data">{it.err.b0.toFixed(0)}</td><td className="data">{it.err.b1.toFixed(0)}</td><td className="data">{it.err.b2.toFixed(0)}</td>
                 </tr>
@@ -73,6 +83,14 @@ export default function Replay({ data, initial }: { data: Pick<WebData, "weekend
             </tbody>
           </table>
         </div>
+        <details style={{ marginTop: 14 }}>
+          <summary className="display" style={{ cursor: "pointer", fontSize: 20, minHeight: 44, display: "flex", alignItems: "center" }}>Weekends dropped, and why</summary>
+          <div className="tscroll"><table className="t">
+            <thead><tr><th>Ticker</th><th>Weekends since launch</th><th>Evaluated</th><th>Before its pools had data</th><th>Warm-up (not enough history yet)</th><th>Failed a data-quality gate</th><th>No clean outcome hour</th></tr></thead>
+            <tbody>{data.tickers.map((t) => { const e = exclusions[t]; return e ? <tr key={t}><td><b>{t}</b></td><td className="data">{e.tickerWeekends}</td><td className="data">{e.evaluated}</td><td className="data">{e["pre-data"]}</td><td className="data">{e["warm-up"]}</td><td className="data">{e["data-quality"]}</td><td className="data">{e["outcome-unavailable"]}</td></tr> : null; })}</tbody>
+          </table></div>
+          <p className="caption">Warm-up weekends are not quality exclusions: the rule needs 80 earlier 6-hour windows and 13 earlier weekends before its first call. Full detail on <a href="/method#m-exc">/method</a>.</p>
+        </details>
         <p className="caption">Fit on this weekend&apos;s call (from earlier weekends only): â = {w.fit.ahat.toFixed(3)}, ĉ = {w.fit.chat.toFixed(3)}, b̂₂ = {w.fit.b2hat.toFixed(3)}. Baselines: no move (S = 0), back to Friday (S = −R), unsplit (S = b̂₂ × R).</p>
       </section>
     </>
