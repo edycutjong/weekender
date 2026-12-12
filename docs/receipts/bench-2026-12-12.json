@@ -1,0 +1,35 @@
+{
+ "measuredAtUtc": "2026-12-12T05:34:03Z",
+ "machine": "Apple M1 Max × 10 · darwin 27.2.0 · node v22.22.0",
+ "gitHead": "0b83fa1",
+ "backtest": {
+  "sec": 25.2,
+  "exit": 0,
+  "reproducesCommittedFile": true,
+  "sha256": "5f14d414f60ac938",
+  "tail": "  deployed beats B0: false · beats B2: false · abstain > 70%: true · live-call majority abstain: pending 2026-W50 |  | wrote data/backtest.json (322 kB), data/kappa-inputs.csv (294 rows) in 24.6 s"
+ },
+ "verifyOffline": {
+  "sec": 24.3,
+  "exit": 0,
+  "tail": "PASS verify_offline: 28 passed, 0 failed, 23.4 s, no network"
+ },
+ "coldClone": {
+  "cloneSec": 0.3,
+  "installSec": 3.1,
+  "installExit": 0,
+  "buildSec": 20.8,
+  "buildExit": 0,
+  "serverReadySec": 0.9,
+  "pageSecFirstRequest": {
+   "/": 0.01,
+   "/weekends": 0.09,
+   "/method": 0.01,
+   "/ledger": 0.01,
+   "/seal": 0.02,
+   "/me": 0.01
+  },
+  "totalCloneToFirstPageSec": 25.1,
+  "note": "no API key and no data/raw: the zero-config path (committed fixtures + the chain). The pnpm content store on this machine was warm, so the install time is a lower bound for a first-ever install"
+ }
+}
