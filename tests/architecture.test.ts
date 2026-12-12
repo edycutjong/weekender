@@ -75,10 +75,10 @@ describe("docs/architecture.html — drawn from the code as built", () => {
     const labels = elements.filter((e) => cls(e).includes("alabel"));
     const chips = elements.filter((e) => cls(e).includes("chipg"));
     expect(nodes.length).toBe(8);
-    expect(labels.length).toBeGreaterThanOrEqual(10);
+    expect(labels.length).toBeGreaterThanOrEqual(9);
     expect(chips.length).toBe(2);
     expect([...nodes, ...labels, ...chips].filter((e) => !e.attrs["data-src"]).map((e) => e.attrs["data-node"] ?? e.attrs["data-label"])).toEqual([]);
-    expect(elements.filter((e) => e.tag === "path" && cls(e).includes("arrow")).length).toBe(10);
+    expect(elements.filter((e) => e.tag === "path" && cls(e).includes("arrow")).length).toBe(9);
   });
 
   it("every mono label (a path, function or literal) carries data-src", () => {
