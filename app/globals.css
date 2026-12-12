@@ -120,6 +120,7 @@ a:hover { text-decoration-thickness: 2px; }
 .roll-banner { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-bottom: 2px solid var(--ink); }
 .roll-banner h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1; }
 .roll-more { margin-left: auto; font-size: 16px; }
+.roll-note { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--muted); }
 .roll-head {
   display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 10px 14px;
   border-bottom: 1px solid var(--rule-2); background: var(--paper-2);
@@ -255,6 +256,8 @@ table.t tr.win td { background: color-mix(in srgb, var(--hit) 8%, transparent); 
 .chip-jump { border-color: var(--after); color: var(--after); text-transform: none; letter-spacing: .04em; }
 .chip-jump:hover { background: var(--after); color: var(--bg); }
 .caption { font-size: 16px; color: var(--muted); }
+.scrub-nav { display: inline-flex; gap: 10px; align-items: center; }
+.scrub-nav .btn { min-height: 44px; padding: 6px 12px; font-size: 16px; }
 
 /* ------------------------------------------------------------------ small charts (method) */
 .mini { width: 100%; height: auto; display: block; background: color-mix(in srgb, var(--bg) 90%, white); border: 1px solid var(--rule-2); }
@@ -302,7 +305,8 @@ footer.foot p { margin: 0 0 6px; }
   .ax-mark.mk-f { display: none; }
   .v-checks li { grid-template-columns: 90px 1fr; }
   .brand-sub { display: none; }
-  .nav a { padding: 8px 10px; font-size: 17px; }
+  .nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .nav a { padding: 8px 6px; font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

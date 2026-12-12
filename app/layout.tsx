@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <header className="masthead">
           <div className="wrap">
-            <Link href="/" className="brand"><span className="brand-mark">Weekend Desk</span><span className="brand-sub">the weekend move, read at the bell</span></Link>
+            <Link href="/" className="brand"><span className="brand-mark">Weekend Desk</span><span className="brand-sub">the weekend move, read 30 min after the open</span></Link>
             <Nav />
           </div>
         </header>
