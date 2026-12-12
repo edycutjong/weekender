@@ -234,7 +234,7 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary,
   const inBand = called && pastO && it.lo !== null && it.hi !== null ? it.S >= it.lo && it.S <= it.hi : null;
 
   return (
-    <div className={`lane${dim ? " lane-dim" : ""}`}>
+    <div className={`lane${dim ? " lane-dim" : ""}`} role="group" aria-label={`${tk}: weekend ${bps(it.rBps)} bps; ${called ? `call ${bps(it.shat)} bps` : "no call"}; open ${bps(it.S)} bps${called ? (Math.sign(it.S) === Math.sign(it.shat!) ? ", right way" : ", wrong way") : ""}`}>
       <div className="lane-id">
         <span className="tk">{tk}</span>
         {pools ? <span className="lane-sub">{pools} pools</span> : null}
