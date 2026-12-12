@@ -11,7 +11,7 @@ export const revalidate = 60;
 const C = { bg: "#E3EAEB", paper: "#D6E0E2", ink: "#14201F", muted: "#55666A", before: "#1F5F8B", after: "#B53318", hit: "#2C6E49", rule: "#A9BBBE", rule2: "#7F979B" };
 const font = (f: string) => readFileSync(join(process.cwd(), "web/og-fonts", f));
 // the brand mark (same geometry as app/icon.svg; hexes resolved because an <img> data URI has no CSS variables)
-const MARK = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="20" y="20" width="472" height="472" rx="108" fill="#E3EAEB" stroke="#14201F" stroke-width="24"/><line x1="140" x2="140" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="236" x2="236" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="404" x2="404" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="168" y2="168" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="404" y2="404" stroke="#A9BBBE" stroke-width="6"/><line x1="300" x2="300" y1="76" y2="436" stroke="#B53318" stroke-width="16" stroke-linecap="round"/><path d="M84 350 L122 320 L158 342 L196 296 L234 318 L272 272 L300 286" fill="none" stroke="#1F5F8B" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 286 L366 168 L424 180" fill="none" stroke="#B53318" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/><circle cx="424" cy="180" r="32" fill="#B53318"/></svg>').toString("base64")}`;
+const MARK = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="20" y="20" width="472" height="472" rx="108" fill="#E3EAEB" stroke="#14201F" stroke-width="24"/><line x1="118" x2="118" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="196" x2="196" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="140" y2="140" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="400" y2="400" stroke="#A9BBBE" stroke-width="6"/><line x1="262" x2="262" y1="72" y2="440" stroke="#B53318" stroke-width="12" stroke-linecap="round"/><path d="M58 318 L96 290 L130 308 L166 276 L200 290 L236 262 L262 270" fill="none" stroke="#1F5F8B" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M262 270 L292 238 L330 238" fill="none" stroke="#B53318" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><line x1="374" x2="374" y1="44" y2="468" stroke="#14201F" stroke-width="14"/><rect x="318" y="150" width="112" height="176" rx="24" fill="#14201F"/><circle cx="374" cy="238" r="30" fill="#B53318" stroke="#E3EAEB" stroke-width="10"/></svg>').toString("base64")}`;
 const sg = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(Math.round(x))}`);
 
 function Grid() {
@@ -47,7 +47,7 @@ function Trace({ w, tk, width, height }: { w: WebWeekend; tk: string; width: num
         <circle cx={xO} cy={Y(tO)} r={9} fill={C.after} stroke={C.bg} strokeWidth={3} />
       </svg>
       <div style={{ position: "absolute", left: 4, top: Y(0) + 4, display: "flex", fontFamily: "Mono", fontSize: 19, color: C.ink }}>FRIDAY CLOSE = 0</div>
-      <div style={{ position: "absolute", left: xO - 150, top: Y(tO) - 44, display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 30, color: C.after }}>{pc(tO)} vs Fri</div>
+      <div style={{ position: "absolute", left: xO - 150, top: Y(tO) - 38, display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 30, color: C.after }}>{pc(tO)} vs Fri</div>
       {callLevel !== null && <div style={{ position: "absolute", left: xA + 8, top: Y(callLevel) + 5, display: "flex", padding: "0 4px", background: C.bg, fontFamily: "Mono", fontSize: 19, color: C.before }}>CALL {sg(it.shat)} from Sun</div>}
     </div>
   );
@@ -64,7 +64,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const blockId = id === "latest" ? upcomingBlock() : id;
   const live = /^\d{4}-W\d{2}$/.test(blockId) && !replayById(blockId) ? (await liveCall(blockId)).call : null;
   const head = (left: string) => (
-    <div style={{ display: "flex", justifyContent: "space-between", width: "100%", padding: "14px 40px", background: C.paper, borderBottom: `2px solid ${C.ink}`, fontFamily: "Mono", fontSize: 19, color: C.muted, letterSpacing: 0 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", width: "100%", padding: "20px 40px 12px", background: C.paper, borderBottom: `2px solid ${C.ink}`, fontFamily: "Mono", fontSize: 19, color: C.muted, letterSpacing: 0 }}>
       <span>{left}</span><span style={{ color: C.ink }}>Data by CoinGecko API</span>
     </div>
   );

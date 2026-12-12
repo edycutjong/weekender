@@ -14,7 +14,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://weekend-desk.vercel.ap
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Weekend Desk — seal a call for Monday's open on Solana, score it at the bell", template: "%s · Weekend Desk" },
+  title: { default: "Weekend Desk — Monday's open, called from weekend xStock trading and scored after the bell", template: "%s · Weekend Desk" },
   description: "Tokenized stocks trade all weekend while the NYSE is shut. Weekend Desk splits each weekend's xStock move into a SOL-explained part and the rest, seals a call for Monday's open on Solana before the bell, and scores it after. Data by CoinGecko API.",
   openGraph: { type: "website", siteName: "Weekend Desk", images: [{ url: "/api/og/latest", width: 1200, height: 630, alt: "Weekend Desk share card: the latest weekend's biggest xStock move while the NYSE was shut, split into the SOL-explained part and the rest, and the chart-recorder trace through Monday's open" }] },
   twitter: { card: "summary_large_image", images: [{ url: "/api/og/latest", alt: "Weekend Desk share card: the latest weekend's biggest xStock move while the NYSE was shut, split into the SOL-explained part and the rest, and the chart-recorder trace through Monday's open" }] },
