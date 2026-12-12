@@ -1,0 +1,57 @@
+{
+ "block": "2026-W49",
+ "wallets": 1,
+ "countedSeals": 1,
+ "cohorts": {
+  "main": {
+   "wallets": 0,
+   "picks": 0,
+   "hits": 0
+  },
+  "later-information": {
+   "wallets": 1,
+   "picks": 3,
+   "hits": 1
+  }
+ },
+ "rows": [
+  {
+   "signature": "45TKMnn58sc3Jd7y5KrxisLZYv988TvAtkhnYzUzTbsr9H1m6UCm9oFTs6TLcsuHc61XEPKRBV89dHKUEone9M3F",
+   "signer": "J2dqbx7MTCwwjiiaAUKEBaRzBG2mVfJTJLyYRgvZTBMC",
+   "blockTime": 1797053018,
+   "sealLagMin": 7644,
+   "cohort": "later-information",
+   "standing": "counted",
+   "picks": [
+    {
+     "ticker": "SPYx",
+     "dir": "up",
+     "S": -100.9,
+     "floorBps": 51.8,
+     "hit": false
+    },
+    {
+     "ticker": "NVDAx",
+     "dir": "flat",
+     "S": -802,
+     "floorBps": 83.8,
+     "hit": false
+    },
+    {
+     "ticker": "TSLAx",
+     "dir": "down",
+     "S": -1416.1,
+     "floorBps": 68.2,
+     "hit": true
+    }
+   ],
+   "hits": 1,
+   "scored": 3
+  }
+ ],
+ "cluster": "devnet",
+ "rehearsal": true,
+ "scoredAtUtc": "2026-12-12T05:23:56Z",
+ "outcomeSource": "data/rehearsal/devnet-2026-W49/score.json (the desk's outcome hour)",
+ "floorsFrom": "verified call JSON"
+}

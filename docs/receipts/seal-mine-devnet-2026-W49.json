@@ -1,0 +1,13 @@
+{
+ "rehearsal": true,
+ "block": "2026-W49",
+ "memo": "wd1u|2026-W49|SPYx:up,NVDAx:flat,TSLAx:down",
+ "tagLamports": 1000,
+ "signature": "45TKMnn58sc3Jd7y5KrxisLZYv988TvAtkhnYzUzTbsr9H1m6UCm9oFTs6TLcsuHc61XEPKRBV89dHKUEone9M3F",
+ "reader": "J2dqbx7MTCwwjiiaAUKEBaRzBG2mVfJTJLyYRgvZTBMC",
+ "listedOnDeskAddress": true,
+ "memoReadBack": true,
+ "ledgerKind": "outside",
+ "ledgerSigner": "J2dqbx7MTCwwjiiaAUKEBaRzBG2mVfJTJLyYRgvZTBMC",
+ "explorer": "https://explorer.solana.com/tx/45TKMnn58sc3Jd7y5KrxisLZYv988TvAtkhnYzUzTbsr9H1m6UCm9oFTs6TLcsuHc61XEPKRBV89dHKUEone9M3F?cluster=devnet"
+}
