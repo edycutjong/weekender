@@ -9,6 +9,14 @@ Data by CoinGecko API.
 
 Work in progress. Run: `pnpm install`, then `pnpm spike` (needs `COINGECKO_API_KEY`).
 
+## 🎬 See it
+
+<p align="center">
+  <a href="https://weekend-desk.vercel.app/weekends?w=2026-W47"><img src="docs/broll.gif" alt="The live /weekends page replaying 2026-W47 at real speed: three of the six pens (SPYx, QQQx, NVDAx) draw the weekend in steel blue while the NYSE is shut, pass the anchor where the call is fixed, and turn vermilion at Monday's bell; each lane then shows its call, its band and the open 30 minutes after the bell, all three stamped WRONG WAY · OUT OF BAND." width="100%"></a>
+</p>
+
+A real capture of the live site at 1× speed: [`/weekends?w=2026-W47`](https://weekend-desk.vercel.app/weekends?w=2026-W47), three of its six lanes. That weekend is the one the page's own "Largest model error" chip points to, picked by the rule, not by hand. It is a replay by the frozen rule v1 (not sealed at the time), so every call on it is a miss you can check.
+
 ## 🏗️ Architecture
 
 <p align="center">
