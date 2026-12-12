@@ -18,10 +18,15 @@ function flatten(o: any, p = ""): [string, string][] {
 
 /** Dot-and-interval chart: one row per label, one or two series. */
 function IntervalChart({ rows, lo, hi, zero = 0, fmt = f2, legend }: { rows: { label: string; a: { value: number; lo: number; hi: number }; b?: { value: number; lo: number; hi: number } }[]; lo: number; hi: number; zero?: number; fmt?: (x: number) => string; legend: [string, string?] }) {
-  const W = 640, L = 80, R = 20, rowH = 34, H = rows.length * rowH + 44;
+  const W = 640, L = 80, R = 24, rowH = 34, H = rows.length * rowH + 40;
   const X = (v: number) => L + ((v - lo) / (hi - lo)) * (W - L - R);
-  const ticks = [lo, (lo + zero) / 2, zero, (zero + hi) / 2, hi].filter((v, i, a) => a.indexOf(v) === i);
+  const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw) ?? 10 * mag;
+  const ticks: number[] = [];
+  for (let t = Math.ceil((lo - zero) / step) * step + zero; t <= hi + 1e-9; t += step) ticks.push(Math.abs(t) < 1e-9 ? 0 : +t.toFixed(6));
   return (
+    <>
+    <div className="mini-legend" aria-hidden="true"><span><i className="dot-a" /> {legend[0]}</span>{legend[1] && <span><i className="dot-b" /> {legend[1]}</span>}<span className="muted">lines: 95% interval</span></div>
     <svg className="mini" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${legend.join(" vs ")} by ticker with 95% intervals`}>
       <line x1={X(zero)} x2={X(zero)} y1="8" y2={H - 28} className="zero" />
       {ticks.map((t) => <text key={t} x={X(t)} y={H - 10} textAnchor="middle">{fmt(t)}</text>)}
@@ -36,8 +41,8 @@ function IntervalChart({ rows, lo, hi, zero = 0, fmt = f2, legend }: { rows: { l
           </g>
         );
       })}
-      <g transform={`translate(${W - 260}, 4)`}><circle cx="6" cy="6" r="5" className="pt" /><text x="16" y="11">{legend[0]}</text>{legend[1] && <><circle cx="126" cy="6" r="5" className="pt-open" /><text x="136" y="11">{legend[1]}</text></>}</g>
     </svg>
+    </>
   );
 }
 
@@ -88,8 +93,8 @@ export default function MethodPage() {
           <p>Headline rule (frozen): {bt.headline.rule}. Result: deployed beats no move <b>{String(bt.headline.deployedBeatsB0)}</b>, beats unsplit <b>{String(bt.headline.deployedBeatsB2)}</b>, abstain {pct(bt.headline.abstainRate)} → <b>switch applied</b>: lead with {bt.headline.lead}.</p>
         </div>
         <div className="cols" style={{ marginTop: 12 }}>
-          <div className="cell"><div className="k">κ (SOL-explained)</div><div className="big">{ci(bt.kappa.kappa)}</div><p>n = {bt.kappa.n} ticker-weekends, {bt.kappa.weekends} weekends.</p></div>
-          <div className="cell"><div className="k">κ_rest</div><div className="big">{ci(bt.kappa.kappaRest)}</div><p>{bt.kappa.scope}.</p></div>
+          <div className="cell"><div className="k"><span className="lc">κ</span> (SOL-explained)</div><div className="big">{ci(bt.kappa.kappa)}</div><p>n = {bt.kappa.n} ticker-weekends, {bt.kappa.weekends} weekends.</p></div>
+          <div className="cell"><div className="k"><span className="lc">κ_rest</span></div><div className="big">{ci(bt.kappa.kappaRest)}</div><p>{bt.kappa.scope}.</p></div>
           <div className="cell"><div className="k">Hit rate (calls made)</div><div className="big">{pct(bt.hitRateNonAbstained.value)}</div><p>[{pct(bt.hitRateNonAbstained.lo)}, {pct(bt.hitRateNonAbstained.hi)}] on {bt.k6.nonAbstained} calls; abstain {pct(bt.k6.abstainRate)} ({bt.k6.abstained} of {bt.k6.evaluatedRows}).</p></div>
           <div className="cell"><div className="k">80% band coverage</div><div className="big">{pct(bt.inBand.pooled.value)}</div><p>[{pct(bt.inBand.pooled.lo)}, {pct(bt.inBand.pooled.hi)}], n = {bt.inBand.pooled.n}; nominal {pct(bt.inBand.nominal)}. {bt.inBand.unbanded.n} rows had no band yet.</p></div>
         </div>
@@ -112,19 +117,19 @@ export default function MethodPage() {
       </section>
 
       <section className="sheet" aria-labelledby="m-beta">
-        <div className="sheet-h"><h2 id="m-beta">β dark vs β open — what we got wrong</h2><span className="note">{bt.betaDarkVsOpen.scope}</span></div>
+        <div className="sheet-h"><h2 id="m-beta"><span className="lc">β</span> dark vs <span className="lc">β</span> open — what we got wrong</h2><span className="note">{bt.betaDarkVsOpen.scope}</span></div>
         <p className="prose">{bt.betaDarkVsOpen.reading}</p>
         <IntervalChart rows={T.map((t) => ({ label: t, a: bd[t].dark, b: bd[t].open }))} lo={-0.1} hi={0.5} legend={["β_dark (weekend)", "β_open (NYSE hours)"]} />
         <p className="caption">{bt.betaDarkVsOpen.windows}</p>
       </section>
 
       <section className="sheet" aria-labelledby="m-pk">
-        <div className="sheet-h"><h2 id="m-pk">κ per ticker</h2><span className="note">{bt.perTickerKappa.scope}</span></div>
+        <div className="sheet-h"><h2 id="m-pk"><span className="lc">κ</span> per ticker</h2><span className="note">{bt.perTickerKappa.scope}</span></div>
         <IntervalChart rows={T.map((t) => ({ label: t, a: pk[t].kappa, b: pk[t].kappaRest }))} lo={-3.5} hi={3.5} legend={["κ", "κ_rest"]} />
         <p className="caption"><b>Multiplicity:</b> {bt.perTickerKappa.note}</p>
         <div className="tscroll" style={{ marginTop: 10 }}>
           <table className="t">
-            <thead><tr><th>Ticker</th><th>Weight in pooled κ</th><th>σ (bps)</th><th>κ</th><th>κ_rest</th><th>In band</th><th>USDC/USDT volume share</th></tr></thead>
+            <thead><tr><th>Ticker</th><th>Weight in pooled <span className="lc">κ</span></th><th><span className="lc">σ</span> (bps)</th><th><span className="lc">κ</span></th><th><span className="lc">κ_rest</span></th><th>In band</th><th>USDC/USDT volume share</th></tr></thead>
             <tbody>{T.map((t) => (
               <tr key={t}><td><b>{t}</b></td><td className="data">{pct(bt.kappa.weightShare[t])}</td><td className="data">{bt.kappa.sigmaBps[t].toFixed(0)}</td><td className="data">{ci(pk[t].kappa)}</td><td className="data">{ci(pk[t].kappaRest)}</td>
                 <td className="data">{bt.inBand.perTicker[t] ? `${pct(bt.inBand.perTicker[t].coverage)} (n ${bt.inBand.perTicker[t].n})` : "—"}</td>
@@ -144,7 +149,7 @@ export default function MethodPage() {
         <div className="sheet-h"><h2 id="m-rob">Robustness</h2><span className="note">the same κ fit on other cuts</span></div>
         <div className="tscroll">
           <table className="t">
-            <thead><tr><th>Cut</th><th>n</th><th>κ</th><th>κ_rest</th></tr></thead>
+            <thead><tr><th>Cut</th><th>n</th><th><span className="lc">κ</span></th><th><span className="lc">κ_rest</span></th></tr></thead>
             <tbody>
               <tr><td>Headline (USDC/USDT pools)</td><td className="data">{bt.kappa.n}</td><td className="data">{ci(bt.kappa.kappa)}</td><td className="data">{ci(bt.kappa.kappaRest)}</td></tr>
               <tr><td>Fresh prices only (no carried hour at F, A or O)</td><td className="data">{rob.freshOnly.n}</td><td className="data">{ci(rob.freshOnly.kappa)}</td><td className="data">{ci(rob.freshOnly.kappaRest)}</td></tr>
