@@ -20,6 +20,8 @@ PASS  data/kappa-inputs.csv = recomputed rows (byte for byte) — 294 rows
 PASS  CSV header is the published column list
 PASS  κ refitted from the CSV alone (WLS, weights 1/σ_k²) = headline κ — 0.057237 vs 0.05723700635
 PASS  κ_rest refitted from the CSV alone = headline κ_rest — -0.011250 vs -0.01124995604
+PASS  devnet wd1rec record memo: rule hash = RULE.md
+PASS  devnet wd1rec record memo: backtest sha256 = data/backtest.json (this exact file was on chain at that block time) — 5f14d414f60ac938
 info  devnet 2026-W50-REHEARSAL: K4 memo-size test (call-shaped, not a block), skipped
 PASS  devnet 2026-W49: sha256(call.json) = memo sha256 — dd23e015a97fed7c
 PASS  devnet 2026-W49: memoBody(call.json) = memo call field — SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC
@@ -29,5 +31,5 @@ PASS  devnet 2026-W49: the backtest's call = the sealed call (same rule, same da
 PASS  devnet 2026-W49: backtest model values = sealed call model values (at the sealed 0.1-bps precision)
 PASS  at least one recorded desk call memo verified (data/chain/) — 1 verified
 
-PASS verify_offline: 26 passed, 0 failed, 22.1 s, no network
+PASS verify_offline: 28 passed, 0 failed, 19.8 s, no network
 ```
