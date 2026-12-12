@@ -68,3 +68,59 @@ export function mulberry32(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/**
+ * Weighted least squares with any number of regressors (columns of X), solved from the normal equations by Gaussian elimination
+ * with partial pivoting. Used only by descriptive robustness rows (the intercept refit); the rule itself uses the closed forms above.
+ * Returns null when the system is singular.
+ */
+export function wls(X: number[][], y: number[], w: number[]): number[] | null {
+  const p = X[0]?.length ?? 0;
+  if (!p || X.length !== y.length) return null;
+  const A = Array.from({ length: p }, () => new Array(p + 1).fill(0));
+  for (let i = 0; i < y.length; i++) {
+    for (let r = 0; r < p; r++) {
+      for (let c = 0; c < p; c++) A[r][c] += w[i] * X[i][r] * X[i][c];
+      A[r][p] += w[i] * X[i][r] * y[i];
+    }
+  }
+  const scale = Math.max(...A.map((row, r) => Math.abs(row[r])));
+  for (let c = 0; c < p; c++) {
+    let piv = c;
+    for (let r = c + 1; r < p; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+    if (!(Math.abs(A[piv][c]) > 1e-12 * scale)) return null;
+    [A[c], A[piv]] = [A[piv], A[c]];
+    for (let r = 0; r < p; r++) {
+      if (r === c) continue;
+      const f = A[r][c] / A[c][c];
+      for (let k = c; k <= p; k++) A[r][k] -= f * A[c][k];
+    }
+  }
+  return A.map((row, r) => row[p] / row[r]);
+}
+
+/**
+ * Cluster (block) bootstrap: resample whole clusters with replacement, `resamples` times, from a seeded mulberry32 stream, and evaluate
+ * `stat` on the concatenated rows of each replicate. Clusters are weekends here, so rows of the same weekend (six tickers, one SOL move)
+ * always travel together. A paired comparison is a stat that returns a difference computed on the same replicate rows.
+ * Replicates where `stat` is not finite (e.g. a singular fit) are counted in `dropped`, never silently replaced.
+ */
+export function clusterBootstrap<T>(clusters: T[][], stat: (rows: T[]) => number, resamples: number, seed: number): { reps: number[]; dropped: number } {
+  const rnd = mulberry32(seed);
+  const n = clusters.length;
+  const reps: number[] = [];
+  let dropped = 0;
+  for (let b = 0; b < resamples; b++) {
+    const rows: T[] = [];
+    for (let j = 0; j < n; j++) rows.push(...clusters[Math.floor(rnd() * n)]);
+    const v = stat(rows);
+    if (Number.isFinite(v)) reps.push(v); else dropped++;
+  }
+  return { reps, dropped };
+}
+
+/** Percentile interval (type 7 quantiles) of bootstrap replicates: [q(α/2), q(1 − α/2)]. */
+export function percentileCI(reps: number[], level = 0.95): [number, number] {
+  const a = (1 - level) / 2;
+  return [quantile(reps, a), quantile(reps, 1 - a)];
+}
