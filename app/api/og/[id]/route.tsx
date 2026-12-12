@@ -10,6 +10,8 @@ import type { WebWeekend } from "../../../../web/types";
 export const revalidate = 60;
 const C = { bg: "#E3EAEB", paper: "#D6E0E2", ink: "#14201F", muted: "#55666A", before: "#1F5F8B", after: "#B53318", hit: "#2C6E49", rule: "#A9BBBE", rule2: "#7F979B" };
 const font = (f: string) => readFileSync(join(process.cwd(), "web/og-fonts", f));
+// the brand mark (same geometry as app/icon.svg; hexes resolved because an <img> data URI has no CSS variables)
+const MARK = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="20" y="20" width="472" height="472" rx="108" fill="#E3EAEB" stroke="#14201F" stroke-width="24"/><line x1="140" x2="140" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="236" x2="236" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="404" x2="404" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="168" y2="168" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="404" y2="404" stroke="#A9BBBE" stroke-width="6"/><line x1="300" x2="300" y1="76" y2="436" stroke="#B53318" stroke-width="16" stroke-linecap="round"/><path d="M84 350 L122 320 L158 342 L196 296 L234 318 L272 272 L300 286" fill="none" stroke="#1F5F8B" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 286 L366 168 L424 180" fill="none" stroke="#B53318" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/><circle cx="424" cy="180" r="32" fill="#B53318"/></svg>').toString("base64")}`;
 const sg = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(Math.round(x))}`);
 
 function Grid() {
@@ -109,7 +111,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       <Grid />
       {head(`WEEKEND DESK · ${w.id} · REPLAYED BY THE FROZEN RULE`)}
       <div style={{ display: "flex", flexDirection: "column", padding: "14px 40px 0" }}>
-        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 24, color: C.muted }}>Tokenized stocks trade on Solana all weekend. The NYSE doesn&apos;t.</div>
+        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 22, color: C.muted }}>xStocks trade on Solana all weekend while the NYSE is shut. Pool prices, not the NYSE print.</div>
         <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
           <span style={{ textTransform: "none" }}>{tk}</span><span>:&nbsp;</span><span style={{ color: C.before }}>{big(d.R)} bps</span><span style={{ fontSize: 34, color: C.before }}>&nbsp;({pc(d.R)})</span><span>&nbsp;while the NYSE was shut</span>
         </div>
@@ -121,13 +123,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{big(d.s)} SOL</div>
             <div style={{ display: "flex", alignItems: "center", paddingLeft: 14, flexGrow: 1, background: "#F2D6CC", color: C.after }}>{big(d.rest)} THE REST · SPLIT, BPS</div>
           </div>
-
+          {it.coinSnapBps !== null && it.coinSnapBps !== undefined && (
+            <div style={{ display: "flex", fontFamily: "Sans", fontSize: 20, color: C.muted }}>
+              CoinGecko&apos;s own {tk} price, same hours:<span style={{ fontFamily: "Mono", color: C.ink, marginLeft: 8 }}>{big(Math.round(it.coinSnapBps))} bps</span>
+            </div>
+          )}
         </div>
       </div>
       <div style={{ display: "flex", padding: "8px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={232} /></div>
       <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 24, letterSpacing: 2 }}>
         <span style={{ color: C.before }}>STEEL PEN · NYSE SHUT</span>
-        <span style={{ display: "flex", color: C.ink, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}>WEEKEND DESK<span style={{ fontFamily: "Mono", fontWeight: 500, fontSize: 19, letterSpacing: 0, color: C.muted, marginLeft: 12, marginTop: 6 }}>weekend-desk.vercel.app</span></span>
+        <span style={{ display: "flex", alignItems: "center", color: C.ink, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}><img src={MARK} width={30} height={30} style={{ marginRight: 10 }} alt="" />WEEKEND DESK<span style={{ fontFamily: "Mono", fontWeight: 500, fontSize: 19, letterSpacing: 0, color: C.muted, marginLeft: 12, marginTop: 6 }}>weekend-desk.vercel.app</span></span>
         <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
       </div>
       <div style={{ position: "absolute", left: 70, top: 316, display: "flex", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>
