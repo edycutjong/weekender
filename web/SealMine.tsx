@@ -73,7 +73,7 @@ function Inner({ cluster }: { cluster: "mainnet" | "devnet" }) {
     return () => { stop = true; };
   }, [sig, phase, cluster]);
 
-  if (!prep) return <p className="caption" role="status">Reading the coming weekend…</p>;
+  if (!prep) return err ? <p className="sm-err" role="alert">Could not reach the site's seal service: {err}. Reload to try again.</p> : <p className="caption" role="status">Reading the coming weekend…</p>;
   if (prep.error && !prep.closed) return <div className="strip"><b>Not ready</b><span>{prep.error} Reload to try again.</span></div>;
   if (prep.closed) return <div className="strip"><b>Closed</b><span>{prep.error ?? `The window for ${prep.blockId} closed at the bell.`}</span></div>;
   const explorer = sig ? `https://explorer.solana.com/tx/${sig}${cluster === "devnet" ? "?cluster=devnet" : ""}` : null;

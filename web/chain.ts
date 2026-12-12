@@ -1,5 +1,5 @@
 import "server-only";
-// Server-side Solana reads (JSON-RPC over fetch, cached 30 s). The RPC URL is a server env var (a keyed endpoint in production);
+// Server-side Solana reads (JSON-RPC over fetch). Bounded by page-level revalidation (/, /ledger and /api/ledger regenerate at most every 30 s); a POST fetch is not relied on for caching. The RPC URL is a server env var (a keyed endpoint in production);
 // without it the public endpoint is used and the page says so. Nothing here signs anything.
 import desk from "../desk.json";
 import { memoTexts, parseMemo, type ParsedMemo } from "../lib/canonical.ts";
