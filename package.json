@@ -19,7 +19,10 @@
     "ledger": "tsx scripts/ledger.ts",
     "rule:memo": "tsx scripts/rule_memo.ts",
     "rehearse:devnet": "tsx scripts/rehearse.ts --cluster devnet",
-    "rehearse:localnet": "tsx scripts/rehearse.ts --cluster localnet"
+    "rehearse:localnet": "tsx scripts/rehearse.ts --cluster localnet",
+    "backtest": "tsx scripts/backtest.ts",
+    "verify": "tsx scripts/verify_offline.ts",
+    "refetch:sample": "tsx scripts/refetch_sample.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
