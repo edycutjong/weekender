@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Weekend Desk — a weekend trace in steel blue that turns vermilion at the Monday bell">
+<rect x="20" y="20" width="472" height="472" rx="108" fill="#E3EAEB" stroke="#14201F" stroke-width="24"/>
+<line x1="140" x2="140" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="236" x2="236" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="404" x2="404" y1="44" y2="468" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="168" y2="168" stroke="#A9BBBE" stroke-width="6"/><line x1="44" x2="468" y1="404" y2="404" stroke="#A9BBBE" stroke-width="6"/>
+<line x1="300" x2="300" y1="76" y2="436" stroke="var(--accent, #B53318)" stroke-width="16" stroke-linecap="round"/>
+<path d="M84 350 L122 320 L158 342 L196 296 L234 318 L272 272 L300 286" fill="none" stroke="var(--primary, #1F5F8B)" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M300 286 L366 168 L424 180" fill="none" stroke="var(--accent, #B53318)" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="424" cy="180" r="32" fill="var(--accent, #B53318)"/>
+</svg>
