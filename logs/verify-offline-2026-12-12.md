@@ -4,7 +4,7 @@
 PASS  RULE.md sha256 = data/backtest.json ruleHash — 7c8c05db6e059ee1
 PASS  RULE.md sha256 = docs/receipts/rule-freeze.json
 PASS  fixture sha256 = data/backtest.json fixture.sha256 — 4592007b34c3a75f
-PASS  backtest recomputed from the fixture = data/backtest.json (7849 numbers compared)
+PASS  backtest recomputed from the fixture = data/backtest.json (7865 numbers compared)
 PASS    κ = 0.05723700635
 PASS    κ lo = -0.6733910608
 PASS    κ hi = 1.129525729
@@ -27,6 +27,7 @@ PASS  devnet 2026-W49: sha256(inputs snapshot) = call.inputsSha256
 PASS  devnet 2026-W49: the rule re-run on the snapshot reproduces call.json byte for byte
 PASS  devnet 2026-W49: the backtest's call = the sealed call (same rule, same data) — SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC
 PASS  devnet 2026-W49: backtest model values = sealed call model values (at the sealed 0.1-bps precision)
+PASS  at least one recorded desk call memo verified (data/chain/) — 1 verified
 
-PASS verify_offline: 25 passed, 0 failed, 23.1 s, no network
+PASS verify_offline: 26 passed, 0 failed, 22.1 s, no network
 ```

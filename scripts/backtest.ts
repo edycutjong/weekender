@@ -55,7 +55,11 @@ console.log(`\nDeployed-policy MAE (abstain = 0) over ${d.n} rows: rule ${f2(d.m
 for (const b of ["b0", "b1", "b2"]) console.log(`  rule − ${b.toUpperCase()}: ${f2(d.diffVs[b].value, 2)} [${f2(d.diffVs[b].lo, 2)}, ${f2(d.diffVs[b].hi, 2)}] ${d.diffVs[b].beats ? "BEATS" : d.diffVs[b].loses ? "LOSES" : "no difference"}`);
 console.log(`\nK6: ${res.k6.evaluatedRows} evaluated ticker-weekends · ${res.k6.nonAbstained} non-abstained · abstain rate ${f2((res.k6.abstainRate ?? NaN) * 100, 1)}%`);
 console.log(`hit rate (non-abstained): ${res.hitRateNonAbstained ? `${f2(res.hitRateNonAbstained.value * 100, 1)}% [${f2(res.hitRateNonAbstained.lo * 100, 1)}, ${f2(res.hitRateNonAbstained.hi * 100, 1)}]` : "n/a (no non-abstained call)"}`);
-console.log(`in-band coverage: ${f2((res.inBand.coverage ?? NaN) * 100, 1)}% of ${res.inBand.n} (nominal ${f2(res.inBand.nominal * 100, 0)}%)`);
+const ib = res.inBand;
+console.log(`in-band coverage: ${ib.pooled ? `${f2(ib.pooled.value * 100, 1)}% [${f2(ib.pooled.lo * 100, 1)}, ${f2(ib.pooled.hi * 100, 1)}] of ${ib.pooled.n}` : "n/a"} (nominal ${f2(ib.nominal * 100, 0)}%; ${ib.unbanded.n} rows without a band: ${ib.unbanded.weekends.join(" ")}) · per ticker ${Object.entries(ib.perTicker).map(([t, x]: [string, any]) => `${t} ${f2((x.coverage ?? NaN) * 100, 0)}%`).join(" ")}`);
+const ex = res.exclusions;
+console.log(`K2 gated rate (data-quality + outcome-unavailable / ticker-weekends with data): max ${f2(Math.max(...Object.values(ex.perTicker).map((x: any) => x.gatedRate)) * 100, 1)}% · reasons ${JSON.stringify(ex.gatedReasons)} · ${res.robustness.allSixTickers.note}`);
+console.log(`β control: ${res.betaDarkVsOpen.reading}`);
 console.log(`\nHEADLINE SWITCH: ${res.headline.switchApplied ? "APPLIED" : "not applied (yet)"} → lead with ${res.headline.lead}`);
 console.log(`  deployed beats B0: ${res.headline.deployedBeatsB0} · beats B2: ${res.headline.deployedBeatsB2} · abstain > 70%: ${res.headline.abstainOver70} · live-call majority abstain: pending 2026-W50`);
 console.log(`\nwrote data/backtest.json (${(json.length / 1e3).toFixed(0)} kB), data/kappa-inputs.csv (${res.rows.length} rows) in ${secs} s`);

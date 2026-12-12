@@ -167,11 +167,55 @@
   "dropped": 0
  },
  "inBand": {
-  "n": 270,
-  "coverage": 0.737037037,
-  "nominal": 0.8
+  "nominal": 0.8,
+  "pooled": {
+   "n": 270,
+   "value": 0.737037037,
+   "lo": 0.6702777778,
+   "hi": 0.8037037037,
+   "resamples": 2000,
+   "dropped": 0
+  },
+  "perTicker": {
+   "SPYx": {
+    "n": 45,
+    "coverage": 0.8222222222
+   },
+   "QQQx": {
+    "n": 45,
+    "coverage": 0.8
+   },
+   "NVDAx": {
+    "n": 45,
+    "coverage": 0.7777777778
+   },
+   "TSLAx": {
+    "n": 45,
+    "coverage": 0.6
+   },
+   "AAPLx": {
+    "n": 45,
+    "coverage": 0.6888888889
+   },
+   "CRCLx": {
+    "n": 45,
+    "coverage": 0.7333333333
+   }
+  },
+  "unbanded": {
+   "n": 24,
+   "weekends": [
+    "2026-W01",
+    "2026-W02",
+    "2026-W03",
+    "2026-W04"
+   ],
+   "reason": "band not available: fewer than 20 earlier recursive residuals at that anchor (RULE.md §4; the call is still made and scored)"
+  },
+  "note": "coverage of the 10th-90th percentile band around the model value (before the abstain gate) over every evaluated row with a band; interval resamples whole weekends"
  },
  "kappa": {
+  "scope": "descriptive: one fit over all evaluated rows (in-sample), not a forecast score",
   "n": 294,
   "weekends": 49,
   "tickers": 6,
@@ -209,166 +253,170 @@
   }
  },
  "perTickerKappa": {
-  "SPYx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": -0.2301652436,
-    "lo": -1.33922524,
-    "hi": 1.765166817,
-    "resamples": 2000,
-    "dropped": 0
+  "scope": "exploratory, descriptive, in-sample",
+  "note": "12 unadjusted 95% intervals (κ and κ_rest per ticker, one row per weekend, OLS through the origin). Under the null about 0.6 would exclude 0 by chance (more if the tickers co-move); here 2 do. No single ticker is a finding. κ in [0, 1] reads as the share that came back; κ < 0 means the move continued; κ > 1 means overshoot.",
+  "perTicker": {
+   "SPYx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": -0.2301652436,
+     "lo": -1.33922524,
+     "hi": 1.765166817,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": -0.02093070666,
+     "lo": -0.5357460251,
+     "hi": 0.6506595079,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": 0.2301652436,
+    "chat": 0.02093070666,
+    "sigmaBps": {
+     "SPYx": 80.58014673
+    },
+    "weightShare": {
+     "SPYx": 1
+    }
    },
-   "kappaRest": {
-    "value": -0.02093070666,
-    "lo": -0.5357460251,
-    "hi": 0.6506595079,
-    "resamples": 2000,
-    "dropped": 0
+   "QQQx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": -0.06830607468,
+     "lo": -0.9369291847,
+     "hi": 1.250077303,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": -0.2302820384,
+     "lo": -0.8842753773,
+     "hi": 0.7248638389,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": 0.06830607468,
+    "chat": 0.2302820384,
+    "sigmaBps": {
+     "QQQx": 115.4178797
+    },
+    "weightShare": {
+     "QQQx": 1
+    }
    },
-   "ahat": 0.2301652436,
-   "chat": 0.02093070666,
-   "sigmaBps": {
-    "SPYx": 80.58014673
+   "NVDAx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": -2.381380299,
+     "lo": -4.18597669,
+     "hi": 0.4663415939,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": -1.367717747,
+     "lo": -2.620277499,
+     "hi": 1.11086614,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": 2.381380299,
+    "chat": 1.367717747,
+    "sigmaBps": {
+     "NVDAx": 384.0366902
+    },
+    "weightShare": {
+     "NVDAx": 1
+    }
    },
-   "weightShare": {
-    "SPYx": 1
-   }
-  },
-  "QQQx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": -0.06830607468,
-    "lo": -0.9369291847,
-    "hi": 1.250077303,
-    "resamples": 2000,
-    "dropped": 0
+   "TSLAx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": -0.4699231896,
+     "lo": -2.168072299,
+     "hi": 2.139675371,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": -0.2259902286,
+     "lo": -1.573488331,
+     "hi": 2.240631594,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": 0.4699231896,
+    "chat": 0.2259902286,
+    "sigmaBps": {
+     "TSLAx": 317.9215899
+    },
+    "weightShare": {
+     "TSLAx": 1
+    }
    },
-   "kappaRest": {
-    "value": -0.2302820384,
-    "lo": -0.8842753773,
-    "hi": 0.7248638389,
-    "resamples": 2000,
-    "dropped": 0
+   "AAPLx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": 2.128009433,
+     "lo": 0.460766367,
+     "hi": 3.185705441,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": 0.6629452843,
+     "lo": 0.2633677147,
+     "hi": 1.225614291,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": -2.128009433,
+    "chat": -0.6629452843,
+    "sigmaBps": {
+     "AAPLx": 118.4294609
+    },
+    "weightShare": {
+     "AAPLx": 1
+    }
    },
-   "ahat": 0.06830607468,
-   "chat": 0.2302820384,
-   "sigmaBps": {
-    "QQQx": 115.4178797
-   },
-   "weightShare": {
-    "QQQx": 1
-   }
-  },
-  "NVDAx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": -2.381380299,
-    "lo": -4.18597669,
-    "hi": 0.4663415939,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "kappaRest": {
-    "value": -1.367717747,
-    "lo": -2.620277499,
-    "hi": 1.11086614,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "ahat": 2.381380299,
-   "chat": 1.367717747,
-   "sigmaBps": {
-    "NVDAx": 384.0366902
-   },
-   "weightShare": {
-    "NVDAx": 1
-   }
-  },
-  "TSLAx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": -0.4699231896,
-    "lo": -2.168072299,
-    "hi": 2.139675371,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "kappaRest": {
-    "value": -0.2259902286,
-    "lo": -1.573488331,
-    "hi": 2.240631594,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "ahat": 0.4699231896,
-   "chat": 0.2259902286,
-   "sigmaBps": {
-    "TSLAx": 317.9215899
-   },
-   "weightShare": {
-    "TSLAx": 1
-   }
-  },
-  "AAPLx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": 2.128009433,
-    "lo": 0.460766367,
-    "hi": 3.185705441,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "kappaRest": {
-    "value": 0.6629452843,
-    "lo": 0.2633677147,
-    "hi": 1.225614291,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "ahat": -2.128009433,
-   "chat": -0.6629452843,
-   "sigmaBps": {
-    "AAPLx": 118.4294609
-   },
-   "weightShare": {
-    "AAPLx": 1
-   }
-  },
-  "CRCLx": {
-   "n": 49,
-   "weekends": 49,
-   "tickers": 1,
-   "kappa": {
-    "value": 0.2461587965,
-    "lo": -0.5901800409,
-    "hi": 1.201443488,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "kappaRest": {
-    "value": 0.383344411,
-    "lo": -0.4909468922,
-    "hi": 1.090819169,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "ahat": -0.2461587965,
-   "chat": -0.383344411,
-   "sigmaBps": {
-    "CRCLx": 437.1230822
-   },
-   "weightShare": {
-    "CRCLx": 1
+   "CRCLx": {
+    "n": 49,
+    "weekends": 49,
+    "tickers": 1,
+    "kappa": {
+     "value": 0.2461587965,
+     "lo": -0.5901800409,
+     "hi": 1.201443488,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "kappaRest": {
+     "value": 0.383344411,
+     "lo": -0.4909468922,
+     "hi": 1.090819169,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "ahat": -0.2461587965,
+    "chat": -0.383344411,
+    "sigmaBps": {
+     "CRCLx": 437.1230822
+    },
+    "weightShare": {
+     "CRCLx": 1
+    }
    }
   }
  },
@@ -632,208 +680,208 @@
    }
   },
   "allSixTickers": {
-   "included": [
-    "SPYx",
-    "QQQx",
-    "NVDAx",
-    "TSLAx",
-    "AAPLx",
-    "CRCLx"
-   ],
-   "note": "every ticker's gated rate is under the 15% reporting threshold (exclusions.perTicker), so the headline κ already uses all six; gated rows have no price and cannot enter any fit"
+   "overThreshold": [],
+   "headlineUsesAll": true,
+   "note": "every ticker's gated rate is at or under 15% (exclusions.perTicker), so the headline κ already uses all 6; gated rows have no price and cannot enter any fit"
   }
  },
  "betaDarkVsOpen": {
-  "SPYx": {
-   "dark": {
-    "windows": 526,
-    "value": 0.0459036426,
-    "lo": 0.02135922612,
-    "hi": 0.07390740232,
-    "resamples": 2000,
-    "dropped": 0
+  "scope": "descriptive, whole-sample, in-sample (not a forecast input); the call uses only its own walk-forward β_dark",
+  "windows": "β_dark: the rule's 6-hour weekend windows ending at the anchor, every weekend in the fixture. β_open: one 6-hour window per full NYSE session, from the first whole hour at or after the 09:30 ET open (30 minutes after the bell; the row grid is hourly), early-close sessions skipped. OLS through the origin of ticker on SOL log returns; 95% intervals resample whole weeks (seed and resamples from RULE.md).",
+  "reading": "Measured: β_dark is below β_open with the interval of the difference excluding 0 on 5 of 6 tickers, above on 0, indistinguishable on 1. Per unit of SOL return the xStock pool price moves less on the weekend than in NYSE hours, so this control does not support reading the weekend move as mostly SOL beta; the SOL-explained part s is correspondingly small. Reported as measured, not explained.",
+  "perTicker": {
+   "SPYx": {
+    "dark": {
+     "windows": 526,
+     "value": 0.0459036426,
+     "lo": 0.02135922612,
+     "hi": 0.07390740232,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 350,
+     "value": 0.1262048439,
+     "lo": 0.09153761694,
+     "hi": 0.1666195411,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.08030120127,
+     "lo": -0.1254808003,
+     "hi": -0.03404891391,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.09032795485,
+     "betaDarkWindows": 92,
+     "betaOpen": 0.2938233704,
+     "betaOpenWindows": 62
+    }
    },
-   "open": {
-    "windows": 353,
-    "value": 0.1254431789,
-    "lo": 0.09088601165,
-    "hi": 0.1657137907,
-    "resamples": 2000,
-    "dropped": 0
+   "QQQx": {
+    "dark": {
+     "windows": 512,
+     "value": 0.08801331487,
+     "lo": 0.05856257469,
+     "hi": 0.1249007938,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 348,
+     "value": 0.1837882298,
+     "lo": 0.1371411356,
+     "hi": 0.2337905132,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.09577491497,
+     "lo": -0.1549868471,
+     "hi": -0.03506683948,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.1182583806,
+     "betaDarkWindows": 92,
+     "betaOpen": 0.3872899287,
+     "betaOpenWindows": 62
+    }
    },
-   "darkMinusOpen": {
-    "value": -0.07953953634,
-    "lo": -0.1242613187,
-    "hi": -0.03345272705,
-    "resamples": 2000,
-    "dropped": 0
+   "NVDAx": {
+    "dark": {
+     "windows": 525,
+     "value": 0.139428349,
+     "lo": 0.09145761889,
+     "hi": 0.1946001692,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 350,
+     "value": 0.2655974039,
+     "lo": 0.1768881791,
+     "hi": 0.3682719494,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.1261690548,
+     "lo": -0.2248699302,
+     "hi": -0.02689160144,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.2770171697,
+     "betaDarkWindows": 92,
+     "betaOpen": 0.6612337966,
+     "betaOpenWindows": 62
+    }
    },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.09032795485,
-    "betaDarkWindows": 92,
-    "betaOpen": 0.2988179755,
-    "betaOpenWindows": 63
-   }
-  },
-  "QQQx": {
-   "dark": {
-    "windows": 512,
-    "value": 0.08801331487,
-    "lo": 0.05856257469,
-    "hi": 0.1249007938,
-    "resamples": 2000,
-    "dropped": 0
+   "TSLAx": {
+    "dark": {
+     "windows": 526,
+     "value": 0.1047679525,
+     "lo": 0.07238532537,
+     "hi": 0.1432969755,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 350,
+     "value": 0.3116904823,
+     "lo": 0.2354025605,
+     "hi": 0.3894029101,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.2069225298,
+     "lo": -0.2810381182,
+     "hi": -0.1294859358,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.1568196441,
+     "betaDarkWindows": 92,
+     "betaOpen": 0.3519609536,
+     "betaOpenWindows": 62
+    }
    },
-   "open": {
-    "windows": 351,
-    "value": 0.1833060168,
-    "lo": 0.1375011696,
-    "hi": 0.2330526529,
-    "resamples": 2000,
-    "dropped": 0
+   "AAPLx": {
+    "dark": {
+     "windows": 532,
+     "value": 0.06357465685,
+     "lo": 0.02792804822,
+     "hi": 0.09897277409,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 350,
+     "value": 0.09092131959,
+     "lo": 0.04873580906,
+     "hi": 0.139412308,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.02734666274,
+     "lo": -0.09118012282,
+     "hi": 0.03220072161,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.01239636566,
+     "betaDarkWindows": 92,
+     "betaOpen": 0.1010633398,
+     "betaOpenWindows": 62
+    }
    },
-   "darkMinusOpen": {
-    "value": -0.0952927019,
-    "lo": -0.1546495328,
-    "hi": -0.03547660451,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.1182583806,
-    "betaDarkWindows": 92,
-    "betaOpen": 0.3930342629,
-    "betaOpenWindows": 63
-   }
-  },
-  "NVDAx": {
-   "dark": {
-    "windows": 525,
-    "value": 0.139428349,
-    "lo": 0.09145761889,
-    "hi": 0.1946001692,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "open": {
-    "windows": 353,
-    "value": 0.2680032132,
-    "lo": 0.1792029577,
-    "hi": 0.3706213761,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "darkMinusOpen": {
-    "value": -0.1285748641,
-    "lo": -0.2267688037,
-    "hi": -0.02938351488,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.2770171697,
-    "betaDarkWindows": 92,
-    "betaOpen": 0.6672719954,
-    "betaOpenWindows": 63
-   }
-  },
-  "TSLAx": {
-   "dark": {
-    "windows": 526,
-    "value": 0.1047679525,
-    "lo": 0.07238532537,
-    "hi": 0.1432969755,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "open": {
-    "windows": 353,
-    "value": 0.3114086856,
-    "lo": 0.2356060693,
-    "hi": 0.389112137,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "darkMinusOpen": {
-    "value": -0.2066407331,
-    "lo": -0.2799348142,
-    "hi": -0.130026349,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.1568196441,
-    "betaDarkWindows": 92,
-    "betaOpen": 0.360267966,
-    "betaOpenWindows": 63
-   }
-  },
-  "AAPLx": {
-   "dark": {
-    "windows": 532,
-    "value": 0.06357465685,
-    "lo": 0.02792804822,
-    "hi": 0.09897277409,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "open": {
-    "windows": 353,
-    "value": 0.09124804275,
-    "lo": 0.04892522848,
-    "hi": 0.1394374681,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "darkMinusOpen": {
-    "value": -0.0276733859,
-    "lo": -0.09124651866,
-    "hi": 0.03185219563,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.01239636566,
-    "betaDarkWindows": 92,
-    "betaOpen": 0.1050710354,
-    "betaOpenWindows": 63
-   }
-  },
-  "CRCLx": {
-   "dark": {
-    "windows": 525,
-    "value": 0.3780017896,
-    "lo": 0.2645776378,
-    "hi": 0.4939770673,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "open": {
-    "windows": 352,
-    "value": 0.7102261817,
-    "lo": 0.5578466573,
-    "hi": 0.9014487248,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "darkMinusOpen": {
-    "value": -0.3322243921,
-    "lo": -0.5198448012,
-    "hi": -0.1584541709,
-    "resamples": 2000,
-    "dropped": 0
-   },
-   "trailingAtLastAnchor": {
-    "betaDark": 0.6567476447,
-    "betaDarkWindows": 92,
-    "betaOpen": 1.024097853,
-    "betaOpenWindows": 63
+   "CRCLx": {
+    "dark": {
+     "windows": 525,
+     "value": 0.3780017896,
+     "lo": 0.2645776378,
+     "hi": 0.4939770673,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "open": {
+     "windows": 349,
+     "value": 0.717231563,
+     "lo": 0.5643306264,
+     "hi": 0.9048074734,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "darkMinusOpen": {
+     "value": -0.3392297734,
+     "lo": -0.5236107124,
+     "hi": -0.165135502,
+     "resamples": 2000,
+     "dropped": 0
+    },
+    "trailingAtLastAnchor": {
+     "betaDark": 0.6567476447,
+     "betaDarkWindows": 92,
+     "betaOpen": 1.021351485,
+     "betaOpenWindows": 62
+    }
    }
   }
  },
  "timing": {
+  "scope": "descriptive, in-sample",
   "rowsUsed": 183,
-  "note": "rows with |S| >= floor_k on regular Mondays; hoursBeforeO = 0 is the outcome hour O (share 1 by definition); the bell is at O - 0.5 h",
+  "note": "Rows: evaluated ticker-weekends on regular Mondays with |S| >= floor_k (a share of a near-zero snap is noise; this selects on the outcome, so read it as 'where the big snaps happened', not as a forecast). share = ln(P(t)/P(A)) / ln(P(O)/P(A)) at each whole hour t from A + 1 h to O, indexed by hours before O; hoursBeforeO = 0 is O (share 1 by definition); the bell is at O - 0.5 h. medianShare and quartiles are over rows; pooledShare = Σ x·S / Σ S² (x = ln(P(t)/P(A)) in bps), the least-squares share, less sensitive to small S. A->O is 17 h in EST and 16 h in EDT, so hoursBeforeO 16 has fewer rows (EST weekends only).",
   "curve": [
    {
     "hoursBeforeO": 16,
@@ -974,6 +1022,7 @@
   ]
  },
  "outcomeMeasurementNoise": {
+  "scope": "descriptive: how far the outcome price itself sits from CoinGecko's own xStock coin price at O (the outcome's measurement noise)",
   "pooled": {
    "n": 294,
    "medianBps": 18.35820601,
@@ -1013,6 +1062,7 @@
   }
  },
  "volumeShareByQuote": {
+  "scope": "descriptive",
   "range": [
    "2026-W01",
    "2026-W49"
@@ -1065,10 +1115,10 @@
     "tickerWeekends": 76,
     "evaluated": 49,
     "pre-data": 3,
-    "warm-up": 23,
-    "data-quality": 1,
+    "warm-up": 24,
+    "data-quality": 0,
     "outcome-unavailable": 0,
-    "gatedRate": 0.01369863014
+    "gatedRate": 0
    },
    "NVDAx": {
     "tickerWeekends": 76,
@@ -1107,17 +1157,8 @@
     "gatedRate": 0
    }
   },
-  "gatedReasons": {
-   "stale-A": 1
-  },
-  "list": [
-   {
-    "block": "2025-W31",
-    "ticker": "QQQx",
-    "category": "data-quality",
-    "reason": "stale-A+beta-windows:14<80+sigma-warmup+fit-warmup:0<13"
-   }
-  ],
+  "gatedReasons": {},
+  "list": [],
   "note": "gatedRate = (data-quality + outcome-unavailable) / ticker-weekends with data; warm-up rows (beta windows, sigma, fit) are not exclusions of quality"
  },
  "calls": [

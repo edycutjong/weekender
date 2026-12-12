@@ -42,7 +42,8 @@ for (const p of picks) {
   console.log(`${p.ticker.padEnd(6)} ${p.addr.slice(0, 8)}… ${at}  close fixture ${p.k[4].toPrecision(8)} now ${got[4].toPrecision(8)}  Δ ${dClose.toFixed(3)} bps  vol Δ ${dVol.toFixed(2)}%  max OHLC Δ ${dOhlc.toFixed(4)} bps${got.every((v, i) => v === p.k[i]) ? "" : "  (not bit-identical)"}`);
   rows.push({ ticker: p.ticker, pool: p.addr, labelUtc: at, fixture: p.k, refetched: got, closeDeltaBps: dClose, ohlcMaxDeltaBps: dOhlc, volDeltaPct: dVol });
 }
-const summary = { ranAtUtc: new Date().toISOString(), fixtureSha256: sha256, seed, sampled: n, identical: exact, missing, maxCloseDeltaBps: maxClose, maxOhlcDeltaBps: maxOhlc, maxVolumeDeltaPct: maxVol, requests: cg.log.length };
+const note = "Sample = primary-series (USDC/USDT) pool-hours only. The stitcher reads close, high, low and volume of a candle, never open (lib/stitch.ts); high/low enter only the per-hour noise column. Quote as: N/20 candles identical, max close and volume deltas, and which fields of the others moved.";
+const summary = { note, ranAtUtc: new Date().toISOString(), fixtureSha256: sha256, seed, sampled: n, identical: exact, missing, maxCloseDeltaBps: maxClose, maxOhlcDeltaBps: maxOhlc, maxVolumeDeltaPct: maxVol, requests: cg.log.length };
 console.log(`\n${exact}/${n} candles identical · ${missing} missing · max |Δ close| ${maxClose.toFixed(3)} bps · max |Δ OHLC| ${maxOhlc.toFixed(4)} bps · max |Δ volume| ${maxVol.toFixed(2)}% · ${cg.log.length} requests`);
 if (process.argv.includes("--record")) {
   mkdirSync("docs/receipts", { recursive: true });

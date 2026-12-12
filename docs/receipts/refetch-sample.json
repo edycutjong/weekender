@@ -1,5 +1,6 @@
 {
- "ranAtUtc": "2026-12-12T03:59:25.933Z",
+ "note": "Sample = primary-series (USDC/USDT) pool-hours only. The stitcher reads close, high, low and volume of a candle, never open (lib/stitch.ts); high/low enter only the per-hour noise column. Quote as: N/20 candles identical, max close and volume deltas, and which fields of the others moved.",
+ "ranAtUtc": "2026-12-12T04:07:43.815Z",
  "fixtureSha256": "4592007b34c3a75f4f3d7ffd027cbb96c0556891ba9e3545ec9dff6fa733b56d",
  "seed": 20261213,
  "sampled": 20,

@@ -3,7 +3,7 @@
 // network and diffs it number by number. The calls come from lib/rule.ts runRule(), the ONE implementation the live seal also runs.
 import { gzipSync, gunzipSync } from "node:zlib";
 import { HOUR, type RawPool, type Stitched } from "./stitch.ts";
-import { nyOffsetSec, weekendsThrough, isSession, sessionOpen, ymd, type Weekend } from "./calendar.ts";
+import { EARLY_CLOSES, nyOffsetSec, weekendsThrough, isSession, sessionOpen, ymd, type Weekend } from "./calendar.ts";
 import { runRule, snapBps, type WeekendCall } from "./rule.ts";
 import { makeProvider } from "./rawstore.ts";
 import { callSide, rowAt, solAt, straddles, type SolPts } from "./quality.ts";
@@ -65,10 +65,15 @@ export interface Exclusion { block: string; ticker: Ticker; category: "pre-data"
 const DATA_QUALITY = ["stale-F", "stale-A", "sol-missing", "level-shift"];
 const iso = (s: number) => new Date(s * 1000).toISOString().replace(".000Z", "Z");
 
-function categorise(reason: string): Exclusion["category"] {
-  const parts = reason.split("+");
-  if (parts.some((p) => DATA_QUALITY.includes(p))) return "data-quality";
+/**
+ * One category per excluded ticker-weekend. Warm-up wins over a data-quality reason that co-occurs with it (such a weekend could not have
+ * been evaluated anyway), so K2's gated rate counts only weekends that a clean price would have made evaluable.
+ */
+export function categorise(reason: string): Exclusion["category"] {
+  const parts = reason.split("+").map((p) => p.split(":")[0]);
   if (parts.includes("pre-data")) return "pre-data";
+  if (parts.some((p) => p === "beta-windows" || p === "sigma-warmup" || p === "fit-warmup")) return "warm-up";
+  if (parts.some((p) => DATA_QUALITY.includes(p))) return "data-quality";
   return "warm-up";
 }
 
@@ -171,13 +176,18 @@ function kappaBlock(rows: EvalRow[], c: RuleConstants) {
 
 /** Per ticker: one σ, so the weights are constant and the fit is OLS through the origin on the ticker's rows. */
 function perTickerKappa(rows: EvalRow[], c: RuleConstants) {
-  const out: Record<string, unknown> = {};
+  const out: Record<string, any> = {};
   for (const t of c.tickers) {
     const rs = rows.filter((r) => r.ticker === t);
     if (rs.length < 3) { out[t] = { n: rs.length }; continue; }
     out[t] = kappaBlock(rs, c);
   }
-  return out;
+  const excl = Object.values(out).flatMap((x) => [x.kappa, x.kappaRest]).filter((v) => v && (v.lo > 0 || v.hi < 0)).length;
+  return {
+    scope: "exploratory, descriptive, in-sample",
+    note: `${2 * c.tickers.length} unadjusted 95% intervals (κ and κ_rest per ticker, one row per weekend, OLS through the origin). Under the null about ${(2 * c.tickers.length * 0.05).toFixed(1)} would exclude 0 by chance (more if the tickers co-move); here ${excl} do. No single ticker is a finding. κ in [0, 1] reads as the share that came back; κ < 0 means the move continued; κ > 1 means overshoot.`,
+    perTicker: out,
+  };
 }
 
 function interceptRefit(rows: EvalRow[], c: RuleConstants) {
@@ -197,32 +207,36 @@ function interceptRefit(rows: EvalRow[], c: RuleConstants) {
 }
 
 // β_dark vs β_open: the control. Whole-sample slopes with week-clustered intervals, plus the trailing values at the last anchor.
-interface Win { i: number; rT: number; rS: number }
+export interface Win { i: number; t0: number; rT: number; rS: number }
 
 function darkWins(s: Stitched, sol: SolPts, weekends: Weekend[], c: RuleConstants): Win[] {
   const out: Win[] = [];
   weekends.forEach((w, i) => {
     for (const [a, b] of w.windows) {
       const pa = rowAt(s, a, c.staleMaxMin), pb = rowAt(s, b, c.staleMaxMin), sa = solAt(sol, a, c.staleMaxMin), sb = solAt(sol, b, c.staleMaxMin);
-      if (pa && pb && sa !== null && sb !== null && !straddles(s, a, b)) out.push({ i, rT: Math.log(pb[1] / pa[1]), rS: Math.log(sb / sa) });
+      if (pa && pb && sa !== null && sb !== null && !straddles(s, a, b)) out.push({ i, t0: a, rT: Math.log(pb[1] / pa[1]), rS: Math.log(sb / sa) });
     }
   });
   return out;
 }
 
-/** One window per NYSE session: from the first whole hour at or after the 09:30 ET open (the row grid is hourly), 6 hours long. Clustered by the week's weekend index. */
-function openWins(s: Stitched, sol: SolPts, weekends: Weekend[], c: RuleConstants): Win[] {
+/**
+ * One window per full NYSE session: from the first whole hour at or after the 09:30 ET open (the row grid is hourly, so the window starts
+ * 30 minutes after the bell), `betaOpen.windowHours` long, ending at or before the 16:00 ET close. Early-close (13:00 ET) sessions are skipped:
+ * a 6-hour window would run past their close. Clustered by the index of the weekend the session follows.
+ */
+export function openWins(s: Stitched, sol: SolPts, weekends: Weekend[], c: RuleConstants): Win[] {
   const out: Win[] = [];
   const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 1000;
   weekends.forEach((w, i) => {
     // the sessions that follow weekend i: its next session up to (not including) weekend i + 1's anchor
     const end = weekends[i + 1]?.A ?? w.A + 7 * 86400;
     for (let d = w.nextSession; day(d) < end; d = ymd(day(d) + 86400)) {
-      if (!isSession(d)) continue;
+      if (!isSession(d) || d in EARLY_CLOSES) continue;
       const t0 = Math.ceil(sessionOpen(d) / HOUR) * HOUR, t1 = t0 + c.betaOpen.windowHours * HOUR;
       if (t1 > end) break;
       const pa = rowAt(s, t0, c.staleMaxMin), pb = rowAt(s, t1, c.staleMaxMin), sa = solAt(sol, t0, c.staleMaxMin), sb = solAt(sol, t1, c.staleMaxMin);
-      if (pa && pb && sa !== null && sb !== null && !straddles(s, t0, t1)) out.push({ i, rT: Math.log(pb[1] / pa[1]), rS: Math.log(sb / sa) });
+      if (pa && pb && sa !== null && sb !== null && !straddles(s, t0, t1)) out.push({ i, t0, rT: Math.log(pb[1] / pa[1]), rS: Math.log(sb / sa) });
     }
   });
   return out;
@@ -231,7 +245,7 @@ function openWins(s: Stitched, sol: SolPts, weekends: Weekend[], c: RuleConstant
 const slope = (ws: Win[]) => olsOrigin(ws.map((x) => x.rS), ws.map((x) => x.rT));
 
 function betaControl(run: SeriesRun, fx: BacktestFixture, c: RuleConstants) {
-  const out: Record<string, unknown> = {};
+  const out: Record<string, any> = {};
   const last = run.weekends.length - 1;
   for (const t of c.tickers) {
     const s = run.provider(t as Ticker, fx.cutoff);
@@ -253,7 +267,15 @@ function betaControl(run: SeriesRun, fx: BacktestFixture, c: RuleConstants) {
       },
     };
   }
-  return out;
+  const below = Object.values(out).filter((x) => x.darkMinusOpen.hi < 0).length, above = Object.values(out).filter((x) => x.darkMinusOpen.lo > 0).length;
+  const k = Object.keys(out).length;
+  return {
+    scope: "descriptive, whole-sample, in-sample (not a forecast input); the call uses only its own walk-forward β_dark",
+    windows: `β_dark: the rule's ${c.windowHours}-hour weekend windows ending at the anchor, every weekend in the fixture. β_open: one ${c.betaOpen.windowHours}-hour window per full NYSE session, from the first whole hour at or after the 09:30 ET open (30 minutes after the bell; the row grid is hourly), early-close sessions skipped. OLS through the origin of ticker on SOL log returns; 95% intervals resample whole weeks (seed and resamples from RULE.md).`,
+    reading: `Measured: β_dark is below β_open with the interval of the difference excluding 0 on ${below} of ${k} tickers, above on ${above}, indistinguishable on ${k - below - above}.` +
+      (below > above ? " Per unit of SOL return the xStock pool price moves less on the weekend than in NYSE hours, so this control does not support reading the weekend move as mostly SOL beta; the SOL-explained part s is correspondingly small. Reported as measured, not explained." : ""),
+    perTicker: out,
+  };
 }
 
 /**
@@ -261,7 +283,7 @@ function betaControl(run: SeriesRun, fx: BacktestFixture, c: RuleConstants) {
  * between A and O, ln(P(t)/P(A)) / ln(P(O)/P(A)), indexed by hours before O (the bell is always 30 minutes before O). Only rows whose
  * |S| ≥ floor_k enter (a share of a near-zero snap is noise). Median and quartiles per hour, plus the pooled slope Σx·S / ΣS² (robust to small S).
  */
-function timingCurve(run: SeriesRun) {
+export function timingCurve(run: SeriesRun, c: RuleConstants) {
   const pts = new Map<number, { share: number[]; x: number[]; S: number[] }>();
   let used = 0;
   for (const r of run.rows) {
@@ -271,7 +293,7 @@ function timingCurve(run: SeriesRun) {
     const s = run.provider(r.ticker, O);
     used++;
     for (let t = w.A + HOUR; t <= O; t += HOUR) {
-      const row = rowAt(s, t, 180);
+      const row = rowAt(s, t, c.staleMaxMin);
       if (!row) continue;
       const x = 1e4 * Math.log(row[1] / r.pA);
       const k = (O - t) / HOUR;
@@ -284,7 +306,14 @@ function timingCurve(run: SeriesRun) {
     hoursBeforeO: k, n: e.share.length, medianShare: median(e.share), q25: quantile(e.share, 0.25), q75: quantile(e.share, 0.75),
     pooledShare: e.x.reduce((s, x, j) => s + x * e.S[j], 0) / e.S.reduce((s, y) => s + y * y, 0),
   }));
-  return { rowsUsed: used, note: "rows with |S| >= floor_k on regular Mondays; hoursBeforeO = 0 is the outcome hour O (share 1 by definition); the bell is at O - 0.5 h", curve };
+  const nMax = Math.max(0, ...curve.map((x) => x.n));
+  const partial = curve.filter((x) => x.n < nMax).map((x) => x.hoursBeforeO);
+  return {
+    scope: "descriptive, in-sample",
+    rowsUsed: used,
+    note: `Rows: evaluated ticker-weekends on regular Mondays with |S| >= floor_k (a share of a near-zero snap is noise; this selects on the outcome, so read it as 'where the big snaps happened', not as a forecast). share = ln(P(t)/P(A)) / ln(P(O)/P(A)) at each whole hour t from A + 1 h to O, indexed by hours before O; hoursBeforeO = 0 is O (share 1 by definition); the bell is at O - 0.5 h. medianShare and quartiles are over rows; pooledShare = Σ x·S / Σ S² (x = ln(P(t)/P(A)) in bps), the least-squares share, less sensitive to small S. A->O is 17 h in EST and 16 h in EDT, so hoursBeforeO ${partial.join(", ") || "-"} ${partial.length === 1 ? "has" : "have"} fewer rows (EST weekends only).`,
+    curve,
+  };
 }
 
 /** |ln(stitched P(O) / the xStock coin's own CoinGecko price)| in bps, coin point at or before O within 2 h: the outcome's own measurement noise. */
@@ -304,7 +333,7 @@ function coinGap(run: SeriesRun, fx: BacktestFixture) {
     all.push(...g);
     out[t] = { n: g.length, medianBps: median(g), p90Bps: quantile(g, 0.9) };
   }
-  return { pooled: { n: all.length, medianBps: median(all), p90Bps: quantile(all, 0.9) }, perTicker: out };
+  return { scope: "descriptive: how far the outcome price itself sits from CoinGecko's own xStock coin price at O (the outcome's measurement noise)", pooled: { n: all.length, medianBps: median(all), p90Bps: quantile(all, 0.9) }, perTicker: out };
 }
 
 /** Weekend volume (candles inside (F, A]) by quote asset, over the fixture's pools (reserve ≥ the gate), for the evaluated weekend range. */
@@ -325,7 +354,7 @@ function volumeShare(run: SeriesRun, fx: BacktestFixture) {
     out[t] = Object.fromEntries(Object.entries(vol).map(([q, v]) => [q, tot ? v / tot : 0]));
     out[t].totalUsd = tot;
   }
-  return { range: [run.weekends[first].id, run.weekends[last].id], note: "share of USD volume in candles ending inside (F, A], pools with reserve >= the gate", perTicker: out };
+  return { scope: "descriptive", range: [run.weekends[first].id, run.weekends[last].id], note: "share of USD volume in candles ending inside (F, A], pools with reserve >= the gate", perTicker: out };
 }
 
 function exclusionSummary(run: SeriesRun, c: RuleConstants) {
@@ -368,6 +397,19 @@ export function headlineSwitch(x: { beatsB0: boolean; beatsB2: boolean; abstainR
   };
 }
 
+/**
+ * The pre-stated claim form (complexity.md L4, frozen before P1a). Outside [0, 1] the frozen sentence is kept and the architecture.md
+ * reading is appended: κ < 0 means the move continued, κ > 1 means it overshot.
+ */
+export function claimSentence(kp: { kappa?: Interval; weekends?: number; tickers?: number }): string {
+  if (!kp.kappa) return "κ fit singular";
+  const r = (x: number) => x.toFixed(2);
+  const k = kp.kappa;
+  if (k.lo <= 0 && k.hi >= 0) return `With ${kp.weekends} weekends we cannot distinguish κ from 0 (interval ${r(k.lo)}, ${r(k.hi)}).`;
+  const base = `Across ${kp.weekends} evaluated weekends and ${kp.tickers} tickers, the xStock pool price 30 minutes after the NYSE open had returned κ = ${r(k.value)} of the SOL-explained weekend move (95% CI ${r(k.lo)}, ${r(k.hi)}).`;
+  return k.value < 0 ? `${base} (κ < 0: the move continued rather than came back.)` : k.value > 1 ? `${base} (κ > 1: the price overshot.)` : base;
+}
+
 // ---------------------------------------------------------------- the whole result
 
 export function backtest(rule: LoadedRule, fx: BacktestFixture, fixtureSha256: string) {
@@ -383,7 +425,15 @@ export function backtest(rule: LoadedRule, fx: BacktestFixture, fixtureSha256: s
   const modelAll = maeTable(rows, "model", c);
   const k6 = { evaluatedRows: rows.length, nonAbstained: called.length, abstained: rows.length - called.length, abstainRate: rows.length ? (rows.length - called.length) / rows.length : null };
   const hit = called.length ? interval(called, hitRate, c) : null;
-  const inBand = { n: banded.length, coverage: banded.length ? mean(banded.map((r) => (r.S >= r.lo! && r.S <= r.hi! ? 1 : 0))) : null, nominal: c.band.hi - c.band.lo };
+  const cover = (rs: EvalRow[]) => mean(rs.map((r) => (r.S >= r.lo! && r.S <= r.hi! ? 1 : 0)));
+  const unbanded = rows.filter((r) => r.lo === null);
+  const inBand = {
+    nominal: c.band.hi - c.band.lo,
+    pooled: banded.length ? { n: banded.length, ...interval(banded, cover, c) } : null,
+    perTicker: Object.fromEntries(c.tickers.map((t) => { const rs = banded.filter((r) => r.ticker === t); return [t, rs.length ? { n: rs.length, coverage: cover(rs) } : { n: 0 }]; })),
+    unbanded: { n: unbanded.length, weekends: [...new Set(unbanded.map((r) => r.block))], reason: `band not available: fewer than ${c.band.minResiduals} earlier recursive residuals at that anchor (RULE.md §4; the call is still made and scored)` },
+    note: "coverage of the 10th-90th percentile band around the model value (before the abstain gate) over every evaluated row with a band; interval resamples whole weekends",
+  };
 
   const kappa = kappaBlock(rows, c);
   const A = run2(rule, fx);
@@ -391,13 +441,8 @@ export function backtest(rule: LoadedRule, fx: BacktestFixture, fixtureSha256: s
   const dDiff = deployed.diffVs as Record<string, { beats: boolean }>;
   const headline = headlineSwitch({ beatsB0: dDiff.b0.beats, beatsB2: dDiff.b2.beats, abstainRate: k6.abstainRate, liveMajorityAbstain: null });
 
-  const kp = kappa as { kappa?: Interval; n: number; weekends?: number; tickers?: number };
-  const r1 = (x: number) => x.toFixed(2);
-  const claim = kp.kappa
-    ? kp.kappa.lo <= 0 && kp.kappa.hi >= 0
-      ? `With ${kp.weekends} weekends we cannot distinguish κ from 0 (interval ${r1(kp.kappa.lo)}, ${r1(kp.kappa.hi)}).`
-      : `Across ${kp.weekends} evaluated weekends and ${kp.tickers} tickers, the xStock pool price 30 minutes after the NYSE open had returned κ = ${r1(kp.kappa.value)} of the SOL-explained weekend move (95% CI ${r1(kp.kappa.lo)}, ${r1(kp.kappa.hi)}).`
-    : "κ fit singular";
+  const claim = claimSentence(kappa as { kappa?: Interval; weekends?: number; tickers?: number });
+  const gated = exclusionSummary(P, c);
 
   return {
     v: 1, generatedBy: "scripts/backtest.ts (lib/backtest.ts)", ruleHash: rule.sha256, ruleVersion: c.version,
@@ -412,7 +457,7 @@ export function backtest(rule: LoadedRule, fx: BacktestFixture, fixtureSha256: s
     conditionalNonAbstained: conditional,
     hitRateNonAbstained: hit,
     inBand,
-    kappa,
+    kappa: { scope: "descriptive: one fit over all evaluated rows (in-sample), not a forecast score", ...kappa },
     perTickerKappa: perTickerKappa(rows, c),
     robustness: {
       intercept: interceptRefit(rows, c),
@@ -420,13 +465,17 @@ export function backtest(rule: LoadedRule, fx: BacktestFixture, fixtureSha256: s
       freshOnly: kappaBlock(rows.filter((r) => r.fresh), c),
       outcomeNotSubstituted: kappaBlock(rows.filter((r) => !r.substituted), c),
       solQuotedSeries: A,
-      allSixTickers: { included: c.tickers, note: "every ticker's gated rate is under the 15% reporting threshold (exclusions.perTicker), so the headline κ already uses all six; gated rows have no price and cannot enter any fit" },
+      allSixTickers: (() => {
+        const over = c.tickers.filter((t) => gated.perTicker[t].gatedRate > c.exclusionReportPct / 100);
+        return { overThreshold: over, headlineUsesAll: over.length === 0,
+          note: over.length === 0 ? `every ticker's gated rate is at or under ${c.exclusionReportPct}% (exclusions.perTicker), so the headline κ already uses all ${c.tickers.length}; gated rows have no price and cannot enter any fit` : `over ${c.exclusionReportPct}%: ${over.join(", ")} (build-plan K2: the headline uses tickers at or under the threshold)` };
+      })(),
     },
     betaDarkVsOpen: betaControl(P, fx, c),
-    timing: timingCurve(P),
+    timing: timingCurve(P, c),
     outcomeMeasurementNoise: coinGap(P, fx),
     volumeShareByQuote: volumeShare(P, fx),
-    exclusions: exclusionSummary(P, c),
+    exclusions: gated,
     calls: P.calls.map((wc) => ({
       block: wc.weekend.id, ahat: wc.ahat, chat: wc.chat, b2hat: wc.b2hat, fitRows: wc.fitRows, fitWeekends: wc.fitWeekends, q: wc.q,
       items: wc.items.map((it) => ({ t: it.ticker, st: it.status, why: it.reason, model: it.model, shat: it.shat, lo: it.lo, hi: it.hi })),

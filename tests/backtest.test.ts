@@ -2,11 +2,12 @@
 // test-only world (tests/helpers/synth.ts) where the true return coefficients are known. No real data here; no synthetic data elsewhere.
 import { describe, expect, it } from "vitest";
 import { clusterBootstrap, percentileCI, wls, wlsOrigin2 } from "../lib/stats.ts";
-import { backtest, headlineSwitch, kappaCsv, kappaFit, runSeries, stableJson, type BacktestFixture } from "../lib/backtest.ts";
+import { backtest, categorise, claimSentence, headlineSwitch, kappaCsv, kappaFit, openWins, runSeries, stableJson, timingCurve, type BacktestFixture } from "../lib/backtest.ts";
 import { runRule } from "../lib/rule.ts";
 import { makeProvider } from "../lib/rawstore.ts";
 import { stitchParams } from "../lib/ruleConstants.ts";
-import { isoWeekId } from "../lib/calendar.ts";
+import { EARLY_CLOSES, isoWeekId, sessionOpen, ymd } from "../lib/calendar.ts";
+import { HOUR } from "../lib/stitch.ts";
 import { buildWorld, handModel, synthRule, TRUE, SYN_TICKERS } from "./helpers/synth.ts";
 
 describe("bootstrap and fits (hand-computed)", () => {
@@ -67,6 +68,26 @@ describe("pre-stated headline switch (complexity.md L4)", () => {
   });
 });
 
+describe("claim sentence (pre-stated form) and exclusion categories", () => {
+  const iv = (value: number, lo: number, hi: number) => ({ value, lo, hi, resamples: 2000, dropped: 0 });
+  it("CI containing 0 → the 'cannot distinguish' sentence", () => {
+    expect(claimSentence({ kappa: iv(0.057, -0.673, 1.13), weekends: 49, tickers: 6 })).toBe("With 49 weekends we cannot distinguish κ from 0 (interval -0.67, 1.13).");
+  });
+  it("CI excluding 0 → the frozen sentence; κ < 0 and κ > 1 get the continuation / overshoot reading appended", () => {
+    expect(claimSentence({ kappa: iv(0.4, 0.1, 0.7), weekends: 49, tickers: 6 })).toBe(
+      "Across 49 evaluated weekends and 6 tickers, the xStock pool price 30 minutes after the NYSE open had returned κ = 0.40 of the SOL-explained weekend move (95% CI 0.10, 0.70).");
+    expect(claimSentence({ kappa: iv(-0.5, -0.9, -0.1), weekends: 49, tickers: 6 })).toMatch(/κ = -0\.50 .*\(κ < 0: the move continued rather than came back\.\)$/);
+    expect(claimSentence({ kappa: iv(1.6, 1.1, 2.2), weekends: 49, tickers: 6 })).toMatch(/\(κ > 1: the price overshot\.\)$/);
+  });
+  it("categorise: warm-up wins over a co-occurring data-quality reason; pre-data is its own category", () => {
+    expect(categorise("stale-A+beta-windows:14<80+sigma-warmup+fit-warmup")).toBe("warm-up");
+    expect(categorise("stale-A")).toBe("data-quality");
+    expect(categorise("level-shift+sol-missing")).toBe("data-quality");
+    expect(categorise("pre-data")).toBe("pre-data");
+    expect(categorise("fit-warmup:3<13")).toBe("warm-up");
+  });
+});
+
 describe("backtest on the synthetic test-only world (known answers)", () => {
   const rule = synthRule();
   const c = rule.constants;
@@ -107,5 +128,54 @@ describe("backtest on the synthetic test-only world (known answers)", () => {
     const h = lines[0].split(",");
     const rows = lines.slice(1).map((l) => l.split(",")).map((f) => ({ ticker: f[h.indexOf("ticker")] as any, sBps: +f[h.indexOf("sBps")], restBps: +f[h.indexOf("restBps")], S: +f[h.indexOf("S")] }));
     expect(-kappaFit(rows)!.a).toBeCloseTo((res.kappa as any).kappa.value, 6);
+  });
+
+  it("paired interval flags: in the noise-free world the rule's deployed error beats B0 and B2 (whole 95% interval below 0)", () => {
+    const d = res.deployedPolicy as any;
+    expect(d.diffVs.b0.hi).toBeLessThan(0); expect(d.diffVs.b0.beats).toBe(true); expect(d.diffVs.b0.loses).toBe(false);
+    expect(d.diffVs.b2.beats).toBe(true);
+  });
+
+  it("β_open windows start on the hour grid within the hour after the 09:30 ET open, never on an early-close day", () => {
+    const wins = openWins(makeProvider(world.pools, stitchParams(c))("SPYx", fx.cutoff), world.sol, run.weekends, c);
+    expect(wins.length).toBeGreaterThan(50);
+    for (const w of wins) {
+      const day = ymd(w.t0);
+      expect(w.t0 % HOUR).toBe(0);
+      expect(w.t0 - sessionOpen(day)).toBeGreaterThanOrEqual(0);
+      expect(w.t0 - sessionOpen(day)).toBeLessThan(HOUR);
+      expect(day in EARLY_CLOSES).toBe(false);
+    }
+  });
+
+  it("timing curve: indexed by hours before O; share = 1 at O; A + 1 h is 16 h before O on EST weekends, 15 h on EDT", () => {
+    const tc = timingCurve(run, c);
+    const at0 = tc.curve.find((x) => x.hoursBeforeO === 0)!;
+    expect(at0.medianShare).toBeCloseTo(1, 12); expect(at0.pooledShare).toBeCloseTo(1, 12);
+    const est = run.rows.some((r) => r.season === "EST" && !r.holidayMonday && Math.abs(r.S) >= r.floorBps);
+    const edt = run.rows.some((r) => r.season === "EDT" && !r.holidayMonday && Math.abs(r.S) >= r.floorBps);
+    expect(Math.max(...tc.curve.map((x) => x.hoursBeforeO))).toBe(est ? 16 : 15);
+    if (est && edt) expect(tc.note).toMatch(/hoursBeforeO 16 has fewer rows/);
+    // hand check one row at A + 1 h: ln(P(A + 1 h)/P(A)) / S from the stitched series
+    const r = run.rows.find((x) => !x.holidayMonday && Math.abs(x.S) >= x.floorBps)!;
+    const w = run.weekends[r.i];
+    const row = run.provider(r.ticker, Date.parse(r.oUsedUtc) / 1000).byTs.get(w.A + HOUR)!;
+    const share = (1e4 * Math.log(row[1] / r.pA)) / r.S;
+    expect(Number.isFinite(share)).toBe(true);
+  });
+
+  it("backtest-layer walk-forward: a fixture cut at weekend j reproduces every row of weekends ≤ j exactly (no row depends on later data)", () => {
+    const j = run.rows[Math.floor(run.rows.length / 2)].i;
+    const wj = run.weekends[j];
+    const cut = wj.O + 3 * HOUR;
+    const short: BacktestFixture = {
+      ...fx, lastBlock: wj.id, cutoff: cut,
+      pools: Object.fromEntries(Object.entries(fx.pools).map(([t, ps]) => [t, ps.map((p) => ({ ...p, ohlcv: p.ohlcv.filter((k) => k[0] + HOUR <= cut) }))])),
+      sol: fx.sol.filter(([t]) => t <= cut),
+    };
+    const a = runSeries(rule, short, "primary").rows;
+    const b = run.rows.filter((r) => r.i <= j);
+    expect(a.length).toBe(b.length);
+    expect(a).toEqual(b);
   });
 });

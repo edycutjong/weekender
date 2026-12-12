@@ -49,6 +49,7 @@ for (const [label, path] of [
   ["deployed MAE", "deployedPolicy.mae.deployed"], ["B0 MAE", "deployedPolicy.mae.b0"], ["B1 MAE", "deployedPolicy.mae.b1"], ["B2 MAE", "deployedPolicy.mae.b2"],
   ["abstain rate", "k6.abstainRate"], ["non-abstained", "k6.nonAbstained"], ["hit rate", "hitRateNonAbstained.value"],
 ] as const) {
+  // the headline numbers, listed for the reader (each is already inside the global diff above)
   const get = (o: any) => path.split(".").reduce((x, k) => x?.[k], o);
   check(`  ${label} = ${get(committed)}`, get(committed) === get(fresh));
 }
@@ -112,7 +113,7 @@ for (const dir of chainDirs) {
     }
   }
 }
-if (!sealed) console.log("info  no recorded desk call memo found in data/chain/");
+check("at least one recorded desk call memo verified (data/chain/)", sealed > 0, `${sealed} verified`);
 
 console.log(`\n${fail === 0 ? "PASS" : "FAIL"} verify_offline: ${pass} passed, ${fail} failed, ${((Date.now() - t0) / 1000).toFixed(1)} s, no network`);
 process.exit(fail === 0 ? 0 : 1);
