@@ -17,7 +17,7 @@
      tests/architecture.test.ts checks that every one exists (existence, not meaning). The band's price lines are real hourly
      closes from data/fixtures/backtest/inputs.json.gz (2026-W49, largest pool per ticker), drawn to scale. -->
 <main class="diagram-container">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1488" width="1200" height="1488" role="img"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1552" width="1200" height="1552" role="img"
   aria-labelledby="architecture-title architecture-desc" data-commit="9a18fab" style="min-width:1200px">
 <title id="architecture-title">Weekend Desk — sealed before the bell, scored by reading it back (architecture, as built)</title>
 <desc id="architecture-desc">A to-scale time band from Sunday to Monday shows real hourly closes of six xStocks from CoinGecko for weekend 2026-W49: the rule reads only rows ending by Sunday's 22:00 UTC anchor; the call must be hashed and sealed in one Solana memo before Monday's 09:30 New York bell; after the outcome hour the scorer reads the call back from the memo and never recomputes it; anyone can re-hash the published files against the memo in a browser. The mainnet memo for 2026-W50 is drawn as not yet sealed.</desc>
@@ -52,16 +52,17 @@
   .deck { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #14201F; }
   .stampt { font-family: 'Big Shoulders', 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.12em; font-optical-sizing: auto; }
   .tk { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; }
-  .cgt { font-family: 'Big Shoulders', 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 0.08em; fill: #FFFFFF; font-optical-sizing: auto; }
-  .cgs { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; fill: #D6E0E2; }
-  .cgm { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; fill: #FFFFFF; }
+  .cgt { font-family: 'Big Shoulders', 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 0.08em; fill: #14201F; font-optical-sizing: auto; }
+  .cgs { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; fill: #22302E; }
+  .cgm { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 600; fill: #14201F; }
+  .tkl { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; font-weight: 600; fill: #B53318; }
   .cap { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; fill: #33433F; }
   .capi { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-style: italic; fill: #4A5B5F; }
   .expl { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-style: italic; fill: #4A5B5F; }
   .lg { font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; fill: #33433F; }
   .foot { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; fill: #4A5B5F; }
 </style>
-<rect width="1200" height="1488" fill="#E3EAEB"/>
+<rect width="1200" height="1552" fill="#E3EAEB"/>
 
 <g class="header">
 <g class="mark" data-src="app/icon.svg" aria-hidden="true" transform="translate(40 34) scale(0.05078125)"><rect x="20" y="20" width="472" height="472" rx="108" fill="#E3EAEB" stroke="#14201F" stroke-width="24"/>
@@ -79,15 +80,14 @@
 <text x="38" y="192" class="title"><tspan fill="#14201F">SCORED BY </tspan><tspan fill="#B53318">READING IT BACK.</tspan></text>
 <text x="760" y="98" class="deck">Weekend Desk calls Monday’s NYSE open from</text>
 <text x="760" y="120" class="deck">weekend xStock trading on Solana DEXs, priced</text>
-<text x="760" y="142" class="deck">by the CoinGecko Pro API. The call’s hash goes</text>
-<text x="760" y="164" class="deck">into one Solana memo before the bell; the scorer</text>
-<text x="760" y="186" class="deck">reads that memo back and never recomputes it.</text>
+<text x="760" y="142" class="deck">by the CoinGecko Pro API. The call and its hash</text>
+<text x="760" y="164" class="deck">go into one Solana memo before the bell; the</text>
+<text x="760" y="186" class="deck">scorer reads that memo back, never recomputes it.</text>
 </g>
 <g class="zone1">
-<rect x="40" y="222" width="1120" height="892" fill="url(#grid)"/>
-<rect x="40" y="222" width="1120" height="892" fill="url(#grid5)"/>
-<rect class="blind" x="456" y="222" width="704" height="892" fill="url(#hatch)"/>
-<rect x="40" y="222" width="1120" height="892" fill="none" stroke="#14201F" stroke-width="1.5"/>
+<rect x="40" y="222" width="1120" height="956" fill="url(#grid)"/>
+<rect x="40" y="222" width="1120" height="956" fill="url(#grid5)"/>
+<rect x="40" y="222" width="1120" height="956" fill="none" stroke="#14201F" stroke-width="1.5"/>
 </g>
 <g class="colheads">
 <text x="56" y="288" class="hd">Weekend</text>
@@ -95,147 +95,149 @@
 <text x="56" y="332" class="sub" data-src="RULE.md~rows%20ending%20at%20or%20before%20`A`%20only">The rule reads rows ending by the anchor only.</text>
 <text x="472" y="288" class="hd">Seal window</text>
 <text x="472" y="312" class="sub" data-src="scripts/seal.ts~sends%20ONE%20memo%20transaction">Compute the call, hash it, and land</text>
-<text x="472" y="332" class="sub" data-src="lib/score.ts~late%20(blockTime%20≥%20open)">one memo before the bell.</text>
+<text x="472" y="332" class="sub" data-src="lib/score.ts~late%20(blockTime%20≥%20open)">one Solana memo before the bell.</text>
 <text x="848" y="288" class="hd">After the bell</text>
 <text x="848" y="312" class="sub" data-src="scripts/score.ts~Reads%20the%20call%20FROM%20THE%20CHAIN">Read the call back from the memo,</text>
-<text x="848" y="332" class="sub" data-src="scripts/score.ts~fetches%20only%20the%20outcome%20hours">then score it after the outcome hour.</text>
+<text x="848" y="332" class="sub" data-src="scripts/score.ts~refusing:%20the%20outcome%20hour">then score it after the outcome hour.</text>
 </g>
-<g class="node cgband" data-node="coingecko" data-x="56" data-y="356" data-w="1088" data-h="224" data-src="lib/cg.ts~pro-api.coingecko.com data/fixtures/backtest/inputs.json.gz" data-lines-over="1">
-<rect x="56" y="356" width="1088" height="224" rx="6" fill="#E3EAEB"/>
-<rect x="56" y="356" width="1088" height="224" rx="6" fill="#EDF2F3" stroke="#14201F" stroke-width="1.5"/>
-<g class="chart" data-src="data/fixtures/backtest/inputs.json.gz" aria-hidden="true"><line x1="91.4" y1="502" x2="91.4" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="114.2" y1="502" x2="114.2" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="137.0" y1="502" x2="137.0" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="159.8" y1="502" x2="159.8" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="182.5" y1="502" x2="182.5" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="205.3" y1="502" x2="205.3" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="228.1" y1="502" x2="228.1" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="250.9" y1="502" x2="250.9" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="273.7" y1="502" x2="273.7" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="296.5" y1="502" x2="296.5" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="319.3" y1="502" x2="319.3" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="342.1" y1="502" x2="342.1" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="364.8" y1="502" x2="364.8" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="387.6" y1="502" x2="387.6" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="410.4" y1="502" x2="410.4" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="433.2" y1="502" x2="433.2" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="456.0" y1="502" x2="456.0" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="478.8" y1="502" x2="478.8" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="501.6" y1="502" x2="501.6" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="524.4" y1="502" x2="524.4" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="547.2" y1="502" x2="547.2" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="569.9" y1="502" x2="569.9" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="592.7" y1="502" x2="592.7" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="615.5" y1="502" x2="615.5" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="638.3" y1="502" x2="638.3" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="661.1" y1="502" x2="661.1" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="683.9" y1="502" x2="683.9" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="706.7" y1="502" x2="706.7" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="729.5" y1="502" x2="729.5" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="752.2" y1="502" x2="752.2" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="775.0" y1="502" x2="775.0" y2="494" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="797.8" y1="502" x2="797.8" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="820.6" y1="502" x2="820.6" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="843.4" y1="502" x2="843.4" y2="498" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="91.4" y1="502" x2="843.4" y2="502" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><path class="series" data-ticker="SPYx" d="M 91.4 445.2 L 114.2 443.6 L 137.0 445.0 L 159.8 443.1 L 182.5 444.4 L 205.3 444.3 L 228.1 444.4 L 250.9 444.7 L 273.7 442.8 L 296.5 440.7 L 319.3 440.8 L 342.1 440.8 L 364.8 441.9 L 387.6 440.8 L 410.4 442.7 L 433.2 442.6 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="series" data-ticker="QQQx" d="M 91.4 445.6 L 114.2 444.6 L 137.0 445.2 L 159.8 443.7 L 182.5 446.2 L 205.3 444.2 L 228.1 442.5 L 250.9 442.5 L 273.7 444.3 L 296.5 440.1 L 319.3 441.0 L 342.1 441.3 L 364.8 441.1 L 387.6 439.9 L 410.4 441.3 L 433.2 441.3 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="series" data-ticker="NVDAx" d="M 91.4 458.8 L 114.2 457.3 L 137.0 457.5 L 159.8 455.3 L 182.5 456.5 L 205.3 455.7 L 228.1 455.7 L 250.9 454.8 L 273.7 454.7 L 296.5 441.7 L 319.3 443.5 L 342.1 443.0 L 364.8 442.4 L 387.6 437.9 L 410.4 437.6 L 433.2 442.0 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="series" data-ticker="TSLAx" d="M 91.4 447.7 L 114.2 445.8 L 137.0 447.6 L 159.8 447.3 L 182.5 448.2 L 205.3 445.3 L 228.1 447.8 L 250.9 447.0 L 273.7 445.1 L 296.5 440.7 L 319.3 443.0 L 342.1 442.6 L 364.8 442.8 L 387.6 441.1 L 410.4 441.1 L 433.2 442.0 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="series" data-ticker="AAPLx" d="M 91.4 440.2 L 114.2 440.5 L 137.0 439.4 M 182.5 441.5 L 205.3 439.9 L 228.1 439.6 M 273.7 440.0 L 296.5 439.1 L 319.3 439.1 L 342.1 439.4 L 364.8 438.9 L 387.6 439.0 L 410.4 440.0 L 433.2 440.7 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="series" data-ticker="CRCLx" d="M 91.4 446.2 L 114.2 449.0 L 137.0 446.5 L 159.8 445.3 L 182.5 441.6 L 205.3 439.8 L 228.1 438.8 L 250.9 435.1 L 273.7 439.6 L 296.5 436.6 L 319.3 435.3 L 342.1 435.2 L 364.8 440.6 L 387.6 439.8 L 410.4 439.0 L 433.2 438.6 L 456.0 441.2" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round"/><path class="ghost" data-ticker="SPYx" d="M 456.0 441.2 L 478.8 442.2 L 501.6 442.4 L 524.4 442.6 L 547.2 444.5 L 569.9 444.0 L 592.7 445.1 L 615.5 444.5 L 638.3 444.5 L 661.1 443.2 L 683.9 442.5 L 706.7 442.2 L 729.5 443.3 L 752.2 443.1 L 775.0 442.7 L 797.8 445.7 L 820.6 443.7" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="ghost" data-ticker="QQQx" d="M 456.0 441.2 L 478.8 443.6 L 501.6 440.0 L 524.4 443.1 L 547.2 444.8 L 569.9 444.4 L 592.7 445.0 L 615.5 445.0 L 638.3 444.9 L 661.1 445.1 L 683.9 443.1 L 706.7 445.6 L 729.5 442.9 L 752.2 445.4 L 775.0 444.0 L 797.8 445.2 L 820.6 448.1" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="ghost" data-ticker="NVDAx" d="M 456.0 441.2 L 478.8 443.6 L 501.6 441.3 L 524.4 447.1 L 547.2 447.9 L 569.9 447.8 L 592.7 449.9 L 615.5 451.3 L 638.3 452.4 L 661.1 449.4 L 683.9 451.0 L 706.7 448.2 L 729.5 456.5 L 752.2 459.7 L 775.0 456.5 L 797.8 464.4 L 820.6 466.6" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="ghost" data-ticker="TSLAx" d="M 456.0 441.2 L 478.8 441.4 L 501.6 442.5 L 524.4 443.8 L 547.2 445.4 L 569.9 443.9 L 592.7 444.4 L 615.5 445.6 L 638.3 446.4 L 661.1 444.6 L 683.9 446.4 L 706.7 444.2 L 729.5 446.1 L 752.2 448.1 L 775.0 476.8 L 797.8 479.3 L 820.6 480.9" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="ghost" data-ticker="AAPLx" d="M 456.0 441.2 L 478.8 442.2 L 501.6 439.4 L 524.4 441.0 L 547.2 442.3 L 569.9 439.5 L 592.7 441.4 L 615.5 440.3 M 661.1 440.7 M 729.5 439.2 L 752.2 438.4 L 775.0 439.9 L 797.8 439.5 L 820.6 439.0" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="ghost" data-ticker="CRCLx" d="M 456.0 441.2 L 478.8 445.0 L 501.6 442.1 L 524.4 444.3 L 547.2 443.7 L 569.9 436.0 L 592.7 438.3 L 615.5 436.9 L 638.3 437.7 L 661.1 435.7 L 683.9 436.7 L 706.7 431.7 L 729.5 433.7 L 752.2 438.4 L 775.0 437.7 L 797.8 442.1 L 820.6 438.4" fill="none" stroke="#4A5B5F" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4,3"/><path class="outcome" data-ticker="SPYx" d="M 820.6 443.7 L 843.4 445.6" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="445.6" r="3.2" fill="#B53318"/><path class="outcome" data-ticker="QQQx" d="M 820.6 448.1 L 843.4 449.1" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="449.1" r="3.2" fill="#B53318"/><path class="outcome" data-ticker="NVDAx" d="M 820.6 466.6 L 843.4 469.6" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="469.6" r="3.2" fill="#B53318"/><path class="outcome" data-ticker="TSLAx" d="M 820.6 480.9 L 843.4 492.0" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="492.0" r="3.2" fill="#B53318"/><path class="outcome" data-ticker="AAPLx" d="M 820.6 439.0 L 843.4 437.0" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="437.0" r="3.2" fill="#B53318"/><path class="outcome" data-ticker="CRCLx" d="M 820.6 438.4 L 843.4 424.0" fill="none" stroke="#B53318" stroke-width="1.8"/><circle cx="843.4" cy="424.0" r="3.2" fill="#B53318"/></g>
-<text x="72" y="410" class="cap"><tspan class="s">Real data, </tspan><tspan class="s" data-src="data/backtest.json~2026-W49">2026-W49</tspan><tspan class="s" data-src="data/fixtures/backtest/inputs.json.gz">: six xStocks, largest pool each</tspan></text><text x="472" y="410" class="capi">after the anchor: rows the rule never sees</text><text x="850" y="410" class="cap" fill="#B53318" data-src="RULE.md~15:00%20UTC%20on%20Mon%2014%20Dec">outcome hour</text><text x="72" y="524" class="capi" data-src="RULE.md~21:00%20UTC%20in%20winter">← the weekend began at Friday’s close, 21:00 UTC</text><text x="72" y="544" class="ln"><tspan class="num">① </tspan><tspan class="m" data-src="scripts/fetch.ts~/ohlcv/hour">pools/{addr}/ohlcv/hour</tspan><tspan class="s">  hourly candles</tspan></text><text x="96" y="564" class="ln"><tspan class="s" data-src="scripts/fetch.ts~/onchain/networks/solana/tokens/ scripts/fetch.ts~coinRange(%22solana%22 scripts/fetch.ts~/rwas/">+ pool list · SOL/USD · xStock mints</tspan></text><text x="472" y="544" class="ln"><tspan class="num">② </tspan><tspan class="m" data-src="lib/rawstore.ts~/ohlcv/hour">ohlcv/hour</tspan><tspan class="s" data-src="lib/rawstore.ts#topup">  newest hours, up to the anchor</tspan></text><text x="496" y="564" class="ln"><tspan class="s" data-src="scripts/seal.ts~the%20stability%20check%20needs%20≥%2010%20minutes%20between%20fetches">twice, ≥ 10 min apart (mainnet)</tspan></text><text x="848" y="544" class="ln"><tspan class="num">③ </tspan><tspan class="m" data-src="scripts/score.ts#topup">ohlcv/hour</tspan><tspan class="s" data-src="scripts/score.ts~fetches%20only%20the%20outcome%20hours">  outcome hours</tspan></text>
+<g class="node cgband" data-node="coingecko" data-x="56" data-y="356" data-w="1088" data-h="288" data-src="lib/cg.ts~pro-api.coingecko.com data/fixtures/backtest/inputs.json.gz" data-lines-over="1">
+<rect x="56" y="356" width="1088" height="288" rx="6" fill="#E3EAEB"/>
+<rect x="56" y="356" width="1088" height="288" rx="6" fill="#EDF2F3" stroke="#14201F" stroke-width="1.5"/>
+<rect class="blind" x="456" y="388" width="688" height="255" fill="url(#hatch)"/>
+<g class="chart" data-src="data/fixtures/backtest/inputs.json.gz" aria-hidden="true"><line x1="91.4" y1="562" x2="91.4" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="114.2" y1="562" x2="114.2" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="137.0" y1="562" x2="137.0" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="159.8" y1="562" x2="159.8" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="182.5" y1="562" x2="182.5" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="205.3" y1="562" x2="205.3" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="228.1" y1="562" x2="228.1" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="250.9" y1="562" x2="250.9" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="273.7" y1="562" x2="273.7" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="296.5" y1="562" x2="296.5" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="319.3" y1="562" x2="319.3" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="342.1" y1="562" x2="342.1" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="364.8" y1="562" x2="364.8" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="387.6" y1="562" x2="387.6" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="410.4" y1="562" x2="410.4" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="433.2" y1="562" x2="433.2" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="456.0" y1="562" x2="456.0" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="478.8" y1="562" x2="478.8" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="501.6" y1="562" x2="501.6" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="524.4" y1="562" x2="524.4" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="547.2" y1="562" x2="547.2" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="569.9" y1="562" x2="569.9" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="592.7" y1="562" x2="592.7" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="615.5" y1="562" x2="615.5" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="638.3" y1="562" x2="638.3" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="661.1" y1="562" x2="661.1" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="683.9" y1="562" x2="683.9" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="706.7" y1="562" x2="706.7" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="729.5" y1="562" x2="729.5" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="752.2" y1="562" x2="752.2" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="775.0" y1="562" x2="775.0" y2="554" stroke="#14201F" stroke-opacity="0.55" stroke-width="1"/><line x1="797.8" y1="562" x2="797.8" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="820.6" y1="562" x2="820.6" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="843.4" y1="562" x2="843.4" y2="558" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><line x1="91.4" y1="562" x2="843.4" y2="562" stroke="#14201F" stroke-opacity="0.35" stroke-width="1"/><path class="series" data-ticker="SPYx" d="M 91.4 465.2 L 114.2 462.3 L 137.0 464.9 L 159.8 461.5 L 182.5 463.8 L 205.3 463.5 L 228.1 463.7 L 250.9 464.4 L 273.7 460.7 L 296.5 457.0 L 319.3 457.2 L 342.1 457.1 L 364.8 459.1 L 387.6 457.2 L 410.4 460.7 L 433.2 460.4 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="series" data-ticker="QQQx" d="M 91.4 466.0 L 114.2 464.2 L 137.0 465.2 L 159.8 462.4 L 182.5 467.2 L 205.3 463.5 L 228.1 460.2 L 250.9 460.3 L 273.7 463.6 L 296.5 455.9 L 319.3 457.5 L 342.1 458.1 L 364.8 457.8 L 387.6 455.4 L 410.4 458.0 L 433.2 458.1 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="series" data-ticker="NVDAx" d="M 91.4 490.4 L 114.2 487.7 L 137.0 488.1 L 159.8 484.1 L 182.5 486.2 L 205.3 484.8 L 228.1 484.7 L 250.9 483.0 L 273.7 482.9 L 296.5 458.8 L 319.3 462.2 L 342.1 461.2 L 364.8 460.2 L 387.6 451.8 L 410.4 451.2 L 433.2 459.3 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="series" data-ticker="TSLAx" d="M 91.4 469.9 L 114.2 466.5 L 137.0 469.8 L 159.8 469.1 L 182.5 470.9 L 205.3 465.5 L 228.1 470.1 L 250.9 468.6 L 273.7 465.0 L 296.5 457.0 L 319.3 461.2 L 342.1 460.4 L 364.8 460.9 L 387.6 457.7 L 410.4 457.7 L 433.2 459.4 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="series" data-ticker="AAPLx" d="M 91.4 456.0 L 114.2 456.6 L 137.0 454.6 M 182.5 458.5 L 205.3 455.5 L 228.1 454.8 M 273.7 455.7 L 296.5 453.9 L 319.3 453.9 L 342.1 454.6 L 364.8 453.6 L 387.6 453.9 L 410.4 455.6 L 433.2 457.0 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="series" data-ticker="CRCLx" d="M 91.4 467.2 L 114.2 472.3 L 137.0 467.7 L 159.8 465.5 L 182.5 458.6 L 205.3 455.3 L 228.1 453.5 L 250.9 446.6 L 273.7 454.9 L 296.5 449.3 L 319.3 446.9 L 342.1 446.7 L 364.8 456.7 L 387.6 455.3 L 410.4 453.8 L 433.2 453.1 L 456.0 457.9" fill="none" stroke="#1F5F8B" stroke-opacity="0.9" stroke-width="2.2" stroke-linejoin="round"/><path class="ghost" data-ticker="SPYx" d="M 456.0 457.9 L 478.8 459.8 L 501.6 460.1 L 524.4 460.5 L 547.2 463.9 L 569.9 463.1 L 592.7 465.1 L 615.5 463.9 L 638.3 463.9 L 661.1 461.5 L 683.9 460.3 L 706.7 459.8 L 729.5 461.8 L 752.2 461.4 L 775.0 460.6 L 797.8 466.2 L 820.6 462.6" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="ghost" data-ticker="QQQx" d="M 456.0 457.9 L 478.8 462.4 L 501.6 455.7 L 524.4 461.4 L 547.2 464.5 L 569.9 463.8 L 592.7 464.9 L 615.5 465.0 L 638.3 464.8 L 661.1 465.1 L 683.9 461.5 L 706.7 466.0 L 729.5 461.1 L 752.2 465.7 L 775.0 463.1 L 797.8 465.2 L 820.6 470.7" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="ghost" data-ticker="NVDAx" d="M 456.0 457.9 L 478.8 462.4 L 501.6 458.0 L 524.4 468.8 L 547.2 470.3 L 569.9 470.1 L 592.7 474.0 L 615.5 476.6 L 638.3 478.6 L 661.1 473.1 L 683.9 476.0 L 706.7 470.9 L 729.5 486.1 L 752.2 492.2 L 775.0 486.2 L 797.8 500.9 L 820.6 504.9" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="ghost" data-ticker="TSLAx" d="M 456.0 457.9 L 478.8 458.2 L 501.6 460.3 L 524.4 462.7 L 547.2 465.7 L 569.9 462.9 L 592.7 463.9 L 615.5 466.0 L 638.3 467.5 L 661.1 464.1 L 683.9 467.5 L 706.7 463.4 L 729.5 466.9 L 752.2 470.6 L 775.0 523.9 L 797.8 528.5 L 820.6 531.4" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="ghost" data-ticker="AAPLx" d="M 456.0 457.9 L 478.8 459.7 L 501.6 454.6 L 524.4 457.5 L 547.2 459.9 L 569.9 454.6 L 592.7 458.3 L 615.5 456.2 M 661.1 456.9 M 729.5 454.2 L 752.2 452.7 L 775.0 455.4 L 797.8 454.8 L 820.6 453.7" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="ghost" data-ticker="CRCLx" d="M 456.0 457.9 L 478.8 464.9 L 501.6 459.5 L 524.4 463.7 L 547.2 462.6 L 569.9 448.2 L 592.7 452.5 L 615.5 449.9 L 638.3 451.4 L 661.1 447.6 L 683.9 449.5 L 706.7 440.3 L 729.5 443.9 L 752.2 452.7 L 775.0 451.4 L 797.8 459.6 L 820.6 452.7" fill="none" stroke="#4A5B5F" stroke-opacity="0.8" stroke-width="1.7" stroke-dasharray="5,3"/><path class="outcome" data-ticker="SPYx" d="M 820.6 462.6 L 843.4 466.0" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="466.0" r="4" fill="#B53318"/><path class="outcome" data-ticker="QQQx" d="M 820.6 470.7 L 843.4 472.5" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="472.5" r="4" fill="#B53318"/><path class="outcome" data-ticker="NVDAx" d="M 820.6 504.9 L 843.4 510.5" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="510.5" r="4" fill="#B53318"/><path class="outcome" data-ticker="TSLAx" d="M 820.6 531.4 L 843.4 552.0" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="552.0" r="4" fill="#B53318"/><path class="outcome" data-ticker="AAPLx" d="M 820.6 453.7 L 843.4 450.1" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="450.1" r="4" fill="#B53318"/><path class="outcome" data-ticker="CRCLx" d="M 820.6 452.7 L 843.4 426.0" fill="none" stroke="#B53318" stroke-width="2.2"/><circle cx="843.4" cy="426.0" r="4" fill="#B53318"/><path d="M 848.4 426.0 L 857.4 426.0 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="430.5" class="tkl" data-src="lib/tickers.ts~CRCLx">CRCLx</text><path d="M 848.4 450.1 L 857.4 450.1 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="454.6" class="tkl" data-src="lib/tickers.ts~AAPLx">AAPLx</text><path d="M 848.4 466.0 L 857.4 466.1 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="470.6" class="tkl" data-src="lib/tickers.ts~SPYx">SPYx</text><path d="M 848.4 472.5 L 857.4 482.1 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="486.6" class="tkl" data-src="lib/tickers.ts~QQQx">QQQx</text><path d="M 848.4 510.5 L 857.4 510.5 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="515.0" class="tkl" data-src="lib/tickers.ts~NVDAx">NVDAx</text><path d="M 848.4 552.0 L 857.4 552.0 H 861.4" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/><text x="864.4" y="556.5" class="tkl" data-src="lib/tickers.ts~TSLAx">TSLAx</text></g>
+<text x="72" y="410" class="cap"><tspan class="s">Real data, </tspan><tspan class="s" data-src="data/backtest.json~2026-W49">2026-W49</tspan><tspan class="s" data-src="data/fixtures/backtest/inputs.json.gz">: six xStocks, largest pool each</tspan></text><text x="472" y="410" class="capi">what traded next: hindsight, never an input</text><text x="850" y="410" class="cap" fill="#B53318" data-src="lib/quality.ts">outcome hour, real</text><text x="72" y="584" class="capi" data-src="RULE.md~21:00%20UTC%20in%20winter">← off the band: the weekend began Fri 21:00 UTC</text><text x="72" y="606" class="ln"><tspan class="num">① </tspan><tspan class="m" data-src="scripts/fetch.ts~/ohlcv/hour">pools/{addr}/ohlcv/hour</tspan><tspan class="s">  hourly candles</tspan></text><text x="96" y="626" class="ln"><tspan class="s" data-src="scripts/fetch.ts~/onchain/networks/solana/tokens/ scripts/fetch.ts~coinRange(%22solana%22 scripts/fetch.ts~/rwas/">+ pool list · SOL/USD · xStock mints</tspan></text><text x="472" y="606" class="ln"><tspan class="num">② </tspan><tspan class="m" data-src="lib/rawstore.ts~/ohlcv/hour">ohlcv/hour</tspan><tspan class="s" data-src="lib/rawstore.ts#topup">  newest hours, up to the anchor</tspan></text><text x="496" y="626" class="ln"><tspan class="s" data-src="scripts/seal.ts~the%20stability%20check%20needs%20≥%2010%20minutes%20between%20fetches">twice, ≥ 10 min apart (mainnet)</tspan></text><text x="848" y="606" class="ln"><tspan class="num">③ </tspan><tspan class="m" data-src="scripts/score.ts#topup">ohlcv/hour</tspan><tspan class="s" data-src="scripts/score.ts#topup">  hours after the anchor;</tspan></text><text x="872" y="626" class="ln"><tspan class="s" data-src="lib/quality.ts">the score reads the outcome hour</tspan></text>
 </g>
 <g class="clocks">
-<line class="clock" x1="456" y1="222" x2="456" y2="1114" stroke="#1F5F8B" stroke-width="3"/>
-<line class="clock" x1="832" y1="222" x2="832" y2="1114" stroke="#B53318" stroke-width="3"/>
+<line class="clock" x1="456" y1="222" x2="456" y2="1178" stroke="#1F5F8B" stroke-width="3"/>
+<line class="clock" x1="832" y1="222" x2="832" y2="1178" stroke="#B53318" stroke-width="3"/>
 <g class="chipg" data-label="ANCHOR · SUN 22:00 UTC" data-src="lib/calendar.ts~Sunday%2022:00%20UTC"><rect x="343.9" y="232" width="224.2" height="28" rx="2" fill="#1F5F8B"/><text x="456" y="251" class="chip" text-anchor="middle">ANCHOR · SUN 22:00 UTC</text></g>
 <g class="chipg" data-label="THE BELL · MON 09:30 NEW YORK" data-src="RULE.md~09:30%20`America/New_York`"><rect x="688.0" y="232" width="287.9" height="28" rx="2" fill="#B53318"/><text x="832" y="251" class="chip" text-anchor="middle">THE BELL · MON 09:30 NEW YORK</text></g>
-<circle cx="456" cy="441.2274231260939" r="5.5" fill="#1F5F8B" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="456" cy="457.92140167482114" r="5.5" fill="#1F5F8B" stroke="#FFFFFF" stroke-width="2"/>
 </g>
 <g class="cgstrip">
-<path d="M 56 388 V 362 Q 56 356 62 356 H 1138 Q 1144 356 1144 362 V 388 Z" fill="#14201F"/>
+<path d="M 56 388 V 362 Q 56 356 62 356 H 1138 Q 1144 356 1144 362 V 388 Z" fill="#C9D5D8"/>
 <text x="72" y="379"><tspan class="cgt">COINGECKO PRO API</tspan><tspan class="cgs" data-src="lib/cg.ts~pro-api.coingecko.com">   every price the desk uses · key server-side · </tspan><tspan class="cgm" data-src="lib/cg.ts~server-side%20only">lib/cg.ts</tspan></text>
-<text x="1128" y="378" class="cgs" text-anchor="end">to scale: one tick = one hour</text>
+<text x="1128" y="378" class="cgs" text-anchor="end">x: one tick = one hour · y: log move from each anchor close</text>
 </g>
-<g class="arrows"><path class="arrow" data-arrow="cg-rule" d="M 224 580 V 627" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
-<g class="alabel" data-label="HOURLY OHLCV" data-src="scripts/fetch.ts~/ohlcv/hour"><rect class="mask" x="232.0" y="594" width="125.4" height="20" rx="2" fill="#E3EAEB"/><text x="238.0" y="609" class="al" fill="#4A5B5F">HOURLY OHLCV</text></g>
-<path class="arrow" data-arrow="cg-seal" d="M 560 580 V 627" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
-<g class="alabel" data-label="TOP-UP ×2" data-src="scripts/seal.ts#topup"><rect class="mask" x="568.0" y="594" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="574.0" y="609" class="al" fill="#4A5B5F">TOP-UP ×2</text></g>
-<path class="arrow" data-arrow="cg-score" d="M 944 580 V 627" fill="none" stroke="#B53318" stroke-width="2" marker-end="url(#a-r)"/>
-<g class="alabel" data-label="OUTCOME HOUR" data-src="scripts/score.ts~fetches%20only%20the%20outcome%20hours"><rect class="mask" x="952.0" y="594" width="125.4" height="20" rx="2" fill="#E3EAEB"/><text x="958.0" y="609" class="al" fill="#B53318">OUTCOME HOUR</text></g>
-<path class="arrow" data-arrow="rule-seal" d="M 392 684 H 475" fill="none" stroke="#1F5F8B" stroke-width="2.5" marker-end="url(#a-b)"/>
-<g class="alabel" data-label="CALL" data-src="lib/callbuild.ts#callFromSnapshot"><rect class="mask" x="398.0" y="656" width="49.8" height="20" rx="2" fill="#E3EAEB"/><text x="404.0" y="671" class="al" fill="#1F5F8B">CALL</text></g>
-<path class="arrow" data-arrow="rule-backtest" d="M 224 778 V 829" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
-<g class="alabel" data-label="SAME RULE" data-src="lib/backtest.ts#runRule"><rect class="mask" x="232.0" y="794" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="238.0" y="809" class="al" fill="#4A5B5F">SAME RULE</text></g>
-<path class="arrow" data-arrow="seal-memo" d="M 646 778 V 829" fill="none" stroke="#1F5F8B" stroke-width="2.5" marker-end="url(#a-b)"/>
-<g class="alabel" data-label="ONE MEMO TX" data-src="lib/chain.ts#sendMemo"><rect class="mask" x="654.0" y="794" width="115.9" height="20" rx="2" fill="#E3EAEB"/><text x="660.0" y="809" class="al" fill="#1F5F8B">ONE MEMO TX</text></g>
-<rect class="bridge" x="829" y="884" width="6" height="20" fill="#E3EAEB"/>
-<path class="arrow" data-arrow="memo-score" d="M 816 894 H 934 Q 944 894 944 884 V 779" fill="none" stroke="#B53318" stroke-width="3.5" marker-end="url(#a-r)"/>
-<g class="alabel" data-label="READ BACK" data-src="scripts/score.ts~Reads%20the%20call%20FROM%20THE%20CHAIN"><rect class="mask" x="840.0" y="862" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="846.0" y="877" class="al" fill="#B53318">READ BACK</text></g>
-<path class="arrow" data-arrow="memo-web" d="M 560 1086 V 1205" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
-<g class="alabel" data-label="LEDGER + TX" data-src="web/chain.ts~getSignaturesForAddress"><rect class="mask" x="568.0" y="1156" width="115.9" height="20" rx="2" fill="#E3EAEB"/><text x="574.0" y="1171" class="al" fill="#4A5B5F">LEDGER + TX</text></g>
-<path class="arrow" data-arrow="web-reader" d="M 616 1270 H 735" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
-<g class="alabel" data-label="FILES + TX" data-src="scripts/web_public.ts~byte-exact app/api/verify/route.ts"><rect class="mask" x="622.0" y="1242" width="106.5" height="20" rx="2" fill="#E3EAEB"/><text x="628.0" y="1257" class="al" fill="#4A5B5F">FILES + TX</text></g></g>
-<g class="nodes"><g class="node" data-node="rule" data-x="56" data-y="628" data-w="336" data-h="150" data-src="lib/rule.ts~ONE%20implementation">
-<rect x="56" y="628" width="336" height="150" rx="6" fill="#E3EAEB"/>
-<rect x="56" y="628" width="336" height="150" rx="6" fill="#F4F7F7" stroke="#14201F" stroke-width="1.5"/>
-<rect x="70" y="640" width="71" height="22" rx="2" fill="none" stroke="#14201F" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="105.5" y="655.5" fill="#14201F" text-anchor="middle">ENGINE</text>
-<text x="378" y="656" text-anchor="end" class="ln tr"><tspan class="m" data-src="RULE.md">RULE.md</tspan><tspan class="s" data-src="RULE.md~Weekend%20Desk%20rule%20v1"> v1 · </tspan><tspan class="m" data-src="data/backtest.json~7c8c05db6e059ee1">7c8c05db</tspan></text>
-<text x="70" y="690" class="nmline"><tspan class="nm">One frozen rule</tspan></text>
-<text x="70" y="718" class="ln"><tspan class="m" data-src="lib/rule.ts">lib/rule.ts</tspan><tspan class="m" data-src="lib/rule.ts#runRule"> runRule()</tspan></text>
-<text x="70" y="740" class="ln"><tspan class="s" data-src="scripts/seal.ts~has%20not%20passed">runs at seal time, after the anchor</tspan></text>
-<text x="70" y="762" class="ln"><tspan class="s" data-src="lib/rule.ts~the%20backtest,%20the%20live%20call">the same code replays the backtest</tspan></text>
+<g class="arrows"><path class="arrow" data-arrow="cg-rule" d="M 224 644 V 691" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
+<g class="alabel" data-label="HOURLY OHLCV" data-src="scripts/fetch.ts~/ohlcv/hour"><rect class="mask" x="232.0" y="658" width="125.4" height="20" rx="2" fill="#E3EAEB"/><text x="238.0" y="673" class="al" fill="#4A5B5F">HOURLY OHLCV</text></g>
+<path class="arrow" data-arrow="cg-seal" d="M 560 644 V 691" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
+<g class="alabel" data-label="TOP-UP ×2" data-src="scripts/seal.ts#topup"><rect class="mask" x="568.0" y="658" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="574.0" y="673" class="al" fill="#4A5B5F">TOP-UP ×2</text></g>
+<path class="arrow" data-arrow="cg-score" d="M 944 644 V 691" fill="none" stroke="#B53318" stroke-width="2" marker-end="url(#a-r)"/>
+<g class="alabel" data-label="OUTCOME HOUR" data-src="scripts/score.ts#topup"><rect class="mask" x="952.0" y="658" width="125.4" height="20" rx="2" fill="#E3EAEB"/><text x="958.0" y="673" class="al" fill="#B53318">OUTCOME HOUR</text></g>
+<path class="arrow" data-arrow="rule-seal" d="M 392 748 H 475" fill="none" stroke="#1F5F8B" stroke-width="2.5" marker-end="url(#a-b)"/>
+<g class="alabel" data-label="CALL" data-src="lib/callbuild.ts#callFromSnapshot"><rect class="mask" x="398.0" y="720" width="49.8" height="20" rx="2" fill="#E3EAEB"/><text x="404.0" y="735" class="al" fill="#1F5F8B">CALL</text></g>
+<path class="arrow" data-arrow="rule-backtest" d="M 224 842 V 893" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
+<g class="alabel" data-label="SAME RULE" data-src="lib/backtest.ts#runRule"><rect class="mask" x="232.0" y="858" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="238.0" y="873" class="al" fill="#4A5B5F">SAME RULE</text></g>
+<path class="arrow" data-arrow="seal-memo" d="M 646 842 V 893" fill="none" stroke="#1F5F8B" stroke-width="2.5" marker-end="url(#a-b)"/>
+<g class="alabel" data-label="ONE MEMO TX" data-src="lib/chain.ts#sendMemo"><rect class="mask" x="654.0" y="858" width="115.9" height="20" rx="2" fill="#E3EAEB"/><text x="660.0" y="873" class="al" fill="#1F5F8B">ONE MEMO TX</text></g>
+<rect class="bridge" x="829" y="948" width="6" height="20" fill="#E3EAEB"/>
+<path class="arrow" data-arrow="memo-score" d="M 816 958 H 934 Q 944 958 944 948 V 843" fill="none" stroke="#B53318" stroke-width="3.5" marker-end="url(#a-r)"/>
+<g class="alabel" data-label="READ BACK" data-src="scripts/score.ts~Reads%20the%20call%20FROM%20THE%20CHAIN"><rect class="mask" x="840.0" y="926" width="97.0" height="20" rx="2" fill="#E3EAEB"/><text x="846.0" y="941" class="al" fill="#B53318">READ BACK</text></g>
+<path class="arrow" data-arrow="memo-web" d="M 560 1150 V 1269" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
+<g class="alabel" data-label="LEDGER + TX" data-src="web/chain.ts~getSignaturesForAddress"><rect class="mask" x="568.0" y="1220" width="115.9" height="20" rx="2" fill="#E3EAEB"/><text x="574.0" y="1235" class="al" fill="#4A5B5F">LEDGER + TX</text></g>
+<path class="arrow" data-arrow="web-reader" d="M 616 1334 H 735" fill="none" stroke="#4A5B5F" stroke-width="2" marker-end="url(#a-m)"/>
+<g class="alabel" data-label="FILES + TX" data-src="scripts/web_public.ts~byte-exact app/api/verify/route.ts"><rect class="mask" x="622.0" y="1306" width="106.5" height="20" rx="2" fill="#E3EAEB"/><text x="628.0" y="1321" class="al" fill="#4A5B5F">FILES + TX</text></g></g>
+<g class="nodes"><g class="node" data-node="rule" data-x="56" data-y="692" data-w="336" data-h="150" data-src="lib/rule.ts~ONE%20implementation">
+<rect x="56" y="692" width="336" height="150" rx="6" fill="#E3EAEB"/>
+<rect x="56" y="692" width="336" height="150" rx="6" fill="#F4F7F7" stroke="#14201F" stroke-width="1.5"/>
+<rect x="70" y="704" width="71" height="22" rx="2" fill="none" stroke="#14201F" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="105.5" y="719.5" fill="#14201F" text-anchor="middle">ENGINE</text>
+<text x="378" y="720" text-anchor="end" class="ln tr"><tspan class="m" data-src="RULE.md">RULE.md</tspan><tspan class="s" data-src="RULE.md~Weekend%20Desk%20rule%20v1"> v1 · </tspan><tspan class="m" data-src="data/backtest.json~7c8c05db6e059ee1">7c8c05db</tspan></text>
+<text x="70" y="754" class="nmline"><tspan class="nm">One frozen rule</tspan></text>
+<text x="70" y="782" class="ln"><tspan class="m" data-src="lib/rule.ts">lib/rule.ts</tspan><tspan class="m" data-src="lib/rule.ts#runRule"> runRule()</tspan></text>
+<text x="70" y="804" class="ln"><tspan class="s" data-src="scripts/seal.ts~has%20not%20passed">runs at seal time, after the anchor</tspan></text>
+<text x="70" y="826" class="ln"><tspan class="s" data-src="lib/rule.ts~the%20backtest,%20the%20live%20call">the same code replays the backtest</tspan></text>
 
 </g>
-<g class="node" data-node="seal" data-x="476" data-y="628" data-w="340" data-h="150" data-src="scripts/seal.ts~sends%20ONE%20memo%20transaction">
-<rect x="476" y="628" width="340" height="150" rx="6" fill="#E3EAEB"/>
-<rect x="476" y="628" width="340" height="150" rx="6" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.5"/>
-<rect x="490" y="640" width="54" height="22" rx="2" fill="none" stroke="#1F5F8B" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="517.0" y="655.5" fill="#1F5F8B" text-anchor="middle">SEAL</text>
-<text x="490" y="690" class="nmline"><tspan class="nm">Seal the call</tspan></text>
-<text x="490" y="718" class="ln"><tspan class="m" data-src="scripts/seal.ts">scripts/seal.ts</tspan></text>
-<text x="490" y="740" class="ln"><tspan class="s" data-src="scripts/seal.ts#topup">top-up ×2 → </tspan><tspan class="m" data-src="lib/callbuild.ts#runRule">runRule()</tspan><tspan class="s" data-src="lib/canonical.ts~sha256(canonical(call))%20is%20the%20memo&#x27;s%20hash%20field"> → sha256</tspan></text>
-<text x="490" y="762" class="ln"><tspan class="s">→ </tspan><tspan class="m" data-src="scripts/seal.ts~data/calls">data/calls/</tspan><tspan class="s" data-src="scripts/seal.ts~inputs.json.gz"> call + inputs</tspan></text>
+<g class="node" data-node="seal" data-x="476" data-y="692" data-w="340" data-h="150" data-src="scripts/seal.ts~sends%20ONE%20memo%20transaction">
+<rect x="476" y="692" width="340" height="150" rx="6" fill="#E3EAEB"/>
+<rect x="476" y="692" width="340" height="150" rx="6" fill="#FFFFFF" stroke="#1F5F8B" stroke-width="2.5"/>
+<rect x="490" y="704" width="54" height="22" rx="2" fill="none" stroke="#1F5F8B" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="517.0" y="719.5" fill="#1F5F8B" text-anchor="middle">SEAL</text>
+<text x="490" y="754" class="nmline"><tspan class="nm">Seal the call</tspan></text>
+<text x="490" y="782" class="ln"><tspan class="m" data-src="scripts/seal.ts">scripts/seal.ts</tspan></text>
+<text x="490" y="804" class="ln"><tspan class="s" data-src="scripts/seal.ts#topup">top-up ×2 → </tspan><tspan class="m" data-src="lib/callbuild.ts#runRule">runRule()</tspan><tspan class="s" data-src="lib/canonical.ts~sha256(canonical(call))%20is%20the%20memo&#x27;s%20hash%20field"> → sha256</tspan></text>
+<text x="490" y="826" class="ln"><tspan class="s">→ </tspan><tspan class="m" data-src="scripts/seal.ts~data/calls">data/calls/</tspan><tspan class="s" data-src="scripts/seal.ts~inputs.json.gz"> call + inputs</tspan></text>
 
 </g>
-<g class="node" data-node="score" data-x="864" data-y="628" data-w="280" data-h="150" data-src="scripts/score.ts~Score%20a%20sealed%20call">
-<rect x="864" y="628" width="280" height="150" rx="6" fill="#E3EAEB"/>
-<rect x="864" y="628" width="280" height="150" rx="6" fill="#F7EEEB" stroke="#B53318" stroke-width="2.5"/>
-<rect x="878" y="640" width="62" height="22" rx="2" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="909.0" y="655.5" fill="#B53318" text-anchor="middle">SCORE</text>
-<text x="878" y="690" class="nmline"><tspan class="nm">Read back, score</tspan></text>
-<text x="878" y="718" class="ln"><tspan class="m" data-src="scripts/score.ts">scripts/score.ts</tspan><tspan class="s" data-src="scripts/score.ts~score.json"> → score.json</tspan></text>
-<text x="878" y="740" class="ln"><tspan class="s" data-src="lib/score.ts~Reads%20the%20call%20from%20the%20memo">The call comes from the memo,</tspan></text>
-<text x="878" y="762" class="ln"><tspan class="s" data-src="lib/score.ts~never%20re-derives">never recomputed.</tspan></text>
+<g class="node" data-node="score" data-x="864" data-y="692" data-w="280" data-h="150" data-src="scripts/score.ts~Score%20a%20sealed%20call">
+<rect x="864" y="692" width="280" height="150" rx="6" fill="#E3EAEB"/>
+<rect x="864" y="692" width="280" height="150" rx="6" fill="#F7EEEB" stroke="#B53318" stroke-width="2.5"/>
+<rect x="878" y="704" width="62" height="22" rx="2" fill="none" stroke="#B53318" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="909.0" y="719.5" fill="#B53318" text-anchor="middle">SCORE</text>
+<text x="878" y="754" class="nmline"><tspan class="nm">Read back, score</tspan></text>
+<text x="878" y="782" class="ln"><tspan class="m" data-src="scripts/score.ts">scripts/score.ts</tspan><tspan class="s" data-src="scripts/score.ts~score.json"> → score.json</tspan></text>
+<text x="878" y="804" class="ln"><tspan class="s" data-src="lib/score.ts~Reads%20the%20call%20from%20the%20memo">The call comes from the memo,</tspan></text>
+<text x="878" y="826" class="ln"><tspan class="s" data-src="lib/score.ts~never%20re-derives">never recomputed.</tspan></text>
 
 </g>
-<g class="node" data-node="backtest" data-x="56" data-y="830" data-w="336" data-h="170" data-src="data/backtest.json~%22evaluated%22:%2049">
-<rect x="56" y="830" width="336" height="170" rx="6" fill="#E3EAEB"/>
-<rect x="56" y="830" width="336" height="170" rx="6" fill="#D6E0E2" stroke="#4A5B5F" stroke-width="1.2"/>
-<rect x="70" y="842" width="89" height="22" rx="2" fill="none" stroke="#4A5B5F" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="114.5" y="857.5" fill="#4A5B5F" text-anchor="middle">BACKTEST</text>
-<text x="70" y="892" class="nmline"><tspan class="nm" data-src="data/backtest.json~%22evaluated%22:%2049">49 weekends scored</tspan></text>
-<text x="70" y="920" class="ln"><tspan class="m" data-src="scripts/backtest.ts">scripts/backtest.ts</tspan></text>
-<text x="70" y="942" class="ln"><tspan class="s">→ </tspan><tspan class="m" data-src="data/backtest.json">data/backtest.json</tspan><tspan class="s" data-src="data/backtest.json~%22count%22:%2076"> · 76 replayed</tspan></text>
-<text x="70" y="964" class="ln"><tspan class="m" data-src="package.json~scripts/verify_offline.ts">pnpm verify</tspan><tspan class="s" data-src="scripts/verify_offline.ts~number%20by%20number"> recomputes every number</tspan></text>
-<text x="70" y="986" class="ln"><tspan class="s" data-src="scripts/verify_offline.ts~no%20network data/fixtures/backtest/inputs.json.gz">from the committed fixture, offline</tspan></text>
+<g class="node" data-node="backtest" data-x="56" data-y="894" data-w="336" data-h="192" data-src="data/backtest.json~%22evaluated%22:%2049">
+<rect x="56" y="894" width="336" height="192" rx="6" fill="#E3EAEB"/>
+<rect x="56" y="894" width="336" height="192" rx="6" fill="#D6E0E2" stroke="#4A5B5F" stroke-width="1.2"/>
+<rect x="70" y="906" width="89" height="22" rx="2" fill="none" stroke="#4A5B5F" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="114.5" y="921.5" fill="#4A5B5F" text-anchor="middle">BACKTEST</text>
+<text x="70" y="956" class="nmline"><tspan class="nm" data-src="data/backtest.json~%22evaluated%22:%2049">49 weekends evaluated</tspan></text>
+<text x="70" y="984" class="ln"><tspan class="m" data-src="scripts/backtest.ts">scripts/backtest.ts</tspan></text>
+<text x="70" y="1006" class="ln"><tspan class="s">→ </tspan><tspan class="m" data-src="data/backtest.json">data/backtest.json</tspan><tspan class="s" data-src="data/backtest.json~%22count%22:%2076"> · 76 replayed</tspan></text>
+<text x="70" y="1028" class="ln"><tspan class="s" data-src="data/backtest.json~%22evaluatedRows%22:%20294 data/backtest.json~%22abstained%22:%20245">294 ticker-weekends, 245 abstained</tspan></text>
+<text x="70" y="1050" class="ln"><tspan class="m" data-src="package.json~scripts/verify_offline.ts">pnpm verify</tspan><tspan class="s" data-src="scripts/verify_offline.ts~number%20by%20number"> recomputes every number</tspan></text>
+<text x="70" y="1072" class="ln"><tspan class="s" data-src="scripts/verify_offline.ts~no%20network data/fixtures/backtest/inputs.json.gz">from the committed fixture, offline</tspan></text>
 
 </g>
-<g class="node ticket" data-node="memo" data-x="476" data-y="830" data-w="340" data-h="256" data-src="lib/chain.ts#MEMO_V2">
-<rect x="476" y="830" width="340" height="256" rx="6" fill="#E3EAEB"/>
-<rect x="476" y="830" width="340" height="256" rx="6" fill="#FFFFFF"/>
-<path d="M 476 866 V 836 Q 476 830 482 830 H 810 Q 816 830 816 836 V 866 Z" fill="#DCE7EF"/>
-<rect x="476" y="830" width="340" height="256" rx="6" fill="none" stroke="#1F5F8B" stroke-width="2.5" stroke-dasharray="9,5"/>
-<text x="492" y="853" class="tk" fill="#1F5F8B" data-src="lib/calendar.ts~2026-W50">SOLANA MAINNET · MEMO · 2026-W50</text>
-<text x="492" y="896" class="ln"><tspan class="m" data-src="lib/canonical.ts~2026-12-13T22:00Z lib/calendar.ts~2026-W50 RULE.md~wd1|&lt;weekend%20id&gt;|">wd1|2026-W50|2026-12-13T22:00Z|</tspan></text>
-<text x="492" y="919" class="ln"><tspan class="m" data-src="data/backtest.json~7c8c05db6e059ee1">7c8c05db|</tspan></text>
-<text x="492" y="942" class="ln"><tspan class="m mq" data-src="RULE.md~&lt;TICKER:Ŝ:lo:hi%20or%20TICKER:NC lib/tickers.ts">&lt;TICKER:Ŝ:lo:hi or TICKER:NC&gt; ×6|</tspan></text>
-<text x="492" y="965" class="ln"><tspan class="m" data-src="lib/canonical.ts~sha256:">sha256:</tspan><tspan class="m mq" data-src="RULE.md~sha256:&lt;64%20hex&gt;">&lt;64 hex of the call&gt;</tspan></text>
-<text x="492" y="994" class="expl" data-src="RULE.md~wd1|<weekend%20id>|<anchor,%20minute%20precision>|<rule%20hash,%208%20hex>">block · anchor · rule hash · the call · its hash</text>
-<g class="stamp" transform="rotate(-4 681.5 1029)"><rect x="563" y="1010" width="237" height="38" fill="#FFFFFF" fill-opacity="0.9" stroke="#4A5B5F" stroke-width="2.5" stroke-dasharray="7,4"/><text data-stamp="1" x="681.5" y="1037.5" class="stampt" fill="#4A5B5F" text-anchor="middle">NOT YET SEALED</text></g>
-<text x="492" y="1072" class="ln"><tspan class="s">desk </tspan><tspan class="m" data-src="desk.json~96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz">96PX…QjEz</tspan><tspan class="s"> · </tspan><tspan class="m" data-src="scripts/seal.ts~--confirm-mainnet">--confirm-mainnet</tspan></text>
+<g class="node ticket" data-node="memo" data-x="476" data-y="894" data-w="340" data-h="256" data-src="lib/chain.ts#MEMO_V2">
+<rect x="476" y="894" width="340" height="256" rx="6" fill="#E3EAEB"/>
+<rect x="476" y="894" width="340" height="256" rx="6" fill="#FFFFFF"/>
+<path d="M 476 930 V 900 Q 476 894 482 894 H 810 Q 816 894 816 900 V 930 Z" fill="#DCE7EF"/>
+<rect x="476" y="894" width="340" height="256" rx="6" fill="none" stroke="#1F5F8B" stroke-width="2.5" stroke-dasharray="9,5"/>
+<text x="492" y="917" class="tk" fill="#1F5F8B" data-src="lib/calendar.ts~2026-W50">SOLANA MAINNET · MEMO · 2026-W50</text>
+<text x="492" y="960" class="ln"><tspan class="m" data-src="lib/canonical.ts~2026-12-13T22:00Z lib/calendar.ts~2026-W50 RULE.md~wd1|&lt;weekend%20id&gt;|">wd1|2026-W50|2026-12-13T22:00Z|</tspan></text>
+<text x="492" y="983" class="ln"><tspan class="m" data-src="data/backtest.json~7c8c05db6e059ee1">7c8c05db|</tspan></text>
+<text x="492" y="1006" class="ln"><tspan class="m mq" data-src="RULE.md~&lt;TICKER:Ŝ:lo:hi%20or%20TICKER:NC lib/tickers.ts">&lt;TICKER:Ŝ:lo:hi or TICKER:NC&gt; ×6|</tspan></text>
+<text x="492" y="1029" class="ln"><tspan class="m" data-src="lib/canonical.ts~sha256:">sha256:</tspan><tspan class="m mq" data-src="RULE.md~sha256:&lt;64%20hex&gt;">&lt;64 hex of the call&gt;</tspan></text>
+<text x="492" y="1058" class="expl" data-src="RULE.md~wd1|<weekend%20id>|<anchor,%20minute%20precision>|<rule%20hash,%208%20hex>">blank until the seal: the call and its hash</text>
+<g class="stamp" transform="rotate(-4 681.5 1093)"><rect x="563" y="1074" width="237" height="38" fill="#FFFFFF" fill-opacity="0.9" stroke="#4A5B5F" stroke-width="2.5" stroke-dasharray="7,4"/><text data-stamp="1" x="681.5" y="1101.5" class="stampt" fill="#4A5B5F" text-anchor="middle">NOT YET SEALED</text></g>
+<text x="492" y="1136" class="ln"><tspan class="s">desk </tspan><tspan class="m" data-src="desk.json~96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz">96PX…QjEz</tspan><tspan class="s" data-src="scripts/seal.ts~any%20other%20key%20is%20refused"> · no other key accepted</tspan></text>
 </g>
-<g class="node" data-node="web" data-x="56" data-y="1206" data-w="560" data-h="170" data-src="app/layout.tsx~weekend-desk.vercel.app">
-<rect x="56" y="1206" width="560" height="170" rx="6" fill="#E3EAEB"/>
-<rect x="56" y="1206" width="560" height="170" rx="6" fill="#F4F7F7" stroke="#14201F" stroke-width="1.5"/>
-<rect x="70" y="1218" width="45" height="22" rx="2" fill="none" stroke="#14201F" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="92.5" y="1233.5" fill="#14201F" text-anchor="middle">WEB</text>
-<text x="70" y="1268" class="nmline"><tspan class="nm">Next.js on Vercel</tspan><tspan class="s">   </tspan><tspan class="m" data-src="app/layout.tsx~weekend-desk.vercel.app">weekend-desk.vercel.app</tspan></text>
-<text x="70" y="1296" class="ln"><tspan class="s" data-src="scripts/web_public.ts~byte-exact">Serves the files the verifier hashes, byte-exact:</tspan></text>
-<text x="70" y="1318" class="ln"><tspan class="m" data-src="scripts/web_public.ts~public/raw/RULE.md scripts/web_public.ts~public/raw/backtest.json scripts/web_public.ts~public/raw/kappa-inputs.csv scripts/web_public.ts~.call.json">RULE.md · backtest.json · kappa-inputs.csv · *.call.json</tspan></text>
-<text x="70" y="1340" class="ln"><tspan class="s" data-src="lib/brake.ts~no%20database%20by%20design web/SealMine.tsx">No database. Readers can seal their own call: </tspan><tspan class="m" data-src="app/seal/page.tsx">/seal</tspan></text>
-<text x="70" y="1362" class="ln"><tspan class="num">④ </tspan><tspan class="m" data-src="app/api/me/route.ts~/onchain/wallets/">/onchain/wallets/{address}/balances</tspan><tspan class="s"> → </tspan><tspan class="m" data-src="app/me/page.tsx">/me</tspan></text>
+<g class="node" data-node="web" data-x="56" data-y="1270" data-w="560" data-h="170" data-src="app/layout.tsx~weekend-desk.vercel.app">
+<rect x="56" y="1270" width="560" height="170" rx="6" fill="#E3EAEB"/>
+<rect x="56" y="1270" width="560" height="170" rx="6" fill="#F4F7F7" stroke="#14201F" stroke-width="1.5"/>
+<rect x="70" y="1282" width="45" height="22" rx="2" fill="none" stroke="#14201F" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="92.5" y="1297.5" fill="#14201F" text-anchor="middle">WEB</text>
+<text x="70" y="1332" class="nmline"><tspan class="nm">Next.js on Vercel</tspan><tspan class="s">   </tspan><tspan class="m" data-src="app/layout.tsx~weekend-desk.vercel.app">weekend-desk.vercel.app</tspan></text>
+<text x="70" y="1360" class="ln"><tspan class="s" data-src="scripts/web_public.ts~byte-exact">Serves the files the verifier hashes, byte-exact:</tspan></text>
+<text x="70" y="1382" class="ln"><tspan class="m" data-src="scripts/web_public.ts~public/raw/RULE.md scripts/web_public.ts~public/raw/backtest.json scripts/web_public.ts~public/raw/kappa-inputs.csv scripts/web_public.ts~.call.json">RULE.md · backtest.json · kappa-inputs.csv · *.call.json</tspan></text>
+<text x="70" y="1404" class="ln"><tspan class="s" data-src="lib/brake.ts~no%20database%20by%20design web/SealMine.tsx">No database. Readers can seal their own call: </tspan><tspan class="m" data-src="app/seal/page.tsx">/seal</tspan></text>
+<text x="70" y="1426" class="ln"><tspan class="num">④ </tspan><tspan class="m" data-src="app/api/me/route.ts~/onchain/wallets/">/onchain/wallets/{address}/balances</tspan><tspan class="s"> → </tspan><tspan class="m" data-src="app/me/page.tsx">/me</tspan></text>
 
 </g>
-<g class="node" data-node="reader" data-x="736" data-y="1206" data-w="408" data-h="170" data-src="web/verify-core.ts~crypto.subtle">
-<rect x="736" y="1206" width="408" height="170" rx="6" fill="#E3EAEB"/>
-<rect x="736" y="1206" width="408" height="170" rx="6" fill="#DCE4E6" stroke="#4A5B5F" stroke-width="1.3"/>
-<rect x="750" y="1218" width="71" height="22" rx="2" fill="none" stroke="#4A5B5F" stroke-opacity="0.6" stroke-width="1"/>
-<text class="tag" x="785.5" y="1233.5" fill="#4A5B5F" text-anchor="middle">ANYONE</text>
-<text x="750" y="1268" class="nmline"><tspan class="nm">Your browser</tspan></text>
-<text x="750" y="1296" class="ln"><tspan class="s" data-src="web/Verify.tsx~hash%20it%20here%20with%20crypto.subtle">Re-hashes the files against the memo:</tspan></text>
-<text x="750" y="1318" class="ln"><tspan class="m" data-src="web/verify-core.ts#sha256HexOf">web/verify-core.ts</tspan><tspan class="s" data-src="web/verify-core.ts~crypto.subtle"> · crypto.subtle</tspan></text>
-<text x="750" y="1340" class="ln"><tspan class="s" data-src="docs/receipts/web-p1d.md~W49%20rehearsal%20MATCH">devnet W49 rehearsal → </tspan><tspan class="m ok" data-src="web/Verify.tsx~MATCH">MATCH</tspan></text>
-<text x="750" y="1362" class="ln"><tspan class="s" data-src="docs/receipts/seal-devnet-2026-W49.json~%22beforeOpen%22:%20false">sealed after its bell, so labelled </tspan><tspan class="m" data-src="web/Verify.tsx~LATE%20REHEARSAL">LATE</tspan></text>
+<g class="node" data-node="reader" data-x="736" data-y="1270" data-w="408" data-h="170" data-src="web/verify-core.ts~crypto.subtle">
+<rect x="736" y="1270" width="408" height="170" rx="6" fill="#E3EAEB"/>
+<rect x="736" y="1270" width="408" height="170" rx="6" fill="#DCE4E6" stroke="#4A5B5F" stroke-width="1.3"/>
+<rect x="750" y="1282" width="71" height="22" rx="2" fill="none" stroke="#4A5B5F" stroke-opacity="0.6" stroke-width="1"/>
+<text class="tag" x="785.5" y="1297.5" fill="#4A5B5F" text-anchor="middle">ANYONE</text>
+<text x="750" y="1332" class="nmline"><tspan class="nm">Your browser</tspan></text>
+<text x="750" y="1360" class="ln"><tspan class="s" data-src="web/Verify.tsx~hash%20it%20here%20with%20crypto.subtle">Re-hashes the files against the memo:</tspan></text>
+<text x="750" y="1382" class="ln"><tspan class="m" data-src="web/verify-core.ts#sha256HexOf">web/verify-core.ts</tspan><tspan class="s" data-src="web/verify-core.ts~crypto.subtle"> · crypto.subtle</tspan></text>
+<text x="750" y="1404" class="ln"><tspan class="s" data-src="docs/receipts/web-p1d.md~W49%20rehearsal%20MATCH docs/receipts/seal-devnet-2026-W49.json~SPYx:NC">devnet W49 rehearsal, all six NC → </tspan><tspan class="m ok" data-src="web/Verify.tsx~MATCH">MATCH</tspan></text>
+<text x="750" y="1426" class="ln"><tspan class="s" data-src="docs/receipts/seal-devnet-2026-W49.json~%22beforeOpen%22:%20false">sealed after its bell, so labelled </tspan><tspan class="m" data-src="web/Verify.tsx~LATE%20REHEARSAL">LATE</tspan></text>
 
 </g></g>
 <g class="zone2">
-<text x="56" y="1158" class="hd">Any time · anyone can check</text>
-<text x="56" y="1182" class="sub" data-src="web/Verify.tsx~crypto.subtle">Verifying needs no account and no key.</text>
+<text x="56" y="1222" class="hd">Any time · anyone can check</text>
+<text x="56" y="1246" class="sub" data-src="web/Verify.tsx~crypto.subtle">Verifying needs no account and no key.</text>
 </g>
 <g class="legend">
-<line x1="40" y1="1394" x2="1160" y2="1394" stroke="#14201F" stroke-opacity="0.18" stroke-width="1"/>
-<line x1="40" y1="1416" x2="72" y2="1416" stroke="#1F5F8B" stroke-width="3"/>
-<text x="80" y="1421" class="lg">must land before the bell</text>
-<line x1="282" y1="1416" x2="314" y2="1416" stroke="#B53318" stroke-width="3"/>
-<text x="322" y="1421" class="lg">read after the bell</text>
-<rect x="490" y="1406" width="32" height="20" fill="url(#hatch)" stroke="#1F5F8B" stroke-opacity="0.35"/>
-<text x="530" y="1421" class="lg">after the anchor: the rule never sees it</text>
-<text x="886" y="1421" class="lg"><tspan class="num" style="font-size:15px">①–④</tspan> CoinGecko endpoints</text>
+<line x1="40" y1="1458" x2="1160" y2="1458" stroke="#14201F" stroke-opacity="0.18" stroke-width="1"/>
+<line x1="40" y1="1480" x2="72" y2="1480" stroke="#1F5F8B" stroke-width="3"/>
+<text x="80" y="1485" class="lg">must land before the bell</text>
+<line x1="282" y1="1480" x2="314" y2="1480" stroke="#B53318" stroke-width="3"/>
+<text x="322" y="1485" class="lg">read after the bell</text>
+<rect x="490" y="1470" width="32" height="20" fill="url(#hatch)" stroke="#1F5F8B" stroke-opacity="0.35"/>
+<text x="530" y="1485" class="lg">data after the anchor: the rule never reads it</text>
+<text x="906" y="1485" class="lg"><tspan class="num" style="font-size:15px">①–④</tspan> CoinGecko endpoints</text>
 </g>
-<text x="40" y="1456" class="foot" data-src="tests/architecture.test.ts">Drawn from the code at 9a18fab · every mono label names a file, symbol or literal that exists in this repo (tests/architecture.test.ts)</text>
+<text x="40" y="1520" class="foot" data-src="tests/architecture.test.ts">Drawn from the code at 9a18fab · every mono label names a file, symbol or literal that exists in this repo (tests/architecture.test.ts)</text>
 
 </svg>
 </main>
