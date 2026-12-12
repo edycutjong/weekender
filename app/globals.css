@@ -199,6 +199,9 @@ a:hover { text-decoration-thickness: 2px; }
 .rd-nc small { font-family: var(--font-data), monospace; font-weight: 400; letter-spacing: 0; font-size: 16px; margin-left: 6px; }
 .rd-after { color: var(--after); }
 .rd-wait { color: var(--muted); font-size: 16px; font-style: italic; }
+.lane-read .rd-split, .rd-stampline { flex-basis: 100%; }
+.lane-read .rd-k { line-height: 29px; } /* = the 19 px value's line box: a row is as tall before its value prints as after */ /* own line at every width: the lane height never depends on the value's width */
+.rd-ghost { visibility: hidden; } /* reserved layout: the replay's split/stamp exist from frame 0, shown when the playhead reaches them */
 
 .roll-legend { display: flex; gap: 22px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--rule-2); background: var(--paper-2); font-size: 16px; color: var(--muted); }
 .lg { display: inline-flex; gap: 8px; align-items: center; }

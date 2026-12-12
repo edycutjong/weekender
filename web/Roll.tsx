@@ -230,8 +230,10 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary,
   const pastA = t >= kA - 1e-9, pastO = t >= kO - 1e-9;
   const moveNow = pastA ? decomposition(it.rBps, it.sBps).R : head ? head.v : null;
   const outcome = pastO ? it.S : null;
-  const hit = called && pastO ? Math.sign(it.S) === Math.sign(it.shat!) : null;
-  const inBand = called && pastO && it.lo !== null && it.hi !== null ? it.S >= it.lo && it.S <= it.hi : null;
+  // a replay knows its outcome: the split and the stamp are laid out from the first frame and only become visible when the
+  // playhead passes the anchor / +30 min, so the lanes never change height mid-sweep (no layout shift).
+  const fHit = called ? Math.sign(it.S) === Math.sign(it.shat!) : null;
+  const fInBand = called && it.lo !== null && it.hi !== null ? it.S >= it.lo && it.S <= it.hi : null;
 
   return (
     <div className={`lane${dim ? " lane-dim" : ""}`} role="group" aria-label={`${tk}: weekend ${bps(it.rBps)} bps; ${called ? `call ${bps(it.shat)} bps` : "no call"}; open ${bps(it.S)} bps${called ? (Math.sign(it.S) === Math.sign(it.shat!) ? ", right way" : ", wrong way") : ""}`}>
@@ -270,7 +272,7 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary,
         <div className="rd-row">
           <span className="rd-k">WEEKEND</span>
           <span className="data rd-v">{bps(moveNow, 0)}<small> bps</small></span>
-          {pastA && (() => { const d = decomposition(it.rBps, it.sBps); return <span className="rd-split data">= {bps(d.s, 0)} SOL {bps(d.rest, 0)} rest</span>; })()}
+          {(() => { const d = decomposition(it.rBps, it.sBps); return <span className={`rd-split data${pastA ? "" : " rd-ghost"}`} aria-hidden={pastA ? undefined : true}>= {bps(d.s, 0)} SOL {bps(d.rest, 0)} rest</span>; })()}
         </div>
         <div className="rd-row">
           <span className="rd-k">CALL</span>
@@ -282,9 +284,9 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary,
           <span className="rd-k">OPEN</span>
           {outcome === null ? <span className="rd-wait">{pastA ? "pen lifts at the bell" : ""}</span>
             : <span className="data rd-v rd-after">{bps(outcome, 0)}<small> bps</small></span>}
-          {pastO && (called
-            ? <span className={`stamp stamp-sm ${hit ? "st-hit" : "st-miss"}`}>{hit ? "RIGHT WAY" : "WRONG WAY"}{inBand !== null ? (inBand ? " · IN BAND" : " · OUT OF BAND") : ""}</span>
-            : <span className="stamp stamp-sm st-nc">NO CALL</span>)}
+          <span className={`rd-stampline${pastO ? "" : " rd-ghost"}`} aria-hidden={pastO ? undefined : true}>{called
+            ? <span className={`stamp stamp-sm ${fHit ? "st-hit" : "st-miss"}`}>{fHit ? "RIGHT WAY" : "WRONG WAY"}{fInBand !== null ? (fInBand ? " · IN BAND" : " · OUT OF BAND") : ""}</span>
+            : <span className="stamp stamp-sm st-nc">NO CALL</span>}</span>
         </div>
       </div>
     </div>
