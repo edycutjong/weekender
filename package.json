@@ -12,7 +12,14 @@
     "killtest": "tsx scripts/killtest.ts",
     "devnet:memo": "tsx scripts/devnet-memo.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "freeze": "tsx scripts/freeze_rule.ts",
+    "seal": "tsx scripts/seal.ts",
+    "score": "tsx scripts/score.ts",
+    "ledger": "tsx scripts/ledger.ts",
+    "rule:memo": "tsx scripts/rule_memo.ts",
+    "rehearse:devnet": "tsx scripts/rehearse.ts --cluster devnet",
+    "rehearse:localnet": "tsx scripts/rehearse.ts --cluster localnet"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

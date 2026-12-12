@@ -70,8 +70,8 @@ export async function sendMemo(conn: Connection, kp: Keypair, text: string, clus
   return { signature, slot: got.slot, blockTime: got.blockTime ?? null, signer: kp.publicKey.toBase58(), memo: text, bytes, cluster, explorer: explorer(signature, cluster), tx: got };
 }
 
-/** data/chain/<cluster>-<sig>.json: the raw getTransaction JSON, the browser verifier's input. */
-export function recordTx(sig: string, cluster: Cluster, tx: unknown, dir = "data/chain"): string {
+/** data/chain/<cluster>-<sig>.json: the raw getTransaction JSON, the browser verifier's input (localnet rehearsals: data/rehearsal/chain/). */
+export function recordTx(sig: string, cluster: Cluster, tx: unknown, dir = cluster === "localnet" ? "data/rehearsal/chain" : "data/chain"): string {
   mkdirSync(dir, { recursive: true });
   const f = `${dir}/${cluster}-${sig}.json`;
   writeFileSync(f, JSON.stringify(tx, null, 1) + "\n");

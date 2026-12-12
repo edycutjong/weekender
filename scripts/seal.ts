@@ -1,0 +1,134 @@
+// The one-shot seal (S1). Computes the block's call with lib/rule.ts from rows ≤ the anchor, checks input stability across two fetches
+// ≥ 10 minutes apart, builds the canonical call JSON, and sends ONE memo transaction (fresh blockhash → sign → send → confirm → read back).
+//
+//   live (human, mainnet):   tsx scripts/seal.ts --block 2026-W50 --cluster mainnet --keypair ~/.config/weekender/desk-mainnet.json --confirm-mainnet
+//   rehearsal (agent):       tsx scripts/seal.ts --block 2026-W49 --cluster devnet --replay
+//   compute only:            tsx scripts/seal.ts --block 2026-W50 --dry-run [--no-fetch]
+//
+// Mainnet needs --confirm-mainnet AND --keypair, and the key must be the registered desk (desk.json); any other key is refused.
+// A replay (a past weekend) never writes to data/calls/: rehearsals go to data/rehearsal/<cluster>-<block>/ and are labelled replay: true.
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
+import { loadRule } from "../lib/ruleConstants.ts";
+import { loadPools, loadSol, topup } from "../lib/rawstore.ts";
+import { makeSnapshot, snapshotBytes, callFromSnapshot, toCallJson, weekendsThrough } from "../lib/callbuild.ts";
+import { callSha256, canonical, deskMemo, memoBody, parseMemo } from "../lib/canonical.ts";
+import { loadDesk, memosInTx, recordTx, rpcUrl, sendMemo, signerFor, type Cluster } from "../lib/chain.ts";
+import { CoinGecko } from "../lib/cg.ts";
+import type { Ticker } from "../lib/tickers.ts";
+
+const args = process.argv.slice(2);
+const flag = (k: string) => args.includes(k);
+const opt = (k: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
+const blockId = opt("--block") ?? (() => { throw new Error("--block <YYYY-Www> is required"); })();
+const cluster = (opt("--cluster") ?? "devnet") as Cluster;
+if (!["mainnet", "devnet", "localnet"].includes(cluster)) throw new Error(`unknown cluster ${cluster}`);
+const replay = flag("--replay"), dryRun = flag("--dry-run");
+const doFetch = !replay && !flag("--no-fetch");
+const waitMin = Number(opt("--stability-wait-min") ?? 10);
+const log = (...a: unknown[]) => console.log(...a);
+const iso = (s: number) => new Date(s * 1000).toISOString().replace(".000Z", "Z");
+
+const rule = loadRule();
+const c = rule.constants;
+if (Object.values(c.floor.floorBps).some((v) => v === null)) throw new Error("RULE.md is not frozen (floors missing)");
+const weekends = weekendsThrough(blockId);
+const w = weekends.at(-1)!;
+const now = Math.floor(Date.now() / 1000);
+const lastAllowed = w.open - 90 * 60; // Mon 13:00 UTC on 14 Dec: the last allowed seal (production plan)
+log(`block ${blockId} · anchor ${iso(w.A)} · open ${iso(w.open)} · outcome hour ${iso(w.O)} · rule ${rule.hash8} · cluster ${cluster}${replay ? " · REPLAY" : ""}`);
+
+// ---- time gates (a live call only) ----
+if (!replay) {
+  if (now < w.A) throw new Error(`refusing: the anchor ${iso(w.A)} has not passed (the [A − 1 h, A) candle is not closed)`);
+  if (now >= lastAllowed) throw new Error(`refusing: past the last allowed seal ${iso(lastAllowed)} (the bell is ${iso(w.open)})`);
+  if (cluster === "mainnet" && waitMin < 10) throw new Error("mainnet: the stability check needs ≥ 10 minutes between fetches");
+  if (now > w.A + c.laterInformationMin * 60) log(`NOTE: now is more than ${c.laterInformationMin} min after the anchor: this seal will be scored in the "later information" cohort.`);
+} else if (now < w.open && cluster === "mainnet") throw new Error("--replay is for past weekends; a mainnet replay is refused");
+if (replay && cluster === "mainnet") throw new Error("a replay is never sealed on mainnet");
+
+// ---- inputs: fetch (live) → snapshot → call, twice ----
+const tickers = c.tickers as Ticker[];
+const cg = doFetch ? new CoinGecko({ rpm: 400 }) : null;
+const lastLabel = Math.min(...tickers.flatMap((t) => loadPools(t).map((p) => p.ohlcv.at(-1)?.[0] ?? Infinity)));
+const hours = Math.min(1000, Math.ceil((w.A - Math.min(lastLabel, w.A)) / 3600) + 72);
+
+function compute() {
+  const raw = new Map(tickers.map((t) => [t, loadPools(t)] as const));
+  const snap = makeSnapshot(rule, blockId, w.A, raw, loadSol());
+  const bytes = snapshotBytes(snap);
+  const t0 = Date.now();
+  const { calls } = callFromSnapshot(rule, snap);
+  return { snap, bytes, wc: calls.at(-1)!, ms: Date.now() - t0 };
+}
+
+const fetchLogs: unknown[] = [];
+if (doFetch) { const l = await topup(cg!, c, tickers, w.A, hours); fetchLogs.push(l); log("fetch #1", l); }
+let run = compute();
+log(`call computed in ${run.ms} ms from ${Object.values(run.snap.pools).reduce((s, p) => s + p.length, 0)} pools; inputs sha256 ${run.bytes.sha256.slice(0, 16)}…`);
+if (doFetch) {
+  log(`stability check: waiting ${waitMin} min before the second fetch …`);
+  await new Promise((r) => setTimeout(r, waitMin * 60_000));
+  const l = await topup(cg!, c, tickers, w.A, hours); fetchLogs.push(l); log("fetch #2", l);
+  const run2 = compute();
+  if (run2.bytes.sha256 !== run.bytes.sha256) {
+    const diff: string[] = [];
+    for (const t of tickers) {
+      const a = run.snap.pools[t], b = run2.snap.pools[t];
+      for (const p of b) {
+        const q = a.find((x) => x.addr === p.addr);
+        const ma = new Map(q?.ohlcv.map((k) => [k[0], k.join(",")]) ?? []);
+        for (const k of p.ohlcv) if (ma.get(k[0]) !== k.join(",")) diff.push(`${t} ${p.addr.slice(0, 8)} ${iso(k[0])} ${ma.get(k[0]) ?? "new"} → ${k.join(",")}`);
+      }
+    }
+    log("REFUSED: an input row ≤ A changed between the two fetches. Re-run the same command (it fetches twice again).\n" + diff.slice(0, 30).join("\n"));
+    process.exit(3);
+  }
+  run = run2;
+  log("stability check PASS: every input row ≤ A identical across both fetches");
+}
+
+// ---- the call ----
+const builtAt = Math.floor(Date.now() / 1000);
+const call = toCallJson(rule, run.wc, { builtAt, cluster, replay, inputsSha256: run.bytes.sha256, blockId });
+const memo = deskMemo(call, c.memo.callPrefix);
+const parsed = parseMemo(memo);
+if (parsed.kind !== "call" || parsed.body !== memoBody(call) || parsed.sha256 !== callSha256(call)) throw new Error("memo self-check failed");
+log(`\nâ=${call.ahat} ĉ=${call.chat} b̂₂=${call.b2hat} · fit ${call.fitRows} rows / ${call.fitWeekends} weekends · ${call.residuals} residuals`);
+for (const it of call.items) log(`  ${it.ticker.padEnd(6)} ${it.status.padEnd(8)} Ŝ=${it.shat ?? "—"} band=[${it.lo ?? "x"}, ${it.hi ?? "x"}] model=${it.model ?? "—"} floor=${it.floorBps} ${it.reason ?? ""}`);
+log(`\nmemo (${Buffer.byteLength(memo)} bytes): ${memo}`);
+
+const dir = replay || cluster !== "mainnet" ? `data/rehearsal/${cluster}-${blockId}` : "data/calls";
+const base = replay || cluster !== "mainnet" ? `${dir}/` : `${dir}/${blockId}.`;
+if (dryRun) { log("\n--dry-run: nothing signed, nothing written"); process.exit(0); }
+
+// ---- sign + send (one shot) ----
+const desk = loadDesk();
+const kp = signerFor(cluster, { keypairPath: opt("--keypair"), confirmMainnet: flag("--confirm-mainnet"), desk });
+const conn = new Connection(rpcUrl(cluster), "confirmed");
+const bal = await conn.getBalance(kp.publicKey);
+log(`signer ${kp.publicKey.toBase58()} balance ${bal / LAMPORTS_PER_SOL} SOL on ${cluster}`);
+if (bal < 10_000) throw new Error(`refusing: the desk has ${bal} lamports on ${cluster}; fund it first (HUMAN-TODO 6 / 24)`);
+if (existsSync(`${base}seal.json`) && !flag("--force-new")) throw new Error(`${base}seal.json exists: this block is already sealed on ${cluster} (one seal per block)`);
+
+mkdirSync(dir, { recursive: true });
+writeFileSync(`${base}call.json`, canonical(call)); // the exact pre-image of the memo's sha256 field
+writeFileSync(`${base}inputs.json.gz`, run.bytes.gz);
+const sent = await sendMemo(conn, kp, memo, cluster);
+const onChain = memosInTx(sent.tx);
+if (!onChain.includes(memo)) throw new Error(`read-back mismatch: the transaction's memo is not the memo sent (${JSON.stringify(onChain)})`);
+const chainFile = recordTx(sent.signature, cluster, sent.tx);
+const seal = {
+  blockId, cluster, replay, signature: sent.signature, slot: sent.slot, blockTime: sent.blockTime, blockTimeUtc: sent.blockTime ? iso(sent.blockTime) : null,
+  signer: sent.signer, memo, bytes: sent.bytes, callSha256: callSha256(call), inputsSha256: call.inputsSha256, ruleSha256: rule.sha256,
+  sealLagMin: sent.blockTime ? Math.round((sent.blockTime - w.A) / 60) : null, beforeOpen: sent.blockTime ? sent.blockTime < w.open : null,
+  cohort: sent.blockTime && sent.blockTime > w.A + c.laterInformationMin * 60 ? "later-information" : "main",
+  explorer: sent.explorer, chainRecord: chainFile, fetches: fetchLogs,
+};
+writeFileSync(`${base}seal.json`, JSON.stringify(seal, null, 1) + "\n");
+mkdirSync("docs/receipts", { recursive: true });
+if (cluster !== "localnet") writeFileSync(`docs/receipts/seal-${cluster}-${blockId}.json`, JSON.stringify(seal, null, 1) + "\n");
+log(`\nSEALED on ${cluster}: ${sent.signature}\n  blockTime ${seal.blockTimeUtc} (anchor + ${seal.sealLagMin} min, ${seal.cohort} cohort, before the open: ${seal.beforeOpen})\n  ${sent.explorer}`);
+log(`\nfiles: ${base}call.json · ${base}inputs.json.gz · ${base}seal.json · ${chainFile}`);
+log(`next: git add ${dir} ${chainFile} docs/receipts && git commit -m "Seal ${blockId} on ${cluster}: ${sent.signature.slice(0, 16)}…" && git push`);
+if (!readFileSync(`${base}call.json`, "utf8").length) throw new Error("call.json empty");

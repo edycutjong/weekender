@@ -1,0 +1,18 @@
+{
+ "rule": "RULE.md",
+ "sha256": "7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+ "note": "localnet rehearsal (solana-test-validator, ephemeral): not a timestamp proof",
+ "firstCommit": "fda6d3450ba153ec550b9bde6f9628bf1af812d0",
+ "firstCommitTime": "2026-12-12T10:02:00+07:00",
+ "chain": {
+  "localnet": {
+   "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+   "signature": "5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg",
+   "slot": 17,
+   "blockTimeUtc": "2026-12-12T03:08:52.000Z",
+   "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "explorer": "https://explorer.solana.com/tx/5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104",
+   "record": "data/rehearsal/chain/localnet-5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg.json"
+  }
+ }
+}

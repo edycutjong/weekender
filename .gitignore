@@ -10,3 +10,9 @@ coverage/
 autopilot
 data/raw/
 *.pem
+
+# localnet rehearsals (ephemeral validator) and rehearsal input snapshots (7 MB, re-creatable from data/raw)
+data/rehearsal/localnet-*/
+data/rehearsal/chain/localnet-*
+data/rehearsal/chain/ledger-localnet.json
+data/rehearsal/*/inputs.json.gz
