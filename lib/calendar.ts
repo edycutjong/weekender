@@ -114,3 +114,14 @@ export function sessionWindows(fromDate: string, toDate: string): [number, numbe
   for (let d = fromDate; d <= toDate; d = addDays(d, 1)) if (isSession(d)) out.push([sessionOpen(d), sessionOpen(d) + 6 * HOUR]);
   return out;
 }
+
+/** The Sunday (anchor day) of a block id such as 2026-W50: ISO weeks run Monday → Sunday, so it is that week's Monday + 6 days. */
+export function sundayOfBlock(id: string): string {
+  const m = id.match(/^(\d{4})-W(\d{2})$/);
+  if (!m) throw new Error(`bad block id ${id}`);
+  const jan4 = new Date(Date.UTC(Number(m[1]), 0, 4));
+  const monday1 = Date.UTC(Number(m[1]), 0, 4) - ((jan4.getUTCDay() + 6) % 7) * DAY * 1000;
+  const sunday = ymd(monday1 / 1000 + ((Number(m[2]) - 1) * 7 + 6) * DAY);
+  if (isoWeekId(sunday) !== id) throw new Error(`block ${id} round-trip failed (${sunday})`);
+  return sunday;
+}

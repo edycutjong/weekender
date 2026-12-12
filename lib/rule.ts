@@ -174,8 +174,8 @@ function callFor(input: RuleInput, views: Map<Ticker, TickerView>, i: number, ea
   return { weekend: w, asOf: w.A, ahat, chat, b2hat, fitRows: fit.length, fitWeekends, fitReason, residuals: resid.length, q, items };
 }
 
-/** The outcome of one ticker-weekend from a series truncated at the scoring time: S in bps with the ladder, never re-deriving the call. */
-export function snapBps(s: Stitched, w: Weekend, pA: number, c: RuleConstants) {
-  const o = outcomeSide(s, w, c);
+/** The outcome of one ticker-weekend: S in bps with the ladder, never re-deriving the call. Step k reads seriesAt(O + (k + 1) h). */
+export function snapBps(seriesAt: (untilTs: number) => Stitched, w: Weekend, pA: number, c: RuleConstants) {
+  const o = outcomeSide((k: number) => seriesAt(w.O + (k + 1) * 3600), w, c);
   return { ...o, S: o.ok ? L(Math.log(o.pO! / pA)) : null };
 }

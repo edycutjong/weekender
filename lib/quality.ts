@@ -58,13 +58,15 @@ export interface OutcomeSide { ok: boolean; reason: string | null; oUsed: number
 
 /**
  * P(O) with the pre-registered ladder. Step k (0 … ladderSteps) tries the row ending at O + k h. It counts only if
+ * Scoring passes a per-step series (step k = the stitch truncated at O + (k + 1) h, i.e. what exists when that hour can be scored).
  * (1) its stale lag ≤ staleMaxMin, (2) the O gate (HUMAN-TODO 20, ratified as proposed): staleLagMin ≤ minutes from the open to that hour,
  * i.e. the series' last printed candle ends after the bell, and (3) no level shift in (A, that hour]. Nothing → outcome unavailable.
  */
-export function outcomeSide(s: Stitched, w: Weekend, c: RuleConstants): OutcomeSide {
+export function outcomeSide(series: Stitched | ((step: number) => Stitched), w: Weekend, c: RuleConstants): OutcomeSide {
   const tried: { ts: number; why: string }[] = [];
   for (let k = 0; k <= c.outcome.ladderSteps; k++) {
     const t = w.O + k * HOUR;
+    const s = typeof series === "function" ? series(k) : series;
     const r = s.byTs.get(t);
     let why = "ok";
     if (!r) why = "no-row";

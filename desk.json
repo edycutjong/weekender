@@ -1,0 +1,5 @@
+{
+  "note": "Public desk addresses only. Keys live in ~/.config/weekender/ and never enter this repo. Mainnet: funded and signed by the human only.",
+  "mainnet": "96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz",
+  "devnet": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG"
+}

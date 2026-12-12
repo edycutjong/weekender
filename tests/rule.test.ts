@@ -62,8 +62,8 @@ describe("rule engine (synthetic test-only world)", () => {
   it("the outcome reproduces the generator's snap (S = a·s + c·(r − s))", () => {
     const w = last.weekend;
     for (const it of last.items) {
-      const s = makeProvider(world.pools, stitchParams(c))(it.ticker, w.O + HOUR);
-      const o = snapBps(s, w, it.pA!, c);
+      const prov = makeProvider(world.pools, stitchParams(c));
+      const o = snapBps((u) => prov(it.ticker, u), w, it.pA!, c);
       expect(o.ok).toBe(true);
       expect(o.S!).toBeCloseTo(handModel(world, it.ticker, w).model, 6);
     }
