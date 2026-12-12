@@ -1,0 +1,73 @@
+{
+ "rule": "RULE.md",
+ "version": 1,
+ "sha256": "7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+ "hash8": "7c8c05db",
+ "measuredAt": "2026-12-12T03:00:00Z",
+ "weekends": [
+  "2026-W38",
+  "2026-W39",
+  "2026-W40",
+  "2026-W41",
+  "2026-W42",
+  "2026-W43",
+  "2026-W44",
+  "2026-W45",
+  "2026-W46",
+  "2026-W47",
+  "2026-W48",
+  "2026-W49"
+ ],
+ "floors": [
+  {
+   "ticker": "SPYx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 25.9,
+   "floorBps": 51.8
+  },
+  {
+   "ticker": "QQQx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 23.5,
+   "floorBps": 47
+  },
+  {
+   "ticker": "NVDAx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 41.9,
+   "floorBps": 83.8
+  },
+  {
+   "ticker": "TSLAx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 34.1,
+   "floorBps": 68.2
+  },
+  {
+   "ticker": "AAPLx",
+   "hours": 24,
+   "printed": 23,
+   "medianNoiseBps": 15,
+   "floorBps": 30
+  },
+  {
+   "ticker": "CRCLx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 21,
+   "floorBps": 41.9
+  },
+  {
+   "ticker": "MSTRx",
+   "hours": 24,
+   "printed": 24,
+   "medianNoiseBps": 4,
+   "floorBps": 20
+  }
+ ],
+ "frozenAt": "2026-12-12T03:01:52.253Z"
+}

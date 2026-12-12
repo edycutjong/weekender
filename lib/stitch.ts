@@ -71,8 +71,14 @@ function dropTransients(c: number[][], pct: number): { kept: number[][]; dropped
   return { kept, dropped };
 }
 
-export function stitch(raw: RawPool[], p: StitchParams = DEFAULT_PARAMS, untilTs?: number): Stitched {
-  const { ok, rejected } = admitPools(raw, p);
+/**
+ * Stitch on the one clock. `untilTs` truncates BEFORE any gate runs: a candle ending after `untilTs` never exists for the stitcher, so the
+ * transient gate (which looks at a candle's neighbours) and the level-shift medians cannot see past it (protocol invariant 3, intra-hour).
+ * `onlyPools` restricts admission to a recorded pool set (score.ts reuses the pools the sealed call used).
+ */
+export function stitch(raw: RawPool[], p: StitchParams = DEFAULT_PARAMS, untilTs?: number, onlyPools?: Set<string>): Stitched {
+  const src = untilTs === undefined ? raw : raw.map((r) => ({ ...r, ohlcv: r.ohlcv.filter((c) => c[0] + HOUR <= untilTs) }));
+  const { ok, rejected } = admitPools(onlyPools ? src.filter((r) => onlyPools.has(r.addr)) : src, p);
   let transientDrops = 0;
   const byHour = new Map<number, { c: number; h: number; l: number; v: number }[]>();
   for (const pool of ok) {
