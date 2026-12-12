@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-hero-animated.svg" alt="Weekend Desk — Sealed in blue from Sunday's 22:00 UTC anchor. After Monday's bell, the score is stamped and the trace turns red. (Replay of 2026-W47 NVDAx by the frozen rule.)" width="100%">
+  <img src="docs/assets/readme-hero-animated.svg" alt="Weekend Desk: the chart roll for 2026-W47 NVDAx, replayed by the frozen rule v1, not on chain. A steel-blue pen draws the weekend while the NYSE is shut, the call is fixed at Sunday's 22:00 UTC anchor, and after Monday's bell the pen runs vermilion to the open, stamped WRONG WAY · OUT OF BAND." width="100%">
 </p>
 
 # Weekend Desk
