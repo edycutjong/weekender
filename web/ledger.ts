@@ -31,11 +31,15 @@ export async function ledger(): Promise<{ rows: LedgerEntry[]; errors: string[] 
       const signers = await Promise.all(memos.map((m) => getTx(m.signature, cluster).then(txSigner).catch(() => null)));
       for (const [k, m] of memos.entries()) {
         let timing: string | null = null;
-        if (m.parsed.kind === "call") {
+        if (m.parsed.kind === "outside") {
+          timing = "a reader's up/down/flat call, signed by their own key";
+        } else if ("blockId" in m.parsed && /-REHEARSAL$/.test(m.parsed.blockId)) {
+          timing = "seal-path rehearsal, dummy numbers";
+        } else if (m.parsed.kind === "call") {
           try {
             const w = weekendFor(sundayOfBlock(m.parsed.blockId));
             const lag = Math.round((m.blockTime - w.A) / 60);
-            timing = m.blockTime >= w.open ? `late: after the bell (${lag} min after the anchor)` : m.blockTime > w.A + 3600 ? `before the bell, later-information cohort (+${lag} min)` : `before the bell, main cohort (+${lag} min)`;
+            timing = m.blockTime >= w.open ? `late: after the bell (+${lag} min)` : m.blockTime > w.A + 3600 ? `before the bell, later-information cohort (+${lag} min)` : `before the bell, main cohort (+${lag} min)`;
           } catch { timing = "unknown block"; }
         }
         rows.push({

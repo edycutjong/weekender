@@ -5,7 +5,7 @@ import { DESK } from "../../web/data";
 export const metadata: Metadata = { title: "Ledger — every desk memo, read from the chain", description: "Every memo the desk wrote on Solana mainnet and devnet, read live from the chain." };
 export const revalidate = 30;
 
-const KIND: Record<string, string> = { call: "Call", rule: "Rule freeze", record: "Record", outside: "Outside call", malformed: "Other" };
+const KIND: Record<string, string> = { call: "Call", rule: "Rule freeze", record: "Record", outside: "Reader call", malformed: "Other" };
 
 export default async function LedgerPage() {
   const { rows, errors } = await ledger();
@@ -21,15 +21,15 @@ export default async function LedgerPage() {
         <div className="sheet-h"><h2>{rows.length} memos</h2><span className="note">mainnet first by time; devnet rows are rehearsals and receipts</span></div>
         <div className="tscroll">
           <table className="t">
-            <thead><tr><th>When (UTC)</th><th>Cluster</th><th>Signer</th><th>Kind</th><th>Block</th><th>Timing</th><th>Score</th><th>Memo</th></tr></thead>
+            <thead><tr><th>When (UTC)</th><th>Signer</th><th className="txt">Kind</th><th>Block</th><th className="txt">Timing</th><th className="txt">Score</th><th>Memo</th></tr></thead>
             <tbody>{rows.map((r) => (
               <tr key={r.signature + r.memo}>
-                <td className="data"><a href={r.explorer} target="_blank" rel="noopener">{r.blockTimeUtc.replace("T", " ").replace("Z", "")}</a></td>
-                <td>{r.cluster === "mainnet" ? <b>mainnet</b> : "devnet"}</td>
-                <td className="data">{r.signer ? `${r.signer.slice(0, 4)}…${r.signer.slice(-4)}` : "—"}{r.signerIsDesk ? " (desk)" : ""}</td>
-                <td>{KIND[r.kind] ?? r.kind}</td><td className="data">{r.blockId ?? "—"}</td>
-                <td>{r.timing ?? "—"}</td><td>{r.score ?? "—"}</td>
-                <td className="data" style={{ textAlign: "left" }} title={r.memo}>{r.memo.length > 34 ? `${r.memo.slice(0, 22)}…${r.memo.slice(-8)}` : r.memo}</td>
+                <td className="data nowrap"><a href={r.explorer} target="_blank" rel="noopener">{r.blockTimeUtc.replace("T", " ").replace("Z", "")}</a></td>
+                
+                <td className="data nowrap">{r.signer ? `${r.signer.slice(0, 4)}…${r.signer.slice(-4)}` : "—"}{r.signerIsDesk ? " · desk" : r.kind === "outside" ? " · reader" : r.signer ? " · not the desk" : ""}</td>
+                <td className="txt nowrap">{KIND[r.kind] ?? r.kind}<br />{r.cluster === "mainnet" ? <b>mainnet</b> : <span className="muted">devnet</span>}</td><td className="data">{r.blockId ?? "—"}</td>
+                <td className="txt">{r.timing ?? "—"}</td><td className="txt">{r.score ?? "—"}</td>
+                <td className="data" style={{ textAlign: "left" }} title={r.memo}>{r.memo.length > 24 ? `${r.memo.slice(0, 16)}…${r.memo.slice(-6)}` : r.memo}</td>
               </tr>
             ))}</tbody>
           </table>

@@ -2,7 +2,7 @@
 // In-browser verification. For each receipt: fetch the transaction (through /api/verify, or straight from an RPC you type in),
 // decode the memo from the Memo instruction's bytes, fetch the published file, hash it here with crypto.subtle, and compare.
 // The explorer link is the third, independent check.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { memoBodyOf, memoFromTx, sha256HexOf, type Check } from "./verify-core";
 
 export interface Receipt {
@@ -85,8 +85,18 @@ export default function Verify({ receipts }: { receipts: Receipt[] }) {
     catch (e: any) { setSt((s) => ({ ...s, [rc.id]: { running: false, checks: [], error: e.message } })); }
   };
   const all = async () => { for (const rc of receipts) await go(rc); };
+  // Run once, by itself, when the panel first scrolls into view: the reader sees the verdicts without having to ask.
+  const box = useRef<HTMLDivElement>(null), ran = useRef(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((es) => { if (!ran.current && es.some((e) => e.isIntersecting)) { ran.current = true; io.disconnect(); void all(); } }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
-    <div className="verify">
+    <div className="verify" ref={box}>
       {receipts.map((rc) => {
         const s = st[rc.id];
         const verdict = s && !s.running && !s.error ? (s.checks.every((c) => c.ok !== false) ? (rc.replay ? "MATCH · LATE REHEARSAL" : "MATCH") : "MISMATCH") : null;
@@ -111,7 +121,7 @@ export default function Verify({ receipts }: { receipts: Receipt[] }) {
       <div className="v-own">
         <label htmlFor="own-rpc"><b className="display" style={{ letterSpacing: ".08em" }}>Your own RPC</b> (optional — the browser asks it directly):</label>
         <input id="own-rpc" type="url" inputMode="url" placeholder="https://api.devnet.solana.com" value={ownRpc} onChange={(e) => setOwnRpc(e.target.value)} />
-        <button type="button" className="btn btn-ghost" onClick={all}>VERIFY ALL</button>
+        <button type="button" className="btn btn-ghost" onClick={all}>RE-VERIFY ALL</button>
       </div>
     </div>
   );
