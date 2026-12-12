@@ -6,7 +6,8 @@ import { bt, explorerTx, receipts, web } from "../../web/data";
 
 export const metadata: Metadata = { title: "Method — the frozen rule and its backtest", description: "RULE.md v1, its hash and devnet pre-registration, β dark vs open, κ with intervals, the timing curve, baselines, exclusions and what we got wrong. Data by CoinGecko API." };
 
-const f2 = (x: number) => x.toFixed(2), f3 = (x: number) => x.toFixed(3);
+const neg = (x: string) => x.replace(/^-/, "−");
+const f2 = (x: number) => neg(x.toFixed(2)), f3 = (x: number) => neg(x.toFixed(3));
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const ci = (iv: { value: number; lo: number; hi: number }, f = f2) => `${f(iv.value)} [${f(iv.lo)}, ${f(iv.hi)}]`;
 const sg = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(1)}`;
@@ -87,14 +88,15 @@ export default function MethodPage() {
 
       <section className="sheet" aria-labelledby="m-claim">
         <div className="sheet-h"><h2 id="m-claim">The claim</h2><span className="note">pre-stated form, frozen with the rule</span></div>
-        <p className="claim">{String(bt.claim).replace(/\.$/, "")}.</p>
+        <p className="claim">{String(bt.claim).replace(/\.$/, "").replace(/(^|[\s(\[,])-(\d)/g, "$1−$2")}.</p>
+        <div className="plain"><b>In plain English.</b> Over {bt.weekends.evaluated} weekends, the part of the weekend move that SOL explains is small, and we cannot yet tell whether Monday&apos;s open gives the weekend move back (κ may be 0). The rule&apos;s calls beat {bt.headline.beatsNone ? "none" : "some"} of the three simple baselines, and it says NO CALL on {pct(bt.headline.abstainRate)} of ticker-weekends. So the desk leads with the split and the sealed record, not the forecast.</div>
         <div className="prose">
           <p>The model: the open snap S (bps from the Sunday 22:00 UTC anchor to the first clean hour ≥ 30 min after the open) is fitted on the weekend move split in two, <b>s</b> = β_dark × the SOL move (the SOL-explained part) and the rest: S = â·s + ĉ·rest. The return rate is <b>κ = −â</b>: the share of the SOL-explained move that the open gives back (κ_rest = −ĉ for the rest). Intervals are {bt.bootstrap.interval}, clustered by weekend, {bt.bootstrap.resamples.toLocaleString("en")} resamples, seed {bt.bootstrap.seed}.</p>
           <p>Headline rule (frozen): {bt.headline.rule}. Result: deployed beats no move <b>{String(bt.headline.deployedBeatsB0)}</b>, beats unsplit <b>{String(bt.headline.deployedBeatsB2)}</b>, abstain {pct(bt.headline.abstainRate)} → <b>switch applied</b>: lead with {bt.headline.lead}.</p>
         </div>
         <div className="cols" style={{ marginTop: 12 }}>
-          <div className="cell"><div className="k"><span className="lc">κ</span> (SOL-explained)</div><div className="big">{ci(bt.kappa.kappa)}</div><p>n = {bt.kappa.n} ticker-weekends, {bt.kappa.weekends} weekends.</p></div>
-          <div className="cell"><div className="k"><span className="lc">κ_rest</span></div><div className="big">{ci(bt.kappa.kappaRest)}</div><p>{bt.kappa.scope}.</p></div>
+          <div className="cell"><div className="k"><span className="lc">κ</span> (SOL-explained)</div><div className="big">{f2(bt.kappa.kappa.value)}<small className="nw"> [{f2(bt.kappa.kappa.lo)}, {f2(bt.kappa.kappa.hi)}]</small></div><p>n = {bt.kappa.n} ticker-weekends, {bt.kappa.weekends} weekends.</p></div>
+          <div className="cell"><div className="k"><span className="lc">κ_rest</span></div><div className="big">{f2(bt.kappa.kappaRest.value)}<small className="nw"> [{f2(bt.kappa.kappaRest.lo)}, {f2(bt.kappa.kappaRest.hi)}]</small></div><p>{bt.kappa.scope}.</p></div>
           <div className="cell"><div className="k">Hit rate (calls made)</div><div className="big">{pct(bt.hitRateNonAbstained.value)}</div><p>[{pct(bt.hitRateNonAbstained.lo)}, {pct(bt.hitRateNonAbstained.hi)}] on {bt.k6.nonAbstained} calls; abstain {pct(bt.k6.abstainRate)} ({bt.k6.abstained} of {bt.k6.evaluatedRows}).</p></div>
           <div className="cell"><div className="k">80% band coverage</div><div className="big">{pct(bt.inBand.pooled.value)}</div><p>[{pct(bt.inBand.pooled.lo)}, {pct(bt.inBand.pooled.hi)}], n = {bt.inBand.pooled.n}; nominal {pct(bt.inBand.nominal)}. {bt.inBand.unbanded.n} rows had no band yet.</p></div>
         </div>

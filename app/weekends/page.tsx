@@ -12,7 +12,7 @@ export default async function WeekendsPage({ searchParams }: { searchParams: Pro
       <section className="hero" style={{ paddingBottom: 0 }}>
         <p className="eyebrow">{web.weekends.length} evaluated weekends · {web.weekends[0].id} → {web.weekends.at(-1)!.id} · rule v1 {bt.ruleHash.slice(0, 8)}</p>
         <h1 style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>Every weekend, read by the same rule</h1>
-        <p className="hero-sub">Pick a weekend, or let the rule pick the two that hurt or flatter it most. The pens, the SOL-explained ghost, the call and the open are the frozen rule&apos;s own numbers. <Link href="/method">How the numbers are made →</Link></p>
+        <p className="hero-sub">Pick a weekend, or let the rule pick the two that hurt or flatter it most. Every number is the frozen rule&apos;s own. <Link href="/method">How →</Link></p>
       </section>
       <Replay data={{ weekends: web.weekends, tickers: web.tickers, featured: web.featured, pools: web.pools }} initial={w} exclusions={bt.exclusions.perTicker} />
     </>
