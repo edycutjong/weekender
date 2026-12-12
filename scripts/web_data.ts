@@ -57,10 +57,14 @@ for (const w of weekends) {
     // the display trace is pinned to the call's own P(A) and P(O) at those two hours (they come from the truncated stitches the rule used)
     trace[kA] = r1(aBps); trace[kO] = r1(oBps);
     const coin = (fx.coin[t] ?? []).filter(([ts]: [number, number]) => ts <= w.A && ts > w.A - 2 * HOUR).at(-1);
+    const oTs = Date.parse(row.oUsedUtc) / 1000;
+    const coinO = (fx.coin[t] ?? []).filter(([ts]: [number, number]) => ts <= oTs && ts > oTs - 2 * HOUR).at(-1);
     items[t] = {
       trace, stale, kA, kO,
       volUsdWhileShut: Math.round(vol),
       coinAtA: coin ? { ts: iso(coin[0]), usd: +coin[1].toPrecision(8), gapBps: r1(1e4 * Math.log(row.pA / coin[1])) } : null,
+      // CoinGecko's own xStock price over the same anchor → outcome-hour span: an independent cross-check of S
+      coinSnapBps: coin && coinO ? r1(1e4 * Math.log(coinO[1] / coin[1])) : null,
       pF: row.pF, pA: row.pA, pO: row.pO, oUsedUtc: row.oUsedUtc, substituted: row.substituted, fresh: row.fresh,
       rBps: r1(row.rBps), rSolBps: r1(row.rSolBps), beta: +row.beta.toPrecision(6), sBps: r1(row.sBps), restBps: r1(row.restBps),
       S: r1(row.S), model: r1(row.model), status: row.status, shat: row.shat === null ? null : r1(row.shat), deployed: r1(row.deployed),

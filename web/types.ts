@@ -1,7 +1,7 @@
 // Shapes shared by server pages and client components (data/web/weekends.json, written by scripts/web_data.ts).
 export interface WebItem {
   trace: (number | null)[]; stale: number[]; kA: number; kO: number;
-  volUsdWhileShut: number; coinAtA: { ts: string; usd: number; gapBps: number } | null;
+  volUsdWhileShut: number; coinAtA: { ts: string; usd: number; gapBps: number } | null; coinSnapBps: number | null;
   pF: number; pA: number; pO: number; oUsedUtc: string; substituted: boolean; fresh: boolean;
   rBps: number; rSolBps: number; beta: number; sBps: number; restBps: number;
   S: number; model: number; status: "call" | "abstain"; shat: number | null; deployed: number;

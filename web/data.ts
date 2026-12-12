@@ -50,6 +50,16 @@ export function upcomingBlock(nowMs = Date.now()): string {
 }
 
 export const latestReplay = () => web.weekends.at(-1)!;
+/**
+ * The front page's roll, chosen by rule: the latest evaluated weekend in which the frozen rule made at least one call (so a HIT or MISS is
+ * on screen), plus the later weekends where it abstained on every ticker (named in the banner, never hidden).
+ */
+export function frontReplay() {
+  const W = web.weekends;
+  let i = W.length - 1;
+  while (i > 0 && !Object.values(W[i].items).some((it) => it.status === "call")) i--;
+  return { weekend: W[i], allAbstainAfter: W.slice(i + 1).map((w) => w.id) };
+}
 export const replayById = (id: string) => web.weekends.find((w) => w.id === id) ?? null;
 
 /** Desk receipts already on chain (devnet): the rule freeze and the backtest record. */

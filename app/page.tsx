@@ -2,8 +2,9 @@ import Link from "next/link";
 import Roll from "../web/Roll";
 import Verify, { type Receipt } from "../web/Verify";
 import Countdown from "../web/Countdown";
-import { bt, blockTimes, DESK, explorerTx, fmtBps, fmtUsd, latestReplay, liveCall, receipts, rehearsalSeal, RULE_SHA, upcomingBlock, web } from "../web/data";
+import { bt, blockTimes, DESK, explorerTx, fmtBps, fmtUsd, frontReplay, latestReplay, liveCall, receipts, rehearsalSeal, RULE_SHA, upcomingBlock, web } from "../web/data";
 import type { LiveCall } from "../web/types";
+import { decomposition } from "../web/format";
 
 export const revalidate = 30;
 
@@ -20,6 +21,7 @@ export default async function CallPage() {
   const now = Date.now();
   const { call, error, rpc } = await liveCall(blockId);
   const last = latestReplay();
+  const { weekend: shown, allAbstainAfter } = frontReplay();
   const rs = rehearsalSeal();
   const darkHours = (Date.parse(bt0.open) - Date.parse(bt0.F)) / 3600e3;
   const anchorPassed = now >= Date.parse(bt0.A), bellPassed = now >= Date.parse(bt0.open);
@@ -59,7 +61,7 @@ export default async function CallPage() {
             <h1>The call for {dayLabel(bt0.open)}<span className="bell">Bell {hm(bt0.open)} UTC · {hm(bt0.open, 7)} WIB</span></h1>
             <p className="hero-sub">
               xStocks trade on Solana for <strong>{darkHours.toFixed(1)} hours</strong> while the NYSE is shut. The desk splits the weekend move into the
-              part <strong>SOL explains</strong> and the rest, <strong>seals</strong> a call for the open on Solana, and scores it at the bell, by a rule frozen before any of it ran.
+              part <strong>SOL explains</strong> and the rest, <strong>seals</strong> a call on Solana, and scores it 30 minutes after the open, by a rule frozen before any of it ran.
             </p>
           </div>
           <SealBox call={call} status={status} bt0={bt0} error={error} keyed={rpc.keyed} />
@@ -69,10 +71,11 @@ export default async function CallPage() {
       {call && <LiveTable call={call} />}
 
       <section aria-labelledby="last-h" style={{ marginTop: 18 }}>
-        <Roll weekend={last} tickers={web.tickers} pools={web.pools} label={`Chart roll ${last.id}, replayed`} banner={<>
-          <h2 id="last-h">Last weekend · {last.id}</h2>
+        <Roll weekend={shown} tickers={web.tickers} pools={web.pools} label={`Chart roll ${shown.id}, replayed`} banner={<>
+          <h2 id="last-h">{shown.id === last.id ? "Last weekend" : "The latest weekend with a call"} · {shown.id}</h2>
           <span className="stamp stamp-sm st-replay">Replayed by the frozen rule — not sealed at the time</span>
           <Link href="/weekends" className="roll-more">all {web.weekends.length} weekends →</Link>
+          {allAbstainAfter.length > 0 && <p className="roll-note">After it, {allAbstainAfter.join(" and ")}: the rule said NO CALL on all six tickers (every number inside its noise floor). <Link href={`/weekends?w=${allAbstainAfter.at(-1)}`}>See {allAbstainAfter.at(-1)} →</Link></p>}
         </>} />
         <div className="roll-legend" style={{ border: "2px solid var(--ink)", borderTop: 0, marginTop: -8 }}>
           <span className="lg"><i className="i-before" /> pen before the bell</span>
@@ -82,12 +85,18 @@ export default async function CallPage() {
           <span className="lg"><i className="i-floor" /> no-call floor (price noise)</span>
           <span className="lg"><i className="i-stretch" /> from the bell: time drawn 4× wider</span>
         </div>
+        {(() => {
+          const tk = web.tickers.reduce((a, b) => (Math.abs(shown.items[b]?.S ?? 0) > Math.abs(shown.items[a]?.S ?? 0) ? b : a));
+          const it = shown.items[tk];
+          return it.coinSnapBps !== null ? <p className="caption" style={{ marginTop: 10 }}>Cross-check on the biggest open snap: {tk} moved <span className="data">{fmtBps(it.S, 0)} bps</span> from the anchor to the outcome hour in the stitched pools; CoinGecko&apos;s own {web.coinIds[tk]} price moved <span className="data">{fmtBps(it.coinSnapBps, 0)} bps</span> over the same hours.</p> : null;
+        })()}
       </section>
 
       <section className="sheet" aria-labelledby="rec-h">
         <div className="sheet-h"><h2 id="rec-h">The track record</h2><span className="note">{bt.weekends.evaluated} weekends × {bt.kappa.tickers} tickers, replayed by rule v1 · <Link href="/method">method →</Link></span></div>
         <p className="claim">{String(bt.claim).replace(/\.$/, "")}.</p>
-        <p className="prose muted" style={{ marginTop: -4 }}>κ is the share of the weekend move that the Monday open gives back. The published headline is the decomposition and the sealed record, because the backtest says the forecast alone does not earn the lead: it beats none of the three baselines, and the rule abstains on {pct(bt.k6.abstainRate)} of ticker-weekends.</p>
+        <p className="prose" style={{ marginTop: -4 }}>What is measured: the xStock pool-aggregate repricing between Sunday 22:00 UTC and the first clean hour ≥ 30 min after Monday&apos;s US cash open. It is not the NYSE print, and the CME futures reopen (Sunday 23:00 UTC in winter) falls inside it.</p>
+        <p className="prose muted">κ is the share of the weekend move that the Monday open gives back. The published headline is the decomposition and the sealed record, because the backtest says the forecast alone does not earn the lead: it beats none of the three baselines, and the rule abstains on {pct(bt.k6.abstainRate)} of ticker-weekends.</p>
         <div className="cols">
           <div className="cell"><div className="k">Return rate κ</div><div className="big">{k.value.toFixed(2)}<small> [{k.lo.toFixed(2)}, {k.hi.toFixed(2)}]</small></div><p>95% weekend-clustered bootstrap, {bt.bootstrap.resamples.toLocaleString("en")} resamples.</p></div>
           <div className="cell"><div className="k">Error of the deployed call</div><div className="big">{dp.deployed.toFixed(1)}<small> bps MAE</small></div><p>vs no move {dp.b0.toFixed(1)} · back to Friday {dp.b1.toFixed(1)} · unsplit {dp.b2.toFixed(1)}. Beats none.</p></div>
@@ -145,9 +154,9 @@ function SealBox({ call, status, bt0, error, keyed }: { call: LiveCall | null; s
         </>
       ) : (
         <>
-          <div className="row"><span className="k">Anchor</span><span className="data">Sun {bt0.A.slice(8, 10)} Dec {bt0.A.slice(11, 16)} UTC</span></div>
+          <div className="row"><span className="k">Anchor</span><span className="data">Sun {bt0.A.slice(8, 10)} Dec {bt0.A.slice(11, 16)} UTC · {hm(bt0.A, 7)} WIB</span></div>
           <Countdown iso={bt0.A} passed="anchor passed — the seal lands from the chain" />
-          <div className="row"><span className="k">Bell</span><span className="data">Mon {bt0.open.slice(8, 10)} Dec {bt0.open.slice(11, 16)} UTC</span></div>
+          <div className="row"><span className="k">Bell</span><span className="data">Mon {bt0.open.slice(8, 10)} Dec {bt0.open.slice(11, 16)} UTC · {hm(bt0.open, 7)} WIB</span></div>
           <Countdown iso={bt0.open} passed="the bell has rung" />
           <p className="muted" style={{ fontSize: 16, margin: 0 }}>Computed from rows ending at the anchor, sealed on mainnet by the desk <a href={`https://explorer.solana.com/address/${DESK.mainnet}`} target="_blank" rel="noopener" className="data">{DESK.mainnet.slice(0, 4)}…{DESK.mainnet.slice(-4)}</a>. Read from the chain every 30 s{keyed ? "" : " (public RPC)"}.</p>
         </>
@@ -179,7 +188,7 @@ function LiveTable({ call }: { call: LiveCall }) {
             </div>
             <div className="lane-read">
               <div className="rd-row"><span className="rd-k">CALL</span>{it.nc ? <span className="rd-nc">NO CALL</span> : <span className="data rd-v rd-call">{fmtBps(it.shat)}<small> bps</small> <span className="rd-band">({it.lo === null ? "no band" : `${fmtBps(it.lo)}…${fmtBps(it.hi)}`})</span></span>}</div>
-              {it.rBps !== undefined && <div className="rd-row"><span className="rd-k">WEEKEND</span><span className="data rd-split">{fmtBps(it.rBps, 0)} = {fmtBps(it.sBps, 0)} SOL {fmtBps(it.restBps, 0)} rest</span></div>}
+              {it.rBps !== undefined && it.sBps !== undefined && (() => { const d = decomposition(it.rBps!, it.sBps!); return <div className="rd-row"><span className="rd-k">WEEKEND</span><span className="data rd-split">{fmtBps(d.R, 0)} = {fmtBps(d.s, 0)} SOL {fmtBps(d.rest, 0)} rest</span></div>; })()}
               {s && <div className="rd-row"><span className="rd-k">OPEN</span><span className="data rd-v rd-after">{fmtBps(s.S, 1)}<small> bps</small></span>{s.nc ? <span className="stamp stamp-sm st-nc">NO CALL</span> : <span className={`stamp stamp-sm ${s.hit ? "st-hit" : "st-miss"}`}>{s.hit ? "HIT" : "MISS"}</span>}</div>}
             </div>
           </div>

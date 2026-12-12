@@ -3,7 +3,8 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { latestReplay, liveCall, replayById, upcomingBlock, web, blockTimes } from "../../../../web/data";
+import { frontReplay, liveCall, replayById, upcomingBlock, web, blockTimes } from "../../../../web/data";
+import { decomposition } from "../../../../web/format";
 import type { WebWeekend } from "../../../../web/types";
 
 export const revalidate = 60;
@@ -79,29 +80,43 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     );
   }
 
-  const w = id === "latest" ? latestReplay() : replayById(blockId);
+  const w = id === "latest" ? frontReplay().weekend : replayById(blockId);
   if (!w) return new Response("unknown card", { status: 404 });
-  const tk = web.tickers.reduce((a, b) => (Math.abs(w.items[b]?.rBps ?? 0) > Math.abs(w.items[a]?.rBps ?? 0) ? b : a));
+  // the ticker with the largest open snap among the calls made (else among all six): the row a stranger would ask about
+  const pool = web.tickers.filter((t) => w.items[t]?.status === "call");
+  const tk = (pool.length ? pool : web.tickers).reduce((a, b) => (Math.abs(w.items[b]?.S ?? 0) > Math.abs(w.items[a]?.S ?? 0) ? b : a));
   const it = w.items[tk];
+  const d = decomposition(it.rBps, it.sBps);
+  const S = Math.round(it.S);
+  const called = it.status === "call" && it.shat !== null;
+  const hit = called ? Math.sign(it.S) === Math.sign(it.shat!) : null;
+  const big = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toLocaleString("en-US")}`;
   return new ImageResponse(
     <div style={{ width: 1200, height: 630, display: "flex", flexDirection: "column", background: C.bg, color: C.ink, position: "relative", fontFamily: "Sans" }}>
       <Grid />
       {head(`WEEKEND DESK · ${w.id} · REPLAYED BY THE FROZEN RULE`)}
-      <div style={{ display: "flex", flexDirection: "column", padding: "24px 40px 0" }}>
-        <div style={{ display: "flex", fontFamily: "BS", fontWeight: 600, fontSize: 30, color: C.muted, letterSpacing: 2 }}>{tk} WEEKEND MOVE, NYSE CLOSE → SUNDAY 22:00 UTC</div>
-        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "Mono", fontSize: 64, marginTop: 6 }}>
-          <span>{sg(it.rBps)}</span><span style={{ fontSize: 30, color: C.muted, margin: "0 14px 0 8px" }}>bps =</span>
-          <span style={{ color: C.muted }}>{sg(it.sBps)}</span><span style={{ fontSize: 26, color: C.muted, margin: "0 14px 0 8px" }}>SOL-explained +</span>
-          <span>{sg(it.restBps)}</span><span style={{ fontSize: 26, color: C.muted, marginLeft: 8 }}>rest</span>
+      <div style={{ display: "flex", flexDirection: "column", padding: "18px 40px 0" }}>
+        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 26, color: C.muted }}>Tokenized stocks trade on Solana all weekend. The NYSE doesn&apos;t.</div>
+        <div style={{ display: "flex", alignItems: "flex-end", marginTop: 8, gap: 34 }}>
+          <div style={{ display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 64, lineHeight: 1 }}>{tk}</div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontFamily: "BS", fontWeight: 600, fontSize: 24, color: C.before, letterSpacing: 2 }}>WEEKEND, NYSE SHUT</span>
+            <span style={{ fontFamily: "Mono", fontSize: 50, color: C.before, lineHeight: 1.05 }}>{big(d.R)} bps</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontFamily: "BS", fontWeight: 600, fontSize: 24, color: C.after, letterSpacing: 2 }}>THEN, BY 30 MIN AFTER THE OPEN</span>
+            <span style={{ fontFamily: "Mono", fontSize: 50, color: C.after, lineHeight: 1.05 }}>{big(S)} bps</span>
+          </div>
         </div>
+        <div style={{ display: "flex", fontFamily: "Mono", fontSize: 22, color: C.muted, marginTop: 6 }}>weekend {big(d.R)} = {big(d.s)} SOL-explained {d.rest < 0 ? "−" : "+"} {Math.abs(d.rest).toLocaleString("en-US")} rest (bps)</div>
       </div>
-      <div style={{ display: "flex", padding: "14px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={300} /></div>
-      <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 26, letterSpacing: 2 }}>
+      <div style={{ display: "flex", padding: "10px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={262} /></div>
+      <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 24, letterSpacing: 2 }}>
         <span style={{ color: C.before }}>STEEL PEN · THE UNATTENDED HOURS</span>
-        <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL: {sg(it.S)} BPS</span>
+        <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
       </div>
-      <div style={{ position: "absolute", right: 46, top: 84, display: "flex", border: `5px dashed ${C.muted}`, color: C.muted, padding: "6px 18px 2px", fontFamily: "BS", fontWeight: 800, fontSize: 40, transform: "rotate(-3deg)", letterSpacing: 3 }}>
-        {it.status === "call" ? `REPLAY · CALL ${sg(it.shat)}` : "REPLAY · NO CALL"}
+      <div style={{ position: "absolute", left: 64, top: 282, display: "flex", border: `5px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "6px 18px 2px", fontFamily: "BS", fontWeight: 800, fontSize: 38, transform: "rotate(-3deg)", letterSpacing: 3 }}>
+        {called ? `REPLAY · CALL ${sg(it.shat)} · ${hit ? "HIT" : "MISS"}` : "REPLAY · NO CALL"}
       </div>
     </div>,
     { width: 1200, height: 630, fonts },
