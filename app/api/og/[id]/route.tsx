@@ -24,7 +24,7 @@ function Grid() {
 function Trace({ w, tk, width, height }: { w: WebWeekend; tk: string; width: number; height: number }) {
   const it = w.items[tk];
   const n = w.hours, kBell = (Date.parse(w.open) - Date.parse(w.F)) / 3600e3, kP = Math.ceil(kBell) - 1, S = 4, total = kP + (n - 1 - kP) * S;
-  const L = 0, Rm = 150; // right margin holds the end label
+  const L = 0, Rm = 24; // small right margin; the svg gets an explicit viewBox so the html labels share its coordinates
   const xf = (k: number) => L + ((k <= kP ? k : kP + (k - kP) * S) / total) * (width - L - Rm);
   const tA = it.trace[it.kA] ?? 0, tO = it.trace[it.kO] ?? 0;
   const callLevel = it.status === "call" && it.shat !== null ? tA + it.shat : null; // log bps add: level vs Friday = A level + Ŝ
@@ -33,21 +33,23 @@ function Trace({ w, tk, width, height }: { w: WebWeekend; tk: string; width: num
   const Y = (v: number) => height - ((v - lo + pad) / (hi - lo + 2 * pad)) * height;
   const seg = (a: number, b: number) => { let d = "", pen = false; for (let k = a; k <= b; k++) { const v = it.trace[k]; if (v === null) { pen = false; continue; } d += `${pen ? "L" : "M"}${xf(k).toFixed(1)} ${Y(v).toFixed(1)} `; pen = true; } return d; };
   const xA = xf(it.kA), xB = xf(kBell), xO = xf(it.kO);
-  const pc = (x: number) => `${x >= 0 ? "+" : "−"}${(Math.abs(Math.exp(x / 1e4) - 1) * 100).toFixed(1)}%`;
+  const pB = it.trace[kP], nB = it.trace[kP + 1];
+  const bellV = pB !== null && pB !== undefined && nB !== null && nB !== undefined ? pB + (kBell - kP) * (nB - pB) : null; // where the drawn segment crosses the bell
+  const blueD = bellV === null ? seg(0, kP) : `${seg(0, kP)}L${xB.toFixed(1)} ${Y(bellV).toFixed(1)}`;
+  const redD = bellV === null ? seg(kP, n - 1) : `M${xB.toFixed(1)} ${Y(bellV).toFixed(1)} ${seg(kP + 1, n - 1).replace(/^M/, "L")}`;
   return (
     <div style={{ display: "flex", position: "relative", width, height }}>
-      <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ position: "absolute", left: 0, top: 0 }}>
         <rect x={xA} y={0} width={xO - xA} height={height} fill={C.before} fillOpacity={0.06} />
         <line x1={0} x2={width - Rm + 10} y1={Y(0)} y2={Y(0)} stroke={C.ink} strokeWidth={1.5} strokeDasharray="3 5" />
         <line x1={xA} x2={xA} y1={0} y2={height} stroke={C.before} strokeWidth={2} />
         <line x1={xB} x2={xB} y1={0} y2={height} stroke={C.after} strokeWidth={2} />
         {callLevel !== null && <line x1={xA} x2={xO + 10} y1={Y(callLevel)} y2={Y(callLevel)} stroke={C.before} strokeWidth={3} strokeDasharray="10 6" />}
-        <path d={seg(0, kP)} fill="none" stroke={C.before} strokeWidth={4} strokeLinejoin="round" />
-        <path d={seg(kP, n - 1)} fill="none" stroke={C.after} strokeWidth={5} strokeLinejoin="round" />
+        <path d={blueD} fill="none" stroke={C.before} strokeWidth={4} strokeLinejoin="round" />
+        <path d={redD} fill="none" stroke={C.after} strokeWidth={5} strokeLinejoin="round" />
         <circle cx={xO} cy={Y(tO)} r={9} fill={C.after} stroke={C.bg} strokeWidth={3} />
       </svg>
-      <div style={{ position: "absolute", left: 4, top: Y(0) + 4, display: "flex", fontFamily: "Mono", fontSize: 19, color: C.ink }}>FRIDAY CLOSE = 0</div>
-      <div style={{ position: "absolute", left: xO - 150, top: Y(tO) - 38, display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 30, color: C.after }}>{pc(tO)} vs Fri</div>
+      <div style={{ position: "absolute", left: 4, top: Y(0) + 4, display: "flex", padding: "0 4px", background: C.bg, fontFamily: "Mono", fontSize: 19, color: C.ink }}>FRIDAY CLOSE = 0</div>
       {callLevel !== null && <div style={{ position: "absolute", left: xA + 8, top: Y(callLevel) + 5, display: "flex", padding: "0 4px", background: C.bg, fontFamily: "Mono", fontSize: 19, color: C.before }}>CALL {sg(it.shat)} from Sun</div>}
     </div>
   );
@@ -104,6 +106,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const called = it.status === "call" && it.shat !== null;
   const hit = called ? Math.sign(it.S) === Math.sign(it.shat!) : null;
   const tot = Math.abs(d.s) + Math.abs(d.rest) || 1;
+  const inBand = called && it.lo !== null && it.hi !== null ? it.S >= it.lo && it.S <= it.hi : null; // same test as lib/score.ts
+  const coin = it.coinSnapBps !== null && it.coinSnapBps !== undefined ? Math.round(it.coinSnapBps) : null;
+  // share of the Sun→15:00 move already printed at the last whole hour before the bell (a measured knot)
+  const kPw = Math.ceil((Date.parse(w.open) - Date.parse(w.F)) / 3600e3) - 1;
+  const tAw = it.trace[it.kA], tPw = it.trace[kPw], tOw = it.trace[it.kO];
+  const when = tAw != null && tPw != null && tOw != null && tOw !== tAw ? ((tPw - tAw) / (tOw - tAw) >= 0.5 ? "mostly before" : "mostly after") : null;
   const pc = (x: number) => `${x >= 0 ? "+" : "−"}${(Math.abs(Math.exp(x / 1e4) - 1) * 100).toFixed(1)}%`; // log bps → simple %
   const big = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toLocaleString("en-US")}`;
   return new ImageResponse(
@@ -112,22 +120,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       {head(`WEEKEND DESK · ${w.id} · REPLAYED BY THE FROZEN RULE`)}
       <div style={{ display: "flex", flexDirection: "column", padding: "14px 40px 0" }}>
         <div style={{ display: "flex", fontFamily: "Sans", fontSize: 22, color: C.muted }}>xStocks trade on Solana all weekend while the NYSE is shut. Pool prices, not the NYSE print.</div>
-        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
-          <span style={{ textTransform: "none" }}>{tk}</span><span>:&nbsp;</span><span style={{ color: C.before }}>{big(d.R)} bps</span><span style={{ fontSize: 34, color: C.before }}>&nbsp;({pc(d.R)})</span><span>&nbsp;while the NYSE was shut</span>
+        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 52, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
+          <span style={{ textTransform: "none" }}>{tk}</span><span>{":\u00a0rule said\u00a0"}</span><span style={{ color: called ? C.before : C.muted }}>{called ? `${big(Math.round(it.shat!))} bps` : "no call"}</span><span>{"\u00a0·\u00a0"}</span><span style={{ color: C.after }}>{`it went ${big(S)} bps`}</span><span style={{ fontSize: 34, color: C.after }}>{`\u00a0(${pc(S)})`}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", color: C.after }}>
-          <span>then {big(S)} bps</span><span style={{ fontSize: 34 }}>&nbsp;({pc(S)})</span><span>&nbsp;by 30 min after the open</span>
+        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 20, color: C.muted, marginTop: 2 }}>
+          {`Sun ${w.A.slice(11, 16)} → Mon ${w.O.slice(11, 16)} UTC${when ? `, ${when} the ${w.open.slice(11, 16)} bell` : ""}${coin !== null ? ` · CoinGecko’s own ${tk} price, same hours: ${big(coin)} bps` : ""}`}
         </div>
-        <div style={{ display: "flex", alignItems: "center", marginTop: 12, gap: 26 }}>
-          <div style={{ display: "flex", width: 540, height: 44, border: `3px solid ${C.ink}`, fontFamily: "BS", fontWeight: 800, fontSize: 26, letterSpacing: 1 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{big(d.s)} SOL</div>
-            <div style={{ display: "flex", alignItems: "center", paddingLeft: 14, flexGrow: 1, background: "#F2D6CC", color: C.after }}>{big(d.rest)} THE REST · SPLIT, BPS</div>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 10, gap: 16 }}>
+          <div style={{ display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 26, letterSpacing: 1, color: C.before }}>{`THE WEEKEND, NYSE SHUT: ${big(d.R)} BPS =`}</div>
+          <div style={{ display: "flex", width: 470, height: 44, border: `3px solid ${C.ink}`, fontFamily: "BS", fontWeight: 800, fontSize: 24, letterSpacing: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, minWidth: 112, flexShrink: 1, padding: "0 8px", fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{`${big(d.s)} SOL`}</div>
+            <div style={{ display: "flex", alignItems: "center", paddingLeft: 14, paddingRight: 8, flexGrow: 1, minWidth: 150, whiteSpace: "nowrap", background: C.before, color: "#EDF2F3" }}>{`${big(d.rest)} THE REST`}</div>
           </div>
-          {it.coinSnapBps !== null && it.coinSnapBps !== undefined && (
-            <div style={{ display: "flex", fontFamily: "Sans", fontSize: 20, color: C.muted }}>
-              CoinGecko&apos;s own {tk} price, same hours:<span style={{ fontFamily: "Mono", color: C.ink, marginLeft: 8 }}>{big(Math.round(it.coinSnapBps))} bps</span>
-            </div>
-          )}
         </div>
       </div>
       <div style={{ display: "flex", padding: "8px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={232} /></div>
@@ -136,8 +140,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         <span style={{ display: "flex", alignItems: "center", color: C.ink, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}><img src={MARK} width={30} height={30} style={{ marginRight: 10 }} alt="" />WEEKEND DESK<span style={{ fontFamily: "Mono", fontWeight: 500, fontSize: 19, letterSpacing: 0, color: C.muted, marginLeft: 12, marginTop: 6 }}>weekend-desk.vercel.app</span></span>
         <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
       </div>
-      <div style={{ position: "absolute", left: 70, top: 316, display: "flex", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>
-            {called ? `REPLAY · RULE SAID ${it.shat! >= 0 ? "UP" : "DOWN"} · IT WENT ${S >= 0 ? "UP" : "DOWN"}` : "REPLAY · RULE SAID: NO CALL"}
+      <div style={{ position: "absolute", left: 70, top: 316, display: "flex", background: "rgba(227,234,235,0.86)", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>
+            {called ? `REPLAY · ${hit ? "RIGHT" : "WRONG"} WAY${inBand === null ? "" : inBand ? " · IN BAND" : " · OUT OF BAND"}` : "REPLAY · NO CALL"}
           </div>
     </div>,
     { width: 1200, height: 630, fonts },

@@ -28,5 +28,5 @@
 <line x1="374" x2="374" y1="44" y2="468" stroke="#14201F" stroke-width="14"/>
 <rect x="318" y="150" width="112" height="176" rx="24" fill="#14201F"/>
 <circle class="iglow" data-story="beat-4" cx="374" cy="238" r="44" fill="#B53318" filter="url(#ig)"/>
-<circle class="inib" data-story="beat-4" cx="374" cy="238" r="30" fill="#B53318" stroke="#E3EAEB" stroke-width="10"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" keyTimes="0;0.2;0.58;1" values="#B53318;#1F5F8B;#B53318;#B53318"/></circle>
+<circle class="inib" data-story="beat-4" cx="374" cy="238" r="30" fill="#B53318" stroke="#E3EAEB" stroke-width="10"><animate attributeName="fill" calcMode="discrete" dur="6s" repeatCount="indefinite" keyTimes="0;0.15;0.58;1" values="#B53318;#1F5F8B;#B53318;#B53318"/></circle>
 </svg>
