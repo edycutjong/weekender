@@ -16,6 +16,19 @@ export const stamp = (ms: number) => { const d = new Date(ms); return `${DOW[d.g
 const wib = (ms: number) => { const d = new Date(ms + 7 * HOUR); return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())} WIB`; };
 export const bps = (x: number | null | undefined, d = 0) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(d)}`);
 
+/** ≤ 480 px: draw the post-bell hours wider so the pen change is not a 40 px sliver on a phone. */
+function useNarrow() {
+  const [r, setR] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(max-width: 480px)");
+    setR(m.matches);
+    const f = () => setR(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return r;
+}
+
 function usePrefersReducedMotion() {
   const [r, setR] = useState(false);
   useEffect(() => {
@@ -42,8 +55,9 @@ export default function Roll({ weekend, tickers, pools, autoplayMs = 3600, focus
   const F = Date.parse(weekend.F), A = Date.parse(weekend.A), open = Date.parse(weekend.open), O = Date.parse(weekend.O);
   const n = weekend.hours; // points 0..n-1, point k is the candle ending at F + k h
   const kA = (A - F) / HOUR, kBell = (open - F) / HOUR, kO = (O - F) / HOUR;
-  // x scale: uniform in time, except the hours from the last point before the bell to the end, drawn 4× wider (labelled "4× time").
-  const kP = Math.ceil(kBell) - 1, STRETCH = 4;
+  // x scale: uniform in time, except the hours from the last point before the bell to the end, drawn 4× wider (10× at ≤ 480 px), labelled in the legend.
+  const narrow = useNarrow();
+  const kP = Math.ceil(kBell) - 1, STRETCH = narrow ? 10 : 4;
   const total = kP + (n - 1 - kP) * STRETCH;
   const PAD = 0.012; // keep the end dot inside the paper
   const xf = (k: number) => PAD + ((k <= kP ? k : kP + (k - kP) * STRETCH) / total) * (1 - 2 * PAD); // PAD..1-PAD
@@ -129,7 +143,7 @@ export default function Roll({ weekend, tickers, pools, autoplayMs = 3600, focus
         <div className="roll-axis-track">
           {days.map((d) => <span key={d.k} className="ax-day" style={{ left: `${xs(d.k)}%` }}>{d.label}</span>)}
           {marks.map((m) => <span key={m.cls} className={`ax-mark ${m.cls}`} style={{ left: `${xs(m.k)}%` }}><span className="ax-long">{m.label}</span><span className="ax-short">{(m as { short?: string }).short ?? m.label}</span></span>)}
-          <span className="ax-stretch" style={{ left: `${xs(kP)}%`, width: `${100 - xs(kP)}%` }} title="from the bell, time is drawn 4× wider" />
+          <span className="ax-stretch" style={{ left: `${xs(kP)}%`, width: `${100 - xs(kP)}%` }} title={`from the bell, time is drawn ${STRETCH}× wider`} />
         </div>
         <div className="roll-axis-read" />
       </div>
@@ -269,7 +283,7 @@ function Lane({ tk, it, n, t, kA, kBell, kO, days, marks, sol, xf, dim, primary,
           {outcome === null ? <span className="rd-wait">{pastA ? "pen lifts at the bell" : ""}</span>
             : <span className="data rd-v rd-after">{bps(outcome, 0)}<small> bps</small></span>}
           {pastO && (called
-            ? <span className={`stamp stamp-sm ${hit ? "st-hit" : "st-miss"}`}>{hit ? "HIT" : "MISS"}{inBand !== null ? (inBand ? " · IN BAND" : " · OUT") : ""}</span>
+            ? <span className={`stamp stamp-sm ${hit ? "st-hit" : "st-miss"}`}>{hit ? "RIGHT WAY" : "WRONG WAY"}{inBand !== null ? (inBand ? " · IN BAND" : " · OUT OF BAND") : ""}</span>
             : <span className="stamp stamp-sm st-nc">NO CALL</span>)}
         </div>
       </div>

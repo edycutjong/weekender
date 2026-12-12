@@ -58,12 +58,12 @@ export default function Replay({ data, initial, exclusions }: { data: Pick<WebDa
         <div className="chips">
           {data.featured.largestSol && <button type="button" className="chip chip-jump" onClick={() => jump(data.featured.largestSol!.block, data.featured.largestSol!.ticker)}>Largest SOL-explained move · {data.featured.largestSol.block} {data.featured.largestSol.ticker} {bps(data.featured.largestSol.value, 0)} bps</button>}
           {data.featured.largestError && <button type="button" className="chip chip-jump" onClick={() => jump(data.featured.largestError!.block, data.featured.largestError!.ticker)}>Largest model error · {data.featured.largestError.block} {data.featured.largestError.ticker} {bps(data.featured.largestError.value, 0)} bps</button>}
-          <span className="caption">chosen by rule on inputs/outcomes stated here, not by hand: {data.featured.rule}</span>
+          <details className="why"><summary>picked by rule, not by hand</summary><p className="caption">{data.featured.rule}</p></details>
         </div>
       </div>
 
       <Roll weekend={w} tickers={data.tickers} pools={data.pools} focus={focus} autoplayMs={2600} label={`Chart roll ${w.id}, replayed`}
-        banner={<><span className="stamp stamp-sm st-replay">Replayed by the frozen rule — not sealed at the time</span><span className="caption">what rule v1 computes from rows ending at {w.id}&apos;s anchor; none of these was on chain before its open</span></>} />
+        banner={<><span className="stamp stamp-sm st-replay">Replayed by the frozen rule — not sealed at the time</span><span className="caption">rule v1 on rows ending at {w.id}&apos;s anchor; none was on chain before its open</span></>} />
 
       <section className="sheet" style={{ marginTop: 18 }} aria-label="This weekend against the baselines">
         <div className="sheet-h"><h2 style={{ fontSize: 30 }}>{w.id} against the baselines</h2><span className="note">error = |outcome − forecast| in bps · NO CALL counts as 0</span></div>
