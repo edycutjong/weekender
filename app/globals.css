@@ -104,6 +104,19 @@ a:hover { text-decoration-thickness: 2px; }
 .hero h1 .bell { color: var(--after); display: block; font-size: .72em; margin-top: 6px; }
 .hero-sub { font-size: 18px; margin: 12px 0 0; max-width: 64ch; }
 .hero-sub strong { font-weight: 600; }
+.hero-strip { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; margin-top: 16px; border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 88%, white); }
+.hs-cell { padding: 12px 16px 10px; min-width: 0; }
+.hs-cell + .hs-cell { border-left: 1px solid var(--rule-2); }
+.hs-cell .k { font-family: var(--font-display), sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 16px; color: var(--muted); }
+.hs-big { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(34px, 3.2vw, 46px); line-height: 1; margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
+.hs-big small { font-family: var(--font-body), sans-serif; font-weight: 400; font-size: 16px; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.hs-bar { display: flex; height: 30px; border: 1.5px solid var(--ink); margin: 2px 0 8px; font-family: var(--font-data), monospace; font-size: 16px; overflow: hidden; }
+.hs-bar span { display: flex; align-items: center; padding: 0 8px; white-space: nowrap; min-width: max-content; }
+.hs-sol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--before) 22%, transparent) 0 6px, transparent 6px 10px); color: var(--before); border-right: 1.5px solid var(--ink); }
+.hs-rest { background: color-mix(in srgb, var(--after) 16%, transparent); color: var(--after); flex-grow: 1; }
+.hs-cell p { margin: 0 0 6px; font-size: 16px; }
+.hs-src { color: var(--muted); grid-column: 1 / -1; border-top: 1px solid var(--rule-2); padding: 8px 16px; margin: 0 !important; }
+.hs-src code { font-size: 16px; }
 .seal-box {
   border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 88%, white); padding: 14px 16px;
   display: grid; gap: 6px; position: relative;
@@ -186,6 +199,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .roll-legend { display: flex; gap: 22px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--rule-2); background: var(--paper-2); font-size: 16px; color: var(--muted); }
 .lg { display: inline-flex; gap: 8px; align-items: center; }
+.lg-key { display: block; flex-basis: 100%; color: var(--ink); }
 .lg i { display: inline-block; width: 26px; height: 0; border-top: 3px solid; }
 .lg .i-before { border-color: var(--before); } .lg .i-after { border-color: var(--after); }
 .lg .i-ghost { border-top: 2px dashed var(--muted); }
@@ -283,6 +297,8 @@ footer.foot p { margin: 0 0 6px; }
 }
 @media (max-width: 860px) {
   .hero-top { grid-template-columns: 1fr; }
+  .hero-strip { grid-template-columns: 1fr; }
+  .hs-cell + .hs-cell { border-left: 0; border-top: 1px solid var(--rule-2); }
   .roll-head { grid-template-columns: 1fr auto; }
   .roll-phase { grid-column: 1 / -1; grid-row: 2; text-align: left; font-size: 16px; }
   .roll-axis { grid-template-columns: 1fr; }
@@ -325,3 +341,28 @@ details > summary:hover { color: var(--before); }
 .v-own input:hover { border-color: var(--ink); }
 .v-own input:focus { border-color: var(--ink); box-shadow: 0 0 0 2px var(--before); outline: none; }
 .chip:active, .tick:active, .btn:active { transform: translateY(1px) scale(0.99); }
+
+/* method interval-chart legend (HTML, above the svg) */
+.mini-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; margin: 4px 0 2px; }
+.mini-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mini-legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.mini-legend .dot-a { background: var(--before); }
+.mini-legend .dot-b { background: var(--bg); border: 2px solid var(--ink); }
+
+/* post-bell stretch factor shown in the legend matches the Roll (4× wide, 10× at ≤ 480 px) */
+.x-narrow { display: none; }
+@media (max-width: 480px) { .x-wide { display: none; } .x-narrow { display: inline; } .lane-chart { margin-right: 12px; } }
+
+/* /weekends: the rule behind the jump chips folds away so the first lane reaches the first screen */
+.why { align-self: center; font-size: 16px; }
+.why summary { cursor: pointer; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; min-height: 44px; display: flex; align-items: center; list-style: none; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary:hover, .why summary:focus-visible { color: var(--ink); }
+.why[open] { flex-basis: 100%; }
+.why p { margin: 0; }
+.nowrap { white-space: nowrap; }
+
+/* Greek letters and tickers keep their case inside uppercase labels (κ must not become K, NVDAx not NVDAX) */
+.lc { text-transform: none; }
+table.t td.txt { text-align: left; min-width: 12ch; }
+table.t th.txt { text-align: left; }
