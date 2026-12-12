@@ -20,5 +20,22 @@
  },
  "sealButtonDisabledBeforeWalletConnected": true,
  "pageSaid": "Sealed on devnet. Your transaction \u00b7 find it on the ledger. It is scored after the bell, by the same yardstick as the desk's call.",
- "found": "A wallet that already holds an authorised account connects synchronously; a connect() fired in the same React commit emitted its event before the provider listened. Fixed by connecting one tick later (web/SealMine.tsx)."
+ "found": "A wallet that already holds an authorised account connects synchronously; a connect() fired in the same React commit emitted its event before the provider listened. Fixed by connecting one tick later (web/SealMine.tsx).",
+ "liveRun": {
+  "base": "https://weekend-desk.vercel.app",
+  "signature": "3VKT7wnibBZzWeDfoN66iamc7fZB1NnGQZemT8zyJDcazDtxPuZ9w8eA4vcFXr9DQLN7KnTBL8b76xaQagYyYkXv",
+  "explorer": "https://explorer.solana.com/tx/3VKT7wnibBZzWeDfoN66iamc7fZB1NnGQZemT8zyJDcazDtxPuZ9w8eA4vcFXr9DQLN7KnTBL8b76xaQagYyYkXv?cluster=devnet",
+  "chain": {
+   "slot": 532159984,
+   "blockTimeUtc": "2026-12-12T05:36:08.000Z",
+   "err": null,
+   "logs": [
+    "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+    "Program log: Memo (len 43): \"wd1u|2026-W50|SPYx:up,NVDAx:flat,TSLAx:down\"",
+    "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 30553 of 202850 compute units"
+   ]
+  },
+  "pageSaid": "Sealed on devnet. Your transaction \u00b7 find it on the ledger. It is scored after the bell, by the same yardstick as the desk's call.",
+  "note": "the same browser run against the deployed Vercel site (production build, server-side blockhash and status routes)"
+ }
 }
