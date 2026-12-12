@@ -1,0 +1,159 @@
+{
+ "ranAt": "2026-12-12T02:36:04.221Z",
+ "key": {
+  "plan": "Other",
+  "rateLimitPerMinute": 500,
+  "monthlyTotal": 500000,
+  "usedThisMonth": 21249
+ },
+ "rwas": {
+  "id": "nvidia",
+  "tokens": 14,
+  "xstockCoinId": "nvidia-xstock",
+  "solanaMintMatches": true
+ },
+ "pools": {
+  "withFlag": {
+   "pools": 200,
+   "pages": 10
+  },
+  "withoutFlag": {
+   "pools": 200,
+   "pages": 10
+  },
+  "onlyWithFlag": 0,
+  "onlyWithoutFlag": 0,
+  "page11": {
+   "status": 200,
+   "rows": 20
+  }
+ },
+ "poolOhlcv": {
+  "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+  "name": "NVDAx / USDC",
+  "candles": 48,
+  "lastLabel": "2026-12-12T02:00:00.000Z",
+  "now": "2026-12-12T02:36:20.000Z",
+  "currentHourStart": "2026-12-12T02:00:00.000Z",
+  "order": "newest-first"
+ },
+ "label": {
+  "inProgressCandle": {
+   "label": "2026-12-12T02:00:00.000Z",
+   "close": 128.706232652934,
+   "latestTradeAt": "2026-12-12T02:36:10.000Z",
+   "latestTradePx": 128.70623265293403,
+   "devBps": 0
+  },
+  "tradeWindow": [
+   "2026-12-12T01:15:27.000Z",
+   "2026-12-12T02:36:10.000Z"
+  ],
+  "tradesRead": 300,
+  "candlesCompared": 1,
+  "closeMatchesIfStartLabel": 1,
+  "closeMatchesIfEndLabel": 0,
+  "verdict": "START (a candle labelled L covers [L, L+1h); fetch converts to candle end = L + 3600)",
+  "rows": [
+   {
+    "label": "2026-12-12T01:00:00.000Z",
+    "close": 128.52362911574426,
+    "volume": 38336.842411072794,
+    "lastTradeIfStart": 128.52362911574426,
+    "lastTradeIfEnd": null,
+    "closeDevBpsIfStart": 0,
+    "closeDevBpsIfEnd": null,
+    "volIfStart": 26837.66,
+    "volIfEnd": 0
+   }
+  ]
+ },
+ "wrongSide": {
+  "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+  "name": "SI / NVDAx",
+  "closeWithTokenMint": 128.91027267212928,
+  "closeDefault": 0.015086493220901892,
+  "nvdaxUsdcPoolClose": 128.706232652934
+ },
+ "tokenOhlcv": {
+  "candles": 48,
+  "lastClose": 128.706232652934
+ },
+ "walletBalances": {
+  "address": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+  "rows": 50,
+  "xstockRow": {
+   "network": "solana",
+   "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "token_type": "spl",
+   "name": "NVIDIA xStock",
+   "symbol": "NVDAx",
+   "decimals": 8,
+   "coingecko_coin_id": "nvidia-xstock",
+   "balance_raw": "103422769387",
+   "balance": "1034.22769387",
+   "price_usd": "128.7087784386",
+   "value_usd": "133114.183105378",
+   "h24_price_change_percentage": "3.4468392065",
+   "total_reserve_in_usd": "4016296.5"
+  },
+  "rowKeys": [
+   "network",
+   "address",
+   "token_type",
+   "name",
+   "symbol",
+   "decimals",
+   "coingecko_coin_id",
+   "balance_raw",
+   "balance",
+   "price_usd",
+   "value_usd",
+   "h24_price_change_percentage",
+   "total_reserve_in_usd"
+  ],
+  "topKeys": [
+   "wallet_address",
+   "total_value_usd",
+   "total_holdings",
+   "networks",
+   "balances"
+  ]
+ },
+ "solRange": {
+  "points": 48,
+  "medianGapMin": 60
+ },
+ "xstockCoinRange": {
+  "id": "nvidia-xstock",
+  "points": 48,
+  "lastPrice": 128.25405625065676
+ },
+ "rwasMarketChart": {
+  "keys": [
+   "tokenized_prices",
+   "tokenized_market_caps",
+   "tokenized_total_volumes"
+  ],
+  "points": 49,
+  "lastPrice": 128.20075593299907
+ },
+ "distinctEndpoints": [
+  "/key",
+  "/rwas/{id}",
+  "/onchain/networks/{network}/tokens/{token}/pools",
+  "/onchain/networks/{network}/pools/{pool}/ohlcv/{timeframe}",
+  "/onchain/networks/{network}/pools/{pool}/trades",
+  "/onchain/networks/{network}/tokens/{token}/ohlcv/{timeframe}",
+  "/onchain/wallets/{address}/balances",
+  "/coins/{id}/market_chart/range",
+  "/rwas/{id}/market_chart"
+ ],
+ "distinctEndpointCount": 9,
+ "calls": {
+  "requests": 33,
+  "ok": 33,
+  "http429": 0,
+  "other": 0
+ }
+}
