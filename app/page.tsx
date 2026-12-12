@@ -63,6 +63,9 @@ export default async function CallPage() {
               xStocks trade on Solana for <strong>{darkHours.toFixed(1)} hours</strong> while the NYSE is shut. The desk splits the weekend move into the
               part <strong>SOL explains</strong> and the rest, <strong>seals</strong> a call on Solana, and scores it 30 minutes after the open, by a rule whose hash went on Solana devnet before the backtest was recorded and before this call.
             </p>
+            <p className="hero-user">
+              <span className="hu-who">Hold TSLAx or NVDAx over the weekend?</span> <Link href="/me">My exposure</Link> prices the desk&apos;s call band in dollars on the xStocks any Solana wallet holds (CoinGecko wallet balances): the sealed call once it is on chain, the latest replay until then. No call, no dollar figure.
+            </p>
           </div>
           <SealBox call={call} status={status} bt0={bt0} error={error} keyed={rpc.keyed} />
         </div>

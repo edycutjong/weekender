@@ -48,7 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* ------------------------------------------------------------------ margin strip + nav */
 .margin {
   background: var(--paper-2); border-bottom: 1px solid var(--rule-2);
-  font-family: var(--font-data), monospace; font-size: 16px; letter-spacing: 0.06em; color: var(--muted);
+  font-family: var(--font-data), monospace; font-size: 16px; letter-spacing: 0.06em; color: var(--ink); /* muted on paper-2 is 4.47:1, under AA 4.5 (P2a contrast check) */
 }
 .margin .wrap { display: flex; gap: 16px; justify-content: space-between; align-items: center; min-height: 34px; flex-wrap: wrap; }
 .margin .attr { color: var(--ink); }
@@ -104,6 +104,9 @@ a:hover { text-decoration-thickness: 2px; }
 .hero h1 .bell { color: var(--after); display: block; font-size: .72em; margin-top: 6px; }
 .hero-sub { font-size: 18px; margin: 12px 0 0; max-width: 64ch; }
 .hero-sub strong { font-weight: 600; }
+.hero-user { font-size: 18px; margin: 14px 0 0; max-width: 64ch; padding: 10px 14px; border-left: 4px solid var(--before); background: var(--paper-2); }
+.hero-user .hu-who { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.02em; text-transform: uppercase; }
+.hero-user a { font-weight: 600; }
 .hero-strip { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 0; margin-top: 16px; border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 88%, white); }
 .hs-cell { padding: 12px 16px 10px; min-width: 0; }
 .hs-cell + .hs-cell { border-left: 1px solid var(--rule-2); }
