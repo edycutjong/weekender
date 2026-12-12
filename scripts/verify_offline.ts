@@ -5,6 +5,7 @@
 //  4. data/kappa-inputs.csv equals the recomputed rows byte for byte, and κ refitted from the CSV's own columns equals the headline κ.
 //  5. Every recorded desk call memo in data/chain/ (and data/calls/): the call JSON's sha256 and memoBody(json) reproduce the memo; if
 //     the input snapshot is present, the rule re-run on it reproduces the call JSON byte for byte.
+//     A wd1rec record memo: its rule hash = RULE.md, and its backtest hash = data/backtest.json (else: an earlier version, info).
 //  6. The backtest's own call for a sealed block equals the sealed call's memo body (the backtest and the seal run the same rule).
 // Exit code 0 only when every check passes.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -85,6 +86,14 @@ for (const dir of chainDirs) {
     const tx = JSON.parse(readFileSync(`${dir}/${f}`, "utf8"));
     for (const memo of memosInTx(tx)) {
       const pm = parseMemo(memo);
+      if (pm.kind === "record") {
+        // wd1rec|<rule sha256>|<backtest.json sha256>: a timestamp of a backtest result under a rule
+        check(`${cluster} wd1rec record memo: rule hash = RULE.md`, pm.ruleSha256 === rule.sha256);
+        const now = sha256Hex(readFileSync("data/backtest.json"));
+        if (pm.backtestSha256 === now) check(`${cluster} wd1rec record memo: backtest sha256 = data/backtest.json (this exact file was on chain at that block time)`, true, now.slice(0, 16));
+        else console.log(`info  ${cluster} wd1rec ${f.slice(0, 20)}…: commits an earlier data/backtest.json (${pm.backtestSha256.slice(0, 16)}); see git history`);
+        continue;
+      }
       if (pm.kind !== "call") continue;
       if (!/^\d{4}-W\d{2}$/.test(pm.blockId)) { console.log(`info  ${cluster} ${pm.blockId}: K4 memo-size test (call-shaped, not a block), skipped`); continue; }
       const base = callFiles[`${cluster}:${pm.blockId}`];
