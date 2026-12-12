@@ -61,12 +61,12 @@ export default async function CallPage() {
             <h1>The call for {dayLabel(bt0.open)}<span className="bell">Bell {hm(bt0.open)} UTC · {hm(bt0.open, 7)} WIB</span></h1>
             <p className="hero-sub">
               xStocks trade on Solana for <strong>{darkHours.toFixed(1)} hours</strong> while the NYSE is shut. The desk splits the weekend move into the
-              part <strong>SOL explains</strong> and the rest, <strong>seals</strong> a call on Solana, and scores it 30 minutes after the open, by a rule hashed on chain before the backtest was recorded and before this call.
+              part <strong>SOL explains</strong> and the rest, <strong>seals</strong> a call on Solana, and scores it 30 minutes after the open, by a rule whose hash went on Solana devnet before the backtest was recorded and before this call.
             </p>
-            <HeroStrip shown={shown} />
           </div>
           <SealBox call={call} status={status} bt0={bt0} error={error} keyed={rpc.keyed} />
         </div>
+        <HeroStrip shown={shown} />
       </section>
 
       {call && <LiveTable call={call} />}
@@ -85,7 +85,7 @@ export default async function CallPage() {
           <span className="lg"><i className="i-band" /> sealed 80% band</span>
           <span className="lg"><i className="i-floor" /> no-call floor (price noise)</span>
           <span className="lg"><i className="i-stretch" /> from the bell: time drawn <span className="x-wide">4×</span><span className="x-narrow">10×</span> wider</span>
-          <span className="lg lg-key"><b>WEEKEND</b> move while the NYSE was shut · <b>CALL</b> the rule&apos;s number for the move from Sunday 22:00 UTC to 30 min after the open, with its 80% band · <b>OPEN</b> what happened · <b>RIGHT/WRONG WAY</b> the direction · 100 bps = 1%</span>
+          <span className="lg lg-key"><b>WEEKEND</b> move while the NYSE was shut · <b>CALL</b> the rule&apos;s number for the move from Sunday 22:00 UTC to 30 min after the open, with its 80% band · <b>OPEN</b> what happened · <b>RIGHT/WRONG WAY</b> the direction · bps are log-return basis points (100 ≈ 1%)</span>
         </div>
         {(() => {
           const tk = web.tickers.reduce((a, b) => (Math.abs(shown.items[b]?.S ?? 0) > Math.abs(shown.items[a]?.S ?? 0) ? b : a));
@@ -96,11 +96,11 @@ export default async function CallPage() {
 
       <section className="sheet" aria-labelledby="rec-h">
         <div className="sheet-h"><h2 id="rec-h">The backtest</h2><span className="stamp stamp-sm st-replay">replayed — none sealed at the time</span><span className="note">{bt.weekends.evaluated} weekends × {bt.kappa.tickers} tickers, replayed by rule v1 · <Link href="/method">method →</Link></span></div>
-        <p className="claim">{String(bt.claim).replace(/\.$/, "")}.</p>
+        <p className="claim">{String(bt.claim).replace(/\.$/, "").replace(/(^|[\s(\[,])-(\d)/g, "$1−$2")}.</p>
         <p className="prose" style={{ marginTop: -4 }}>What is measured: the xStock pool-aggregate repricing between Sunday 22:00 UTC and the first clean hour ≥ 30 min after Monday&apos;s US cash open. It is not the NYSE print, and the CME futures reopen (Sunday 23:00 UTC in winter) falls inside it.</p>
         <p className="prose muted">κ is the share of the weekend move that the Monday open gives back. The published headline is the decomposition and the sealed record, because the backtest says the forecast alone does not earn the lead: it beats none of the three baselines, and the rule abstains on {pct(bt.k6.abstainRate)} of ticker-weekends.</p>
         <div className="cols">
-          <div className="cell"><div className="k">Return rate <span className="lc">κ</span></div><div className="big">{k.value.toFixed(2)}<small> [{k.lo.toFixed(2)}, {k.hi.toFixed(2)}]</small></div><p>95% weekend-clustered bootstrap, {bt.bootstrap.resamples.toLocaleString("en")} resamples.</p></div>
+          <div className="cell"><div className="k">Return rate <span className="lc">κ</span></div><div className="big">{neg(k.value.toFixed(2))}<small> [{neg(k.lo.toFixed(2))}, {neg(k.hi.toFixed(2))}]</small></div><p>95% weekend-clustered bootstrap, {bt.bootstrap.resamples.toLocaleString("en")} resamples.</p></div>
           <div className="cell"><div className="k">Error of the deployed call</div><div className="big">{dp.deployed.toFixed(1)}<small> bps MAE</small></div><p>vs no move {dp.b0.toFixed(1)} · back to Friday {dp.b1.toFixed(1)} · unsplit {dp.b2.toFixed(1)}. Beats none.</p></div>
           <div className="cell"><div className="k">Calls made</div><div className="big">{bt.k6.nonAbstained}<small> of {bt.k6.evaluatedRows}</small></div><p>The rule says NO CALL when its number is inside that ticker&apos;s price-noise floor.</p></div>
           <div className="cell"><div className="k">Direction right</div><div className="big">{pct(hr.value)}</div><p className="data" style={{ fontSize: 16 }}>[{pct(hr.lo)}, {pct(hr.hi)}]</p><p>On the {bt.k6.nonAbstained} calls made. In the 80% band: {pct(bt.inBand.pooled.value)} of {bt.inBand.pooled.n}.</p></div>
@@ -136,6 +136,30 @@ export default async function CallPage() {
   );
 }
 
+/** log-return bps → simple %, the conversion every % on the site uses */
+const neg = (x: string) => x.replace(/^-/, "−");
+const pctOf = (b: number) => `${b >= 0 ? "+" : "−"}${(Math.abs(Math.exp(b / 1e4) - 1) * 100).toFixed(1)}%`;
+
+/** The front ticker's trace in miniature: steel pen to the bell, vermilion after, post-bell hours 4× wider (same scale as the roll). */
+function MiniTrace({ w, tk }: { w: ReturnType<typeof frontReplay>["weekend"]; tk: string }) {
+  const it = w.items[tk];
+  const W = 600, H = 96, n = w.hours, kBell = (Date.parse(w.open) - Date.parse(w.F)) / 3600e3, kP = Math.ceil(kBell) - 1, total = kP + (n - 1 - kP) * 4;
+  const X = (k: number) => 6 + ((k <= kP ? k : kP + (k - kP) * 4) / total) * (W - 12);
+  const vals = [...it.trace.filter((v): v is number => v !== null), 0];
+  const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.08 + 5;
+  const Y = (v: number) => H - ((v - lo + pad) / (hi - lo + 2 * pad)) * H;
+  const seg = (a: number, b: number) => { let d = "", pen = false; for (let k = a; k <= b; k++) { const v = it.trace[k]; if (v === null) { pen = false; continue; } d += `${pen ? "L" : "M"}${X(k).toFixed(1)} ${Y(v).toFixed(1)} `; pen = true; } return d; };
+  return (
+    <svg className="mini-trace" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${tk} ${w.id}: ${fmtBps(it.rBps, 0)} bps while the NYSE was shut, then ${fmtBps(it.S, 0)} bps from the anchor to 30 min after the open`}>
+      <line x1="0" x2={W} y1={Y(0)} y2={Y(0)} className="mt-zero" />
+      <rect x={X(it.kA)} y="0" width={X(it.kO) - X(it.kA)} height={H} className="mt-zone" />
+      <line x1={X(kBell)} x2={X(kBell)} y1="0" y2={H} className="mt-bell" />
+      <path d={seg(0, kP)} className="mt-before" />
+      <path d={seg(kP, n - 1)} className="mt-after" />
+    </svg>
+  );
+}
+
 function HeroStrip({ shown }: { shown: ReturnType<typeof frontReplay>["weekend"] }) {
   // Rule: the ticker with the largest |weekend move| on the front-page weekend.
   const tk = web.tickers.reduce((a, b) => (Math.abs(shown.items[b]?.rBps ?? 0) > Math.abs(shown.items[a]?.rBps ?? 0) ? b : a));
@@ -147,19 +171,24 @@ function HeroStrip({ shown }: { shown: ReturnType<typeof frontReplay>["weekend"]
     <div className="hero-strip">
       <div className="hs-cell">
         <div className="k">The split · <span className="lc">{tk}</span> · {shown.id}</div>
-        <div className="hs-big">{fmtBps(d.R, 0)}<small> bps while the NYSE was shut</small></div>
+        <div className="hs-big">{fmtBps(d.R, 0)}<small className="hs-unit">bps ({pctOf(d.R)}) while the NYSE was shut</small></div>
         <div className="hs-bar" role="img" aria-label={`${fmtBps(d.s, 0)} bps explained by SOL, ${fmtBps(d.rest, 0)} bps the rest`}>
           <span className="hs-sol" style={{ flexBasis: `${(100 * Math.abs(d.s)) / tot}%` }}>{fmtBps(d.s, 0)} SOL</span>
           <span className="hs-rest" style={{ flexBasis: `${(100 * Math.abs(d.rest)) / tot}%` }}>{fmtBps(d.rest, 0)} the rest</span>
         </div>
-        <p>Then <b className="data">{fmtBps(it.S, 0)} bps</b> by 30 min after the open{it.coinSnapBps !== null ? <> (CoinGecko&apos;s own {web.coinIds[tk]} price: <span className="data">{fmtBps(it.coinSnapBps, 0)}</span>)</> : null}. 100 bps = 1%.</p>
+        <p>Log-return bps; 100 ≈ 1%.</p>
+      </div>
+      <div className="hs-cell">
+        <div className="k">The pen change at the bell</div>
+        <MiniTrace w={shown} tk={tk} />
+        <p>Then <b className="data">{fmtBps(it.S, 0)} bps</b> ({pctOf(it.S)}) by 30 min after the open.</p>
       </div>
       <div className="hs-cell">
         <div className="k">Return rate <span className="lc">κ</span> · in-sample</div>
-        <div className="hs-big">{k.value.toFixed(2)}<small> [{k.lo.toFixed(2)}, {k.hi.toFixed(2)}] 95% CI</small></div>
-        <p>Share of the weekend move the Monday open gives back, over <b>N = {bt.kappa.n}</b> ticker-weekends ({bt.kappa.weekends} × {bt.kappa.tickers}). The interval spans 0. <Link href="/method#m-claim">How →</Link></p>
+        <div className="hs-big">{neg(k.value.toFixed(2))}<small className="hs-unit">[{neg(k.lo.toFixed(2))}, {neg(k.hi.toFixed(2))}] 95% CI · N = {bt.kappa.n}</small></div>
+        <p>Share of the weekend move the Monday open gives back, over {bt.kappa.n} ticker-weekends ({bt.kappa.weekends} × {bt.kappa.tickers}). The interval spans 0. <Link href="/method#m-claim">How →</Link></p>
       </div>
-      <p className="hs-src">CoinGecko calls behind both: <code>/onchain/networks/solana/pools/&#123;pool&#125;/ohlcv/hour</code> · <code>/coins/solana/market_chart/range</code> · <code>/coins/&#123;id&#125;/market_chart/range</code></p>
+      <p className="hs-src">{tk} is picked by rule: the largest weekend move on the latest weekend with a call.{it.coinSnapBps !== null ? <> CoinGecko&apos;s own {web.coinIds[tk]} price moved <span className="data">{fmtBps(it.coinSnapBps, 0)}</span> over the same hours as the {fmtBps(it.S, 0)}: a check on our pool stitching (both are on-chain prices), not on the NYSE.</> : null}<br />CoinGecko calls behind all three: <code>/onchain/networks/solana/pools/&#123;pool&#125;/ohlcv/hour</code> · <code>/coins/solana/market_chart/range</code> · <code>/coins/&#123;id&#125;/market_chart/range</code></p>
     </div>
   );
 }
@@ -188,7 +217,7 @@ function SealBox({ call, status, bt0, error, keyed }: { call: LiveCall | null; s
           <Countdown iso={bt0.A} passed="anchor passed — the seal lands from the chain" />
           <div className="row"><span className="k">Bell</span><span className="data">Mon {bt0.open.slice(8, 10)} Dec {bt0.open.slice(11, 16)} UTC · {hm(bt0.open, 7)} WIB</span></div>
           <Countdown iso={bt0.open} passed="the bell has rung" />
-          <p className="muted" style={{ fontSize: 16, margin: 0 }}>Computed from CoinGecko rows ending at the anchor (<code>/ohlcv/hour</code> per pool, <code>/coins/solana/market_chart/range</code>), sealed on mainnet by the desk <a href={`https://explorer.solana.com/address/${DESK.mainnet}`} target="_blank" rel="noopener" className="data">{DESK.mainnet.slice(0, 4)}…{DESK.mainnet.slice(-4)}</a>. Read from the chain every 30 s{keyed ? "" : " (public RPC)"}.</p>
+          <p className="muted" style={{ fontSize: 16, margin: 0 }}>Computed from CoinGecko rows ending at the anchor (<code>/ohlcv/hour</code> per pool, <code>/coins/solana/market_chart/range</code>), {status === "pending" || status === "due" || status === "missed" ? "to be sealed on mainnet by the desk" : "sealed on mainnet by the desk"} <a href={`https://explorer.solana.com/address/${DESK.mainnet}`} target="_blank" rel="noopener" className="data">{DESK.mainnet.slice(0, 4)}…{DESK.mainnet.slice(-4)}</a>. Read from the chain every 30 s{keyed ? "" : " (public RPC)"}.</p>
         </>
       )}
       {error && <p className="muted" style={{ fontSize: 16, margin: 0 }}>Chain read failed ({error}); showing what is committed.</p>}
