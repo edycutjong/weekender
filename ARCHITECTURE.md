@@ -12,8 +12,8 @@ flowchart LR
     W["/onchain/wallets/{address}/balances"]
   end
   subgraph Engine["Engine (lib/, scripts/)"]
-    F["scripts/fetch.ts"] --> ST["lib/stitch.ts: one series per ticker"]
-    ST --> Q["lib/quality.ts: stale + outlier gates"]
+    F["scripts/fetch.ts"] --> ST["lib/stitch.ts: one series per ticker, 2% outlier gate"]
+    ST --> Q["lib/quality.ts: stale gate, level shifts, F/A/O availability"]
     Q --> R["lib/rule.ts: RULE.md v1, walk-forward"]
     R --> C["lib/canonical.ts: call JSON + sha256"]
   end
@@ -58,5 +58,5 @@ sequenceDiagram
   Note over SOL,W: NYSE bell, then first clean hour O
   E->>CG: outcome hour
   E->>SOL: getTransaction (signer, blockTime < bell)
-  E->>W: score vs B0 / B1 / B2; SEALED becomes OPENED
+  E->>W: score vs B0 / B1 / B2; SEALED becomes SCORED
 ```

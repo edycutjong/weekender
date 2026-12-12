@@ -1,0 +1,7 @@
+pnpm test (2026-12-12, commit fc4a960):
+
+ Test Files  19 passed (19)
+      Tests  164 passed (164)
+   Start at  17:12:41
+
+pnpm typecheck: exit 0 (tsc --noEmit, no output)

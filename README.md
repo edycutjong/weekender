@@ -4,7 +4,7 @@
   <p><em>The NYSE is closed, the tokens aren't. A call for Monday's open, made from weekend xStock trading, to be sealed on Solana before the bell and scored after it.</em></p>
   <img src="docs/assets/readme-hero-animated.svg" alt="Weekend Desk: the chart roll for 2026-W47 NVDAx, replayed by the frozen rule v1, not on chain. A steel-blue pen draws the weekend while the NYSE is shut, the call is fixed at Sunday's 22:00 UTC anchor, and after Monday's bell the pen runs vermilion to the open, stamped WRONG WAY · OUT OF BAND." width="100%">
 
-  <p><strong>Status 2026-12-12:</strong> the frozen rule, the backtest record and a full seal-to-score rehearsal are on Solana <strong>devnet</strong>. The 2026-W50 call is <strong>not sealed yet</strong>: it is signed on mainnet by a human on Sunday 13 Dec at 22:15–22:45 UTC, and this page is updated after that. Every number below is printed by a script in this repo.</p>
+  <p><strong>Status 2026-12-12:</strong> the frozen rule, the backtest record and a full seal-to-score rehearsal are on Solana <strong>devnet</strong>. The 2026-W50 call is <strong>not sealed yet</strong>: it is signed on mainnet by a human on Sunday 13 Dec at 22:15–22:45 UTC, and this page is updated after that. Every number below is printed by a script or log in this repo, or is marked as a manual check.</p>
 
   <br/>
 
@@ -27,10 +27,10 @@
 ## 📸 See it in Action
 
 <p align="center">
-  <a href="https://weekend-desk.vercel.app/weekends?w=2026-W47"><img src="docs/broll.gif" alt="The live /weekends page replaying 2026-W47 at its own replay speed (the weekend's 68 hours in 2.6 seconds): two of the six pens (SPYx, QQQx) draw the weekend in steel blue while the NYSE is shut, pass the anchor where the call is fixed, and turn vermilion for the hour of Monday's bell; each lane then shows its call, its band and the open 30 minutes after the bell, both stamped WRONG WAY · OUT OF BAND." width="100%"></a>
+  <a href="https://weekend-desk.vercel.app/weekends?w=2026-W47"><img src="docs/broll.gif" alt="The live /weekends page replaying 2026-W47 at its own replay speed (the weekend from Friday's close to two hours after the outcome hour in 2.6 seconds): two of the six pens (SPYx, QQQx) draw the weekend in steel blue while the NYSE is shut, pass the anchor where the call is fixed, and turn vermilion for the hour of Monday's bell; each lane then shows its call, its band and the open 30 minutes after the bell, both stamped WRONG WAY · OUT OF BAND." width="100%"></a>
 </p>
 
-A real capture of the live site, played at the page's own replay speed (the weekend's 68 hours in 2.6 s, no speed-up added): [`/weekends?w=2026-W47`](https://weekend-desk.vercel.app/weekends?w=2026-W47), two of its six lanes (SPYx, QQQx). That weekend is the one the page's own "Largest model error" chip points to, picked by the rule, not by hand. It is a replay by the frozen rule v1 (not sealed at the time), and every call on it went the wrong way.
+A real capture of the live site, played at the page's own replay speed (the weekend from Friday's close to two hours after the outcome hour, in 2.6 s, eased, with post-bell hours drawn 4× wider): [`/weekends?w=2026-W47`](https://weekend-desk.vercel.app/weekends?w=2026-W47), two of its six lanes (SPYx, QQQx). That weekend is the one the page's own "Largest model error" chip points to, picked by the rule, not by hand. It is a replay by the frozen rule v1 (not sealed at the time), and every call on it went the wrong way.
 
 <p align="center">
   <img src="docs/screenshots/call-pending.png" alt="The front page on 2026-12-12: the call for Monday 14 Dec, stamped NOT YET SEALED with the countdown to the Sunday 22:00 UTC anchor and the NYSE bell; below it the NVDAx weekend split (+652 bps, of which +102 SOL and +550 the rest) and the in-sample return rate κ = 0.06 with its 95% interval [−0.67, 1.13]." width="100%">
@@ -45,12 +45,12 @@ The second screenshot is the product's own `/ledger` verifier: it recomputes eac
 ## 💡 The Problem & Solution
 
 ### The Problem
-Tokenized stocks on Solana (xStocks) trade all weekend while the NYSE is shut. A weekend move in TSLAx or NVDAx mixes news about the company with plain crypto beta, because only crypto-native traders are awake. People read the weekend number as news, and we found no published measure of how much of it survives Monday's open (we searched CoinGecko's docs and recipes: that is "we found none", not "none exists").
+Tokenized stocks on Solana (xStocks) trade all weekend while the NYSE is shut. A weekend move in TSLAx or NVDAx mixes news about the company with plain crypto beta, because only crypto-native traders are awake. People read the weekend number as news, and we found no published measure of how much of it survives Monday's open ("we found none", not "none exists").
 
 ### The Solution
-Weekend Desk keeps a record instead of an opinion. A rule frozen in [`RULE.md`](RULE.md) before any real-data call splits each weekend move into the part explained by SOL while the NYSE was dark and the rest, then calls the move from Sunday 22:00 UTC to 30 minutes after Monday's bell, with an 80% band, or says **NO CALL** when its model is smaller than the noise in the data. The call and the sha256 of its canonical JSON go into one Solana Memo transaction before the bell; after the open the page reads that memo back and scores it against three naive baselines. Anyone can recompute the hash in a browser. Backtested weekends are always labelled "replayed by the frozen rule, not sealed at the time".
+Weekend Desk keeps a record instead of an opinion. A rule frozen in [`RULE.md`](RULE.md) before the rule was ever run on real data splits each weekend move into the part explained by SOL while the NYSE was dark and the rest, then calls the move from Sunday 22:00 UTC to 30 minutes after Monday's bell, with an 80% band, or says **NO CALL** when its model is smaller than the noise in the data. The call and the sha256 of its canonical JSON go into one Solana Memo transaction before the bell; after the open the page reads that memo back and scores it against three naive baselines. Anyone can recompute the hash in a browser. Backtested weekends are always labelled "replayed by the frozen rule, not sealed at the time".
 
-What the data said (`pnpm backtest`, 49 evaluated weekends × 6 tickers = 294 rows, 2026-W01 → 2026-W49, printed whatever it was): the return rate κ = 0.057 with 95% interval [−0.67, 1.13], so the data **cannot tell κ from 0**; the deployed rule's mean absolute error is 166.6 bps against 164.3 for "no move", 176.0 for "back to Friday" and 164.6 for the unsplit weekend move, so it **beats none of them**; and it abstains on 83.3% of ticker-weekends. The headline therefore leads with the decomposition and the sealed record, not the forecast (the switch conditions were written down before the numbers existed and are stored in `data/backtest.json` under `headline.rule`).
+What the data said (`pnpm backtest`, 49 evaluated weekends × 6 tickers = 294 rows, 2026-W01 → 2026-W49, printed whatever it was): the return rate κ = 0.057 with 95% interval [−0.67, 1.13], so the data **cannot tell κ from 0**; the deployed rule's mean absolute error is 166.6 bps against 164.3 for "no move", 176.0 for "back to Friday" and 164.6 for the unsplit weekend move, so it does not beat "no move" or the unsplit move, and its 9.4 bps lower error than "back to Friday" (95% CI [−22.6, 3.4]) is not distinguishable from 0; and it abstains on 83.3% of ticker-weekends. The headline therefore leads with the decomposition and the sealed record, not the forecast (the switch conditions come from the pre-build spec, which is not published here, and are stored in `data/backtest.json` under `headline.rule`).
 
 ## 🏗️ Architecture & Tech Stack
 
@@ -76,15 +76,15 @@ CoinGecko is the engine: the weekend series does not exist anywhere else in usab
 
 | Endpoint | Used for | Where |
 |---|---|---|
-| `/rwas/{id}?tokens=true` | issuer → Solana mint list for each xStock | [`scripts/spike.ts`](scripts/spike.ts), [`lib/tickers.ts`](lib/tickers.ts) |
-| `/onchain/networks/solana/tokens/{mint}/pools` | every eligible USDC/USDT/SOL-quoted pool per token, paged to exhaustion | [`lib/cg.ts`](lib/cg.ts), [`scripts/fetch.ts`](scripts/fetch.ts) |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | the price series: hourly candles per pool, paged by time (`before_timestamp`) back to June 2025, stitched into one series per ticker | [`lib/stitch.ts`](lib/stitch.ts) |
-| `/onchain/networks/solana/pools/{pool}/trades` | measured that a candle's label is its START (an in-progress candle's close matched the latest trade) | [`scripts/spike.ts`](scripts/spike.ts), [`docs/receipts/spike.json`](docs/receipts/spike.json) |
-| `/coins/solana/market_chart/range` | hourly SOL, the "crypto beta" leg of the decomposition | [`lib/cg.ts`](lib/cg.ts) |
+| `/rwas/{id}?tokens=true` | issuer → Solana mint list for each xStock | [`scripts/fetch.ts:136`](scripts/fetch.ts), [`scripts/spike.ts:32`](scripts/spike.ts) |
+| `/onchain/networks/solana/tokens/{mint}/pools` | every USDC/USDT/SOL-quoted pool per token, paged up to 100 pages (2,000 pools; 5 of 6 tickers hit that cap, dead pools sort last) | [`scripts/fetch.ts:41`](scripts/fetch.ts); the HTTP client is [`lib/cg.ts`](lib/cg.ts) |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/hour` | the price series: hourly candles per pool, paged by time (`before_timestamp`) back to June 2025, stitched into one series per ticker | fetched in [`scripts/fetch.ts:77`](scripts/fetch.ts), stitched in [`lib/stitch.ts`](lib/stitch.ts) |
+| `/onchain/networks/solana/pools/{pool}/trades` | measured that a candle's label is its START (an in-progress candle's close matched the latest trade: one candle, one pool) | [`scripts/spike.ts`](scripts/spike.ts), [`docs/receipts/spike.json`](docs/receipts/spike.json) |
+| `/coins/solana/market_chart/range` | hourly SOL, the "crypto beta" leg of the decomposition | [`scripts/fetch.ts:116`](scripts/fetch.ts), [`lib/rawstore.ts:68`](lib/rawstore.ts) |
 | `/coins/{id}/market_chart/range` | CoinGecko's own xStock coin series as an independent check on the pool stitching (median deviation 12–22 bps, p90 33–67) | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
-| `/onchain/wallets/{address}/balances` | `/me`: a wallet's xStock holdings × the call's band, shown as dollars only when the call has a band | [`app/api/me`](app/api/me), [`lib/outside.ts`](lib/outside.ts) |
+| `/onchain/wallets/{address}/balances` | `/me`: a wallet's xStock holdings × the call's band, shown as dollars only when the call has a band | [`app/api/me/route.ts:35`](app/api/me/route.ts) |
 
-The spike hit 9 distinct endpoints, 33/33 OK; the full fetch was 1,347 requests with 0 × 429 ([`docs/receipts/spike.json`](docs/receipts/spike.json), [`killtest.md`](docs/receipts/killtest.md)). The key's rate limit is 500 requests per minute. Data by CoinGecko API is printed on every page, share card and video frame that shows data.
+The spike hit 9 distinct endpoints (three more than the table: `/key`, `/tokens/{token}/ohlcv`, `/rwas/{id}/market_chart`), 33/33 OK ([`docs/receipts/spike.json`](docs/receipts/spike.json)); run 3, the fetch the backtest uses, was 1,347 requests (1,011 + 336), all HTTP 200, 0 × 429 ([`logs/fetch-run3a.log`](logs/fetch-run3a.log), [`logs/fetch-run3b.log`](logs/fetch-run3b.log); two earlier runs are in [`logs/README.md`](logs/README.md)). The key's rate limit is 500 requests per minute. Data by CoinGecko API is printed on every page, share card and will be on every video frame that shows data (the video is not recorded yet).
 
 ### A worked row of `data/kappa-inputs.csv`
 Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each column is defined in [`RULE.md`](RULE.md) §3–§4).
@@ -103,36 +103,36 @@ Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each
 
 Solana is the notary, not decoration: a call only counts if its transaction landed **before the NYSE bell** and was signed by the desk. No wallet is needed to read anything; every page is a read-only call.
 
-- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself, ≤ 220 bytes), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
-- **Seal path** ([`scripts/seal.ts`](scripts/seal.ts)): fetches the inputs twice, ≥ 10 minutes apart, refuses to sign if any input row at or before the anchor changed, sends the memo, then recovers safely if the process dies after sending (11/11 localnet crash-recovery checks).
+- **Memo program** (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`), formats in [`RULE.md`](RULE.md) §6: `wd1|<weekend>|<anchor>|<rule hash>|<TICKER:Ŝ:lo:hi or TICKER:NC,…>|sha256:<64 hex>` (the call itself: 163 bytes measured with all six NO CALL, 245 bytes with six tickers called on devnet, ≤ 260 worst case, [`tests/canonical.test.ts:58`](tests/canonical.test.ts)), `wd1rule|<sha256 of RULE.md>` (rule pre-registration), `wd1rec|<rule sha>|<backtest sha>` (record commitment), `wd1u|<weekend>|TICKER:up|down|flat,…` (a reader's own call).
+- **Seal path** ([`scripts/seal.ts`](scripts/seal.ts)): fetches the inputs twice, ≥ 10 minutes apart, refuses to sign if any input row at or before the anchor changed, sends the memo, and recovers if the process dies after sending (localnet rehearsal 11/11 checks, including a kill-after-broadcast run that finalises the same signature, [`data/rehearsal/`](data/rehearsal/)).
 - **Scoring** ([`scripts/score.ts`](scripts/score.ts), [`lib/score.ts`](lib/score.ts)): reads the memo back with `getTransaction`, takes the fee payer as the signer, and accepts only `blockTime` before the open. A seal after the anchor + 60 min is labelled "later information"; at or after the bell it is listed and never scored; an edited JSON whose hash does not match the memo withholds the score.
-- **Seal mine** (`/seal`): a reader signs their own `wd1u` memo from any Wallet Standard wallet; the page shows the exact memo before signing. Outside wallets are counted from the chain, never from a claim: **0 outside wallets so far** (the table's last row is a test-only wallet).
+- **Seal mine** (`/seal`): a reader signs their own `wd1u` memo from any Wallet Standard wallet; the page shows the exact memo before signing. Outside wallets are counted from the chain, never from a claim: **0 outside wallets so far** (rows 2 and 6 of the table are test-only wallets generated and funded by the desk).
 
 ### Receipts
 
-All six are **devnet**. No mainnet transaction exists yet: the 2026-W50 seal is a human-signed step on Sun 13 Dec, 22:15–22:45 UTC from desk `96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz`, and a mainnet row will be added after it lands. Raw receipts: [`docs/receipts/`](docs/receipts/), [`data/chain/`](data/chain/).
+All six are **devnet**. No mainnet Memo transaction exists yet (the desk's mainnet address was funded with 0.02 SOL by one plain transfer, [`3WBZaMK6…FhJp`](https://explorer.solana.com/tx/3WBZaMK6zMWSmcfkWDaszKuUo9XzSDWtwkr2kxJt6t8jB7iEJdJ1ERuEibBqsFnRYC7HRycbj4hq6QQrbErFhJp6), 2026-12-12 03:41:22Z, no memo): the 2026-W50 seal is a human-signed step on Sun 13 Dec, 22:15–22:45 UTC from desk `96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz`, and a mainnet row will be added after it lands. Raw receipts: [`docs/receipts/`](docs/receipts/), [`data/chain/`](data/chain/).
 
 | What | Signature | Slot | Block time (UTC) | Signer | Explorer |
 |---|---|---|---|---|---|
-| desk memo (first devnet tx, K4) | `3J5dXBdCRP…zgGLvp` | 532132086 | 2026-12-12 03:44:34Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet) |
+| desk K4 memo-size test (placeholder values −999, rule hash 00000000, not a call) | `3J5dXBdCRP…zgGLvp` | 532132086 | 2026-12-12 03:44:34Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet) |
 | tag transfer to the desk (K4, discovery check) | `5Z42YZW4iu…ejWxFX` | 532132095 | 2026-12-12 03:44:36Z | visitor `TAC2…qr2j` | [open](https://explorer.solana.com/tx/5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX?cluster=devnet) |
 | rule pre-registration `wd1rule|7c8c05db…` | `45LnuLUF8E…NJ7D3B` | 532132136 | 2026-12-12 03:44:46Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B?cluster=devnet) |
 | 2026-W49 replay seal `wd1|…` (rehearsal, late, never counted) | `3fHqWVtvMp…5sQWLs` | 532132164 | 2026-12-12 03:44:53Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3fHqWVtvMpmui5dF3Fk9Q63BVGdWdYcv3apZquX7CuUFKywxZNBgPcMsakwpNdv2NYjq7XLG1AAJ3G8kLx5sQWLs?cluster=devnet) |
 | backtest record `wd1rec|7c8c05db…|5f14d414…` | `32XqgJ9RJF…x2e8df` | 532138801 | 2026-12-12 04:11:26Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/32XqgJ9RJF2PAQNmqq2qT4RAWKNNsJgvyFnHieAXRJ1PaT8LrJCxnWycucRyAsMANNqXUDXqEkV3ovSDZKx2e8df?cluster=devnet) |
 | reader seal `wd1u|2026-W50|…` from a test-only browser wallet (code path, not an outside user) | `3rg89Tkstp…WEkcBt` | 532159036 | 2026-12-12 05:32:21Z | throwaway `J2dq…TBMC` | [open](https://explorer.solana.com/tx/3rg89TkstpHCMmFLDjU4WYJjaaJc9TY5jkNaKpw1PC6N4ADKvZzTQqPfASMPNpwgn3fhdtxFqeMydtTK4KWEkcBt?cluster=devnet) |
 
-`RULE.md` v1 (sha256 `7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602`) was first committed in `fda6d34`; GitHub's server-side push record is 2026-12-12 03:02:02Z, before the first real-data call and before the memo above that timestamps it. `data/backtest.json` sha256 `5f14d414…`, fixture `4592007b…`.
+`RULE.md` v1 (sha256 `7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602`) was first committed in `fda6d34`; GitHub's server-side push record is 2026-12-12 03:02:02Z, before the rule was first run on real data and before the memo above that timestamps it (the CoinGecko fetch, spike and count test that preceded the freeze, 02:33–02:49Z, computed counts and price noise only). `data/backtest.json` sha256 `5f14d414…`, fixture `4592007b…` (of the decompressed file).
 
 ## 📊 Engineering Rigor
 
 | Check | Result | Reproduce |
 |---|---|---|
-| Unit + integration tests | 164 passed, 19 files | `pnpm test` |
-| Typecheck | clean | `pnpm typecheck` |
+| Unit + integration tests | 164 passed, 19 files | `pnpm test` ([`docs/receipts/tests-2026-12-12.txt`](docs/receipts/tests-2026-12-12.txt)) |
+| Typecheck | clean (exit 0) | `pnpm typecheck` (same receipt) |
 | Backtest from the committed fixture | byte-identical `data/backtest.json`, 25.2 s | `pnpm backtest` |
 | Offline verify, no network | 28/28 checks | `pnpm verify` |
 | Clone → first page, zero config | 25.1 s (no API key needed) | `pnpm bench` ([`docs/receipts/bench-2026-12-12.md`](docs/receipts/bench-2026-12-12.md)) |
-| Live site | 10 routes 200; in-browser verify 3/3 MATCH | [`docs/receipts/web-p1d.md`](docs/receipts/web-p1d.md) |
+| Live site | 13 URLs 200 and in-browser verify 3/3 MATCH at the time of the receipt (earlier commit); `/seal` and `/me` re-checked 200 on 2026-12-12 | [`docs/receipts/web-p1d.md`](docs/receipts/web-p1d.md) |
 | Kill test (K1) | ≥ 40 evaluable weekends for all 6 tickers: 49 each | [`docs/receipts/killtest.md`](docs/receipts/killtest.md) |
 
 ### Attacks defeated
@@ -157,9 +157,9 @@ All six are **devnet**. No mainnet transaction exists yet: the 2026-W50 seal is 
 
 ### What we got wrong
 - **2026-12-12: we expected the rule to beat naive baselines. It does not.** Deployed MAE 166.6 bps vs 164.3 (no move), 176.0 (back to Friday), 164.6 (unsplit weekend move); no paired interval excludes 0. κ = 0.057 [−0.67, 1.13]. The rule was already frozen, so it was not tuned: we changed what the page leads with, as pre-stated.
-- **2026-12-12: the first real-data call abstains everywhere.** The replay of 2026-W49 gives NO CALL on all six tickers (|model| ≤ 19 bps against floors of 30–84 bps), and 83.3% of the backtest's ticker-weekends abstain.
-- **2026-12-12: the page could stop showing the sealed weekend on Monday before it was scored.** `upcomingBlock` rolled over to the next weekend too early; four outside reviewers found it in the architecture review, and it is fixed with tests in `00d4f8f` (the sealed weekend is held through Monday scoring).
-- **2026-12-12: our first devnet transaction waited on a closed faucet.** The public devnet faucet was closed and airdrops were rate-limited, so the K4 memo only landed after the desk was funded from another devnet wallet.
+- **2026-12-12: the replay of 2026-W49 abstains everywhere.** It gives NO CALL on all six tickers (|model| ≤ 19.01 bps against floors of 30–84 bps), and 83.3% of the backtest's ticker-weekends abstain.
+- **2026-12-12: the page could stop showing the sealed weekend on Monday before it was scored.** `upcomingBlock` rolled over to the next weekend too early; found in an automated review round, and fixed with tests in `00d4f8f` (the sealed weekend is held through Monday scoring).
+- **2026-12-12: our first devnet transaction waited on a closed faucet.** The public devnet faucet was closed to the agent (commit `925bf0a`), so the K4 memo only landed once the desk had been funded by hand.
 
 ## 🚀 Getting Started
 
