@@ -90,33 +90,35 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const S = Math.round(it.S);
   const called = it.status === "call" && it.shat !== null;
   const hit = called ? Math.sign(it.S) === Math.sign(it.shat!) : null;
+  const tot = Math.abs(d.s) + Math.abs(d.rest) || 1;
+  const pc = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${(Math.abs(x) / 100).toFixed(1)}%`;
   const big = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toLocaleString("en-US")}`;
   return new ImageResponse(
     <div style={{ width: 1200, height: 630, display: "flex", flexDirection: "column", background: C.bg, color: C.ink, position: "relative", fontFamily: "Sans" }}>
       <Grid />
       {head(`WEEKEND DESK · ${w.id} · REPLAYED BY THE FROZEN RULE`)}
-      <div style={{ display: "flex", flexDirection: "column", padding: "18px 40px 0" }}>
-        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 26, color: C.muted }}>Tokenized stocks trade on Solana all weekend. The NYSE doesn&apos;t.</div>
-        <div style={{ display: "flex", alignItems: "flex-end", marginTop: 8, gap: 34 }}>
-          <div style={{ display: "flex", fontFamily: "BS", fontWeight: 800, fontSize: 64, lineHeight: 1 }}>{tk}</div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontFamily: "BS", fontWeight: 600, fontSize: 24, color: C.before, letterSpacing: 2 }}>WEEKEND, NYSE SHUT</span>
-            <span style={{ fontFamily: "Mono", fontSize: 50, color: C.before, lineHeight: 1.05 }}>{big(d.R)} bps</span>
+      <div style={{ display: "flex", flexDirection: "column", padding: "14px 40px 0" }}>
+        <div style={{ display: "flex", fontFamily: "Sans", fontSize: 24, color: C.muted }}>Tokenized stocks trade on Solana all weekend. The NYSE doesn&apos;t.</div>
+        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", marginTop: 6 }}>
+          <span style={{ textTransform: "none" }}>{tk}</span><span>:&nbsp;</span><span style={{ color: C.before }}>{big(d.R)} bps</span><span style={{ fontSize: 34, color: C.before }}>&nbsp;({pc(d.R)})</span><span>&nbsp;while the NYSE was shut</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", fontFamily: "BS", fontWeight: 800, fontSize: 50, lineHeight: 1.04, textTransform: "uppercase", color: C.after }}>
+          <span>then {big(S)} bps</span><span style={{ fontSize: 34 }}>&nbsp;({pc(S)})</span><span>&nbsp;by 30 min after the open</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 12, gap: 26 }}>
+          <div style={{ display: "flex", width: 660, height: 44, border: `3px solid ${C.ink}`, fontFamily: "BS", fontWeight: 800, fontSize: 26, letterSpacing: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: `${(100 * Math.abs(d.s)) / tot}%`, fontSize: 22, whiteSpace: "nowrap", background: "#D3DFE8", color: C.before, borderRight: `3px solid ${C.ink}` }}>{big(d.s)} SOL</div>
+            <div style={{ display: "flex", alignItems: "center", paddingLeft: 14, flexGrow: 1, background: "#F2D6CC", color: C.after }}>{big(d.rest)} THE REST · WEEKEND SPLIT, BPS</div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontFamily: "BS", fontWeight: 600, fontSize: 24, color: C.after, letterSpacing: 2 }}>THEN, BY 30 MIN AFTER THE OPEN</span>
-            <span style={{ fontFamily: "Mono", fontSize: 50, color: C.after, lineHeight: 1.05 }}>{big(S)} bps</span>
+          <div style={{ display: "flex", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>
+            {called ? `REPLAY · CALL ${sg(it.shat)} · ${hit ? "RIGHT WAY" : "WRONG WAY"}` : "REPLAY · NO CALL"}
           </div>
         </div>
-        <div style={{ display: "flex", fontFamily: "Mono", fontSize: 22, color: C.muted, marginTop: 6 }}>weekend {big(d.R)} = {big(d.s)} SOL-explained {d.rest < 0 ? "−" : "+"} {Math.abs(d.rest).toLocaleString("en-US")} rest (bps)</div>
       </div>
-      <div style={{ display: "flex", padding: "10px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={262} /></div>
-      <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 24, letterSpacing: 2 }}>
+      <div style={{ display: "flex", padding: "8px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={232} /></div>
+      <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 24, letterSpacing: 2 }}>
         <span style={{ color: C.before }}>STEEL PEN · THE UNATTENDED HOURS</span>
         <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
-      </div>
-      <div style={{ position: "absolute", left: 64, top: 282, display: "flex", border: `5px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "6px 18px 2px", fontFamily: "BS", fontWeight: 800, fontSize: 38, transform: "rotate(-3deg)", letterSpacing: 3 }}>
-        {called ? `REPLAY · CALL ${sg(it.shat)} · ${hit ? "HIT" : "MISS"}` : "REPLAY · NO CALL"}
       </div>
     </div>,
     { width: 1200, height: 630, fonts },
