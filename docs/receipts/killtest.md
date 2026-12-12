@@ -1,4 +1,4 @@
-# Kill test K1–K3 — 2026-12-12T02:48:20.057Z
+# Kill test K1–K3 — 2026-12-12T02:49:20.064Z
 
 Completed weekends 2025-W26 → 2026-W49 (76). Primary series = USDC/USDT-quoted pools. Counts only: no return, beta or kappa computed.
 
@@ -47,7 +47,7 @@ MSTRx swapped in: false. Passing: SPYx, QQQx, NVDAx, TSLAx, AAPLx, CRCLx.
 | TSLAx | 0.873 | 0 | 0.127 |
 | AAPLx | 1 | 0 | 0 |
 | CRCLx | 0.925 | 0 | 0.075 |
-| MSTRx | NaN | NaN | NaN |
+| MSTRx | 0.638 | 0 | 0.362 |
 
 ## Level shifts fired by the gate (K5 cross-check against the split calendar)
 
@@ -68,4 +68,4 @@ MSTRx swapped in: false. Passing: SPYx, QQQx, NVDAx, TSLAx, AAPLx, CRCLx.
 | TSLAx | 73 / 49 / 9 | 73 / 49 / 6 |
 | AAPLx | 74 / 49 / 8 | 74 / 49 / 3 |
 | CRCLx | 73 / 49 / 23 | 73 / 49 / 6 |
-| MSTRx | 0 / 0 / 0 | 0 / 0 / 0 |
+| MSTRx | 73 / 49 / 18 | 73 / 49 / 4 |
