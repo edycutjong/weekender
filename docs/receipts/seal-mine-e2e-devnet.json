@@ -1,0 +1,24 @@
+{
+ "what": "Seal mine, end to end in a real browser (headless Chrome) against the dev server and Solana DEVNET. A test-only Wallet Standard wallet backed by a devnet throwaway key was registered in the page; every click was the page's own UI; the transaction is real and was read back from the chain. Proves the code path, not an outside user.",
+ "rehearsal": true,
+ "cluster": "devnet",
+ "block": "2026-W50",
+ "reader": "J2dqbx7MTCwwjiiaAUKEBaRzBG2mVfJTJLyYRgvZTBMC",
+ "readerNote": "devnet throwaway key at ~/.config/weekender/reader-devnet.json, funded by the devnet desk (0.002 SOL)",
+ "picks": "wd1u|2026-W50|SPYx:up,NVDAx:flat,TSLAx:down",
+ "signature": "3rg89TkstpHCMmFLDjU4WYJjaaJc9TY5jkNaKpw1PC6N4ADKvZzTQqPfASMPNpwgn3fhdtxFqeMydtTK4KWEkcBt",
+ "explorer": "https://explorer.solana.com/tx/3rg89TkstpHCMmFLDjU4WYJjaaJc9TY5jkNaKpw1PC6N4ADKvZzTQqPfASMPNpwgn3fhdtxFqeMydtTK4KWEkcBt?cluster=devnet",
+ "chain": {
+  "slot": 532159036,
+  "blockTimeUtc": "2026-12-12T05:32:21.000Z",
+  "err": null,
+  "logs": [
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+   "Program log: Memo (len 43): \"wd1u|2026-W50|SPYx:up,NVDAx:flat,TSLAx:down\"",
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 30553 of 202850 compute units"
+  ]
+ },
+ "sealButtonDisabledBeforeWalletConnected": true,
+ "pageSaid": "Sealed on devnet. Your transaction \u00b7 find it on the ledger. It is scored after the bell, by the same yardstick as the desk's call.",
+ "found": "A wallet that already holds an authorised account connects synchronously; a connect() fired in the same React commit emitted its event before the provider listened. Fixed by connecting one tick later (web/SealMine.tsx)."
+}

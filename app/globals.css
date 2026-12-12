@@ -380,3 +380,15 @@ table.t th.txt { text-align: left; }
 .hs-unit { display: block; margin: 4px 0 0 !important; }
 @media (max-width: 1100px) { .hero-strip { grid-template-columns: 1fr 1fr; } .hs-cell:nth-child(3) { grid-column: 1 / -1; border-left: 0 !important; border-top: 1px solid var(--rule-2); } }
 @media (max-width: 860px) { .hero-strip { grid-template-columns: 1fr; } .hs-cell + .hs-cell { border-left: 0 !important; border-top: 1px solid var(--rule-2); } .hs-cell:nth-child(3) { grid-column: auto; } }
+
+/* ------------------------------------------------------------------ seal mine */
+.sm-set { border: 1px solid var(--ink); background: color-mix(in srgb, var(--bg) 85%, white); margin: 0 0 18px; padding: 14px 18px 18px; min-width: 0; }
+.sm-set legend { padding: 0 8px; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; }
+.sm-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 0; border-top: 1px dashed var(--rule); }
+.sm-row:first-of-type { border-top: 0; }
+.sm-t { min-width: 72px; font-size: 18px; }
+.sm-memo { margin: 0 0 8px; padding: 12px 14px; background: var(--paper-2); border: 1px solid var(--rule-2); white-space: pre-wrap; word-break: break-all; font-size: 16px; }
+.sm-err { color: var(--after); font-weight: 600; margin: 0; }
+.linklike { background: none; border: 0; padding: 0; color: var(--before); text-decoration: underline; cursor: pointer; font: inherit; min-height: 44px; }
+.me-in { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin: 14px 0 6px; }
+.me-in input { flex: 1 1 320px; min-height: 44px; padding: 8px 12px; font-family: var(--font-data), monospace; font-size: 16px; border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 85%, white); color: var(--ink); }

@@ -7,6 +7,8 @@ const LINKS = [
   { href: "/weekends", label: "Weekends" },
   { href: "/method", label: "Method" },
   { href: "/ledger", label: "Ledger" },
+  { href: "/seal", label: "Seal mine" },
+  { href: "/me", label: "My exposure" },
 ];
 export default function Nav() {
   const p = usePathname();

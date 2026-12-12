@@ -15,7 +15,7 @@ export function rpcFor(cluster: Cluster): { url: string; keyed: boolean } {
 export const explorerTx = (sig: string, cluster: Cluster) => `https://explorer.solana.com/tx/${sig}${cluster === "devnet" ? "?cluster=devnet" : ""}`;
 export const explorerAddr = (a: string, cluster: Cluster) => `https://explorer.solana.com/address/${a}${cluster === "devnet" ? "?cluster=devnet" : ""}`;
 
-async function rpc<T>(cluster: Cluster, method: string, params: unknown[], revalidate = 30): Promise<T> {
+export async function rpc<T>(cluster: Cluster, method: string, params: unknown[], revalidate = 30): Promise<T> {
   const { url } = rpcFor(cluster);
   const r = await fetch(url, {
     method: "POST", headers: { "content-type": "application/json" },

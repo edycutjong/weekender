@@ -20,6 +20,16 @@ function scoreOf(cluster: Cluster, blockId: string): string | null {
   const nc = sc.items.filter((i: any) => i.nc).length;
   return `${called.length ? `${hits} hit / ${called.length - hits} miss` : "no call scored"}${nc ? ` · ${nc} NO CALL` : ""}${sc.rehearsal ? " (rehearsal, not counted)" : ""}`;
 }
+/** A reader's score line from data/calls/<block>.outside.json (scripts/score_outside.ts): only the first valid seal per wallet carries one. */
+function outsideScoreOf(cluster: Cluster, blockId: string, signature: string): string | null {
+  const f = join(process.cwd(), cluster === "mainnet" ? `data/calls/${blockId}.outside.json` : `data/rehearsal/devnet-${blockId}/outside.json`);
+  if (!existsSync(f)) return null;
+  const r = JSON.parse(readFileSync(f, "utf8")).rows?.find((x: any) => x.signature === signature);
+  if (!r) return null;
+  if (r.standing === "duplicate") return "duplicate: only the wallet's first seal counts";
+  if (r.standing !== "counted") return "listed, not scored (late or invalid)";
+  return `${r.hits} right of ${r.scored}${r.cohort === "later-information" ? " · later-information cohort" : ""}`;
+}
 const iso = (t: number) => new Date(t * 1000).toISOString().replace(".000Z", "Z");
 
 /** Every desk memo on mainnet and devnet, newest first. A call's timing is computed against its own weekend's anchor and bell. */
@@ -46,7 +56,7 @@ export async function ledger(): Promise<{ rows: LedgerEntry[]; errors: string[] 
           cluster, signature: m.signature, explorer: explorerTx(m.signature, cluster), slot: m.slot, blockTimeUtc: iso(m.blockTime),
           kind: m.parsed.kind, blockId: "blockId" in m.parsed ? m.parsed.blockId : null, memo: m.memo, timing,
           signer: signers[k], signerIsDesk: signers[k] === DESK[cluster],
-          score: m.parsed.kind === "call" ? scoreOf(cluster, m.parsed.blockId) : null,
+          score: m.parsed.kind === "call" ? scoreOf(cluster, m.parsed.blockId) : m.parsed.kind === "outside" ? outsideScoreOf(cluster, m.parsed.blockId, m.signature) : null,
         });
       }
     } catch (e: any) { errors.push(`${cluster}: ${e.message}`); }
