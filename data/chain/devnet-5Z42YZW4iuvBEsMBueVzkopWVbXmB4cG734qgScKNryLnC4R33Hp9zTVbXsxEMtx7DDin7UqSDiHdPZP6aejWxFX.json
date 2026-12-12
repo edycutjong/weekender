@@ -1,0 +1,83 @@
+{
+ "blockTime": 1797047076,
+ "meta": {
+  "computeUnitsConsumed": 33786,
+  "costUnits": 35146,
+  "err": null,
+  "fee": 5000,
+  "innerInstructions": [],
+  "loadedAddresses": {
+   "readonly": [],
+   "writable": []
+  },
+  "logMessages": [
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+   "Program log: Signed by TAC28gNMX1z4mzjmKwffBAE9XrkMUVNTWxCswdqr2qj",
+   "Program log: Memo (len 53): \"wd1u|2026-W50-REHEARSAL|SPYx:up,NVDAx:down,TSLAx:flat\"",
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 33636 of 203000 compute units",
+   "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success",
+   "Program 11111111111111111111111111111111 invoke [1]",
+   "Program 11111111111111111111111111111111 success"
+  ],
+  "postBalances": [
+   9995000,
+   39990000,
+   1,
+   41509631334
+  ],
+  "postTokenBalances": [],
+  "preBalances": [
+   10000000,
+   39990000,
+   1,
+   41509631334
+  ],
+  "preTokenBalances": [],
+  "rewards": [],
+  "status": {
+   "Ok": null
+  }
+ },
+ "slot": 532132095,
+ "transaction": {
+  "message": {
+   "header": {
+    "numReadonlySignedAccounts": 0,
+    "numReadonlyUnsignedAccounts": 2,
+    "numRequiredSignatures": 1
+   },
+   "accountKeys": [
+    "TAC28gNMX1z4mzjmKwffBAE9XrkMUVNTWxCswdqr2qj",
+    "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+    "11111111111111111111111111111111",
+    "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+   ],
+   "recentBlockhash": "DE2cSAva7tbgjT5gWsYFpbqzeAgU5cZpdp2cQzZJ2aeZ",
+   "instructions": [
+    {
+     "accounts": [
+      0
+     ],
+     "data": "3BVYeCbT5ooXo1K1pYPpYNfqzM37CdBroGsZB9YaQvHoLW3exRf6cD7YUdzJrRUs29sqBysj9",
+     "programIdIndex": 3,
+     "stackHeight": 1
+    },
+    {
+     "accounts": [
+      0,
+      1
+     ],
+     "data": "3Bxs3zrfFUZbEPqZ",
+     "programIdIndex": 2,
+     "stackHeight": 1
+    }
+   ],
+   "indexToProgramIds": {}
+  },
+  "signatures": [
+   "5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX"
+  ]
+ },
+ "transactionIndex": 10,
+ "version": "legacy"
+}

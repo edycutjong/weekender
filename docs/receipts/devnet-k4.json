@@ -1,0 +1,38 @@
+{
+ "ranAt": "2026-12-12T03:44:34.498Z",
+ "cluster": "devnet",
+ "rpc": "https://api.devnet.solana.com",
+ "desk": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+ "visitor": "TAC28gNMX1z4mzjmKwffBAE9XrkMUVNTWxCswdqr2qj",
+ "memoProgram": {
+  "id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "exists": true,
+  "executable": true,
+  "owner": "BPFLoader2111111111111111111111111111111111"
+ },
+ "deskBalanceSol": 0.05,
+ "deskMemo": {
+  "text": "wd1|2026-W50-REHEARSAL|2026-12-13T22:00Z|00000000|SPYx:-999:-999:-999,QQQx:-999:-999:-999,NVDAx:-999:-999:-999,TSLAx:-999:-999:-999,AAPLx:-999:-999:-999,CRCLx:-999:-999:-999|sha256:17008ee63e235af2465049d9ea0502129e2582618b5b46b0aa09ccd25be485c5",
+  "bytes": 245,
+  "preimage": "{\"rehearsal\":true,\"purpose\":\"K4 devnet byte-size and read-back test; not a call\",\"at\":\"2026-12-12T03:44:34.498Z\"}"
+ },
+ "deskSeal": {
+  "signature": "3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp",
+  "explorer": "https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet"
+ },
+ "tag0": {
+  "signature": "5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX",
+  "lamports": 0,
+  "listedByGetSignaturesForAddress": true,
+  "explorer": "https://explorer.solana.com/tx/5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX?cluster=devnet"
+ },
+ "readBack": {
+  "listed": true,
+  "memoField": "[245] wd1|2026-W50-REHEARSAL|2026-12-13T22:00Z|00000000|SPYx:-999:-999:-999,QQQx:-999:-999:-999,NVDAx:-999:-999:-999,TSLAx:-999:-999:-999,AAPLx:-999:-999:-999,CRCLx:-999:-999:-999|sha256:17008ee63e235af2465049d9ea0502129e2582618b5b46b0aa09ccd25be485c5",
+  "fullText": true,
+  "err": null,
+  "blockTime": 1797047074,
+  "visitorMemoField": "[53] wd1u|2026-W50-REHEARSAL|SPYx:up,NVDAx:down,TSLAx:flat"
+ },
+ "verdict": "PASS"
+}

@@ -71,10 +71,21 @@
  ],
  "frozenAt": "2026-12-12T03:01:52.253Z",
  "firstCommit": "fda6d3450ba153ec550b9bde6f9628bf1af812d0",
- "firstCommitTime": "2026-12-12T03:02:00Z",
+ "firstCommitTime": "2026-12-12T10:02:00+07:00",
  "githubPush": {
   "pushedAtUtc": "2026-12-12T03:02:02Z",
   "after": "fda6d34",
   "source": "GET /repos/edycutjong/weekender/activity (GitHub server time; repo private until the human flips it)"
+ },
+ "chain": {
+  "devnet": {
+   "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+   "signature": "45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B",
+   "slot": 532132136,
+   "blockTimeUtc": "2026-12-12T03:44:46.000Z",
+   "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "explorer": "https://explorer.solana.com/tx/45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B?cluster=devnet",
+   "record": "data/chain/devnet-45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B.json"
+  }
  }
 }

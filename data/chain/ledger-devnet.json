@@ -1,0 +1,98 @@
+{
+ "cluster": "devnet",
+ "desk": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+ "readAtUtc": "2026-12-12T03:44:55.974Z",
+ "rows": [
+  {
+   "signature": "3fHqWVtvMpmui5dF3Fk9Q63BVGdWdYcv3apZquX7CuUFKywxZNBgPcMsakwpNdv2NYjq7XLG1AAJ3G8kLx5sQWLs",
+   "slot": 532132164,
+   "blockTimeUtc": "2026-12-12T03:44:53.000Z",
+   "blockTime": 1797047093,
+   "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "failed": false,
+   "kind": "call",
+   "blockId": "2026-W49",
+   "memo": "wd1|2026-W49|2026-12-06T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:dd23e015a97fed7c1ede92e6cf20eb36f6de110070c8a177dc9fa3a75fb50b7c",
+   "check": {
+    "accepted": false,
+    "late": true,
+    "malformed": false,
+    "cohort": "later-information",
+    "sealLagMin": 7545,
+    "why": "late: blockTime ≥ open"
+   },
+   "standing": "not-counted"
+  },
+  {
+   "signature": "45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B",
+   "slot": 532132136,
+   "blockTimeUtc": "2026-12-12T03:44:46.000Z",
+   "blockTime": 1797047086,
+   "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "failed": false,
+   "kind": "rule",
+   "blockId": null,
+   "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+   "check": null,
+   "standing": "not-counted"
+  },
+  {
+   "signature": "5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX",
+   "slot": 532132095,
+   "blockTimeUtc": "2026-12-12T03:44:36.000Z",
+   "blockTime": 1797047076,
+   "signer": "TAC28gNMX1z4mzjmKwffBAE9XrkMUVNTWxCswdqr2qj",
+   "failed": false,
+   "kind": "outside",
+   "blockId": "2026-W50-REHEARSAL",
+   "memo": "wd1u|2026-W50-REHEARSAL|SPYx:up,NVDAx:down,TSLAx:flat",
+   "check": {
+    "accepted": false,
+    "why": "unknown block id"
+   },
+   "standing": "not-counted"
+  },
+  {
+   "signature": "2fk1tbnCwcBrjNJyfExs6WgHhRu4kSzqqJFMTivF5c5a1b1qv4JbDnhdnJQtxYCmq5LUcSKs97NNPkuK3kQZcpbd",
+   "slot": 532132092,
+   "blockTimeUtc": "2026-12-12T03:44:36.000Z",
+   "blockTime": 1797047076,
+   "signer": null,
+   "failed": false,
+   "kind": "no-wd1-memo",
+   "blockId": null,
+   "memo": null,
+   "check": null,
+   "standing": "not-counted"
+  },
+  {
+   "signature": "3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp",
+   "slot": 532132086,
+   "blockTimeUtc": "2026-12-12T03:44:34.000Z",
+   "blockTime": 1797047074,
+   "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
+   "failed": false,
+   "kind": "call",
+   "blockId": "2026-W50-REHEARSAL",
+   "memo": "wd1|2026-W50-REHEARSAL|2026-12-13T22:00Z|00000000|SPYx:-999:-999:-999,QQQx:-999:-999:-999,NVDAx:-999:-999:-999,TSLAx:-999:-999:-999,AAPLx:-999:-999:-999,CRCLx:-999:-999:-999|sha256:17008ee63e235af2465049d9ea0502129e2582618b5b46b0aa09ccd25be485c5",
+   "check": {
+    "accepted": false,
+    "why": "unknown block id"
+   },
+   "standing": "not-counted"
+  },
+  {
+   "signature": "3FgtYN9ohSUZMv9HgAhqSYq1DpTX6QV2vWSEkCDPUKb39dK6VzrnHtwz1j5RNzNi1sX2his95cmgapZ7cJtVXoLr",
+   "slot": 532132048,
+   "blockTimeUtc": "2026-12-12T03:44:26.000Z",
+   "blockTime": 1797047066,
+   "signer": null,
+   "failed": false,
+   "kind": "no-wd1-memo",
+   "blockId": null,
+   "memo": null,
+   "check": null,
+   "standing": "not-counted"
+  }
+ ]
+}

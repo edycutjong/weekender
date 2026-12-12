@@ -1,0 +1,69 @@
+{
+ "cluster": "devnet",
+ "block": "2026-W49",
+ "ranAtUtc": "2026-12-12T03:44:59.937Z",
+ "verdict": "PASS",
+ "note": "public devnet: replayed past weekend, sealed after its open on purpose; never a live result",
+ "rule": {
+  "sha256": "7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+  "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+  "signature": "45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B",
+  "explorer": "https://explorer.solana.com/tx/45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B?cluster=devnet"
+ },
+ "seal": {
+  "signature": "3fHqWVtvMpmui5dF3Fk9Q63BVGdWdYcv3apZquX7CuUFKywxZNBgPcMsakwpNdv2NYjq7XLG1AAJ3G8kLx5sQWLs",
+  "memo": "wd1|2026-W49|2026-12-06T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:dd23e015a97fed7c1ede92e6cf20eb36f6de110070c8a177dc9fa3a75fb50b7c",
+  "bytes": 163,
+  "blockTimeUtc": "2026-12-12T03:44:53Z",
+  "explorer": "https://explorer.solana.com/tx/3fHqWVtvMpmui5dF3Fk9Q63BVGdWdYcv3apZquX7CuUFKywxZNBgPcMsakwpNdv2NYjq7XLG1AAJ3G8kLx5sQWLs?cluster=devnet"
+ },
+ "score": [
+  {
+   "ticker": "SPYx",
+   "call": "NC",
+   "S": -100.9,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  },
+  {
+   "ticker": "QQQx",
+   "call": "NC",
+   "S": -219.2,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  },
+  {
+   "ticker": "NVDAx",
+   "call": "NC",
+   "S": -802,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  },
+  {
+   "ticker": "TSLAx",
+   "call": "NC",
+   "S": -1416.1,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  },
+  {
+   "ticker": "AAPLx",
+   "call": "NC",
+   "S": 66.4,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  },
+  {
+   "ticker": "CRCLx",
+   "call": "NC",
+   "S": 483.4,
+   "outcomeHourUtc": "2026-12-07T15:00:00Z"
+  }
+ ],
+ "checks": {
+  "call.json bytes hash to the memo's sha256 field": true,
+  "call.json is canonical (re-serialising changes nothing)": true,
+  "memoBody(call.json) equals the memo's call field": true,
+  "the memo carries the frozen rule hash": true,
+  "ledger lists the rule memo and the call memo": true,
+  "scorer verified the JSON against the chain memo": true,
+  "scorer labels the replay late (sealed after its own open)": true,
+  "inputs.json.gz decompresses to the sealed inputsSha256": true,
+  "the call recomputed from the snapshot alone is byte-identical": true
+ }
+}
