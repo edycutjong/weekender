@@ -1,0 +1,51 @@
+SOL { calls: 7, points: 13419, first: 1748736000000, last: 1797040800000 }
+SPYx {
+  pages: 0,
+  listed: 2000,
+  admitted: 22,
+  byQuote: { USDC: 14, USDT: 2, SOL: 6 },
+  coinId: 'sp500-xstock',
+  calls: 162
+}
+QQQx {
+  pages: 0,
+  listed: 2000,
+  admitted: 16,
+  byQuote: { USDC: 11, USDT: 0, SOL: 5 },
+  coinId: 'nasdaq-xstock',
+  calls: 278
+}
+NVDAx {
+  pages: 0,
+  listed: 2000,
+  admitted: 25,
+  byQuote: { USDC: 13, USDT: 0, SOL: 12 },
+  coinId: 'nvidia-xstock',
+  calls: 442
+}
+TSLAx {
+  pages: 0,
+  listed: 2000,
+  admitted: 20,
+  byQuote: { USDC: 12, USDT: 0, SOL: 8 },
+  coinId: 'tesla-xstock',
+  calls: 601
+}
+AAPLx {
+  pages: 0,
+  listed: 2000,
+  admitted: 17,
+  byQuote: { USDC: 8, USDT: 0, SOL: 9 },
+  coinId: 'apple-xstock',
+  calls: 708
+}
+CRCLx {
+  pages: 0,
+  listed: 934,
+  admitted: 56,
+  byQuote: { USDC: 32, USDT: 3, SOL: 21 },
+  coinId: 'circle-xstock',
+  calls: 1011
+}
+DONE { requests: 1011, ok: 1011, http429: 0, other: 0 } wall min 2.8
+EXIT 0

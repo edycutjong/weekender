@@ -11,7 +11,8 @@ const args = process.argv.slice(2);
 const arg = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const SINCE = Math.floor(Date.parse((arg("--since") ?? "2025-06-01") + "T00:00:00Z") / 1000);
 const ONLY = arg("--only")?.split(",");
-const RESUME = args.includes("--resume"); // skip pools whose OHLCV file is already on disk
+const RESUME = args.includes("--resume");
+const REUSE_LISTS = args.includes("--reuse-lists"); // reuse data/raw/pools/<T>-list.json from an earlier run // skip pools whose OHLCV file is already on disk
 const MAX_PAGES = 100; // the key allows > 10 pages (spike: page 11 = HTTP 200); dead pools sort last, so page to exhaustion
 const RAW = "data/raw";
 for (const d of ["pools", "ohlcv", "coin", "rwa"]) mkdirSync(`${RAW}/${d}`, { recursive: true });
@@ -67,9 +68,12 @@ async function poolOhlcv(t: TickerInfo, p: PoolRow) {
   }
   const all = new Map<number, number[]>();
   let before = NOW;
-  let calls = 0;
+  let calls = 0, emptyPages = 0;
   let meta: unknown = null;
-  for (;;) {
+  // One request covers at most ~56 days whatever `limit` says (probe 2026-12-12: before=2026-10-16 → 2026-08-20…10-15, 714 candles),
+  // and a quiet pool returns short or empty pages mid-history. So page by TIME back to the pool's creation, never stop on a short page.
+  const stopAt = Math.max(SINCE, Math.floor(Date.parse(p.createdAt) / 1000) - 86400);
+  while (before > stopAt) {
     const r = await cg.get(`/onchain/networks/solana/pools/${p.addr}/ohlcv/hour`, {
       aggregate: 1, limit: 1000, currency: "usd", token: t.mint, before_timestamp: before,
     });
@@ -77,14 +81,12 @@ async function poolOhlcv(t: TickerInfo, p: PoolRow) {
     meta ??= r.meta;
     const list: number[][] = r.data?.attributes?.ohlcv_list ?? [];
     for (const c of list) all.set(c[0], c);
-    if (list.length === 0) break;
-    const oldest = Math.min(...list.map((c) => c[0]));
-    if (list.length < 1000 || oldest <= SINCE) break;
-    before = oldest - 1;
+    if (list.length) before = Math.min(...list.map((c) => c[0])) - 1;
+    else { emptyPages++; before -= 50 * 86400; }
   }
   const ohlcv = [...all.values()].sort((a, b) => a[0] - b[0]);
   writeFileSync(`${RAW}/ohlcv/${t.ticker}/${p.addr}.json`, JSON.stringify({ ...p, mint: t.mint, meta, fetchedAt: new Date().toISOString(), ohlcv }));
-  return { calls, candles: ohlcv.length, first: ohlcv[0]?.[0] ?? null, last: ohlcv.at(-1)?.[0] ?? null };
+  return { calls, emptyPages, candles: ohlcv.length, first: ohlcv[0]?.[0] ?? null, last: ohlcv.at(-1)?.[0] ?? null };
 }
 
 /** /coins/{id}/market_chart/range in ≤ 89-day windows (hourly granularity). */
@@ -116,7 +118,8 @@ console.log("SOL", summary.sol);
 
 for (const t of tickers) {
   mkdirSync(`${RAW}/ohlcv/${t.ticker}`, { recursive: true });
-  const { pools, pages } = await listPools(t);
+  const listFile = `${RAW}/pools/${t.ticker}-list.json`;
+  const { pools, pages } = REUSE_LISTS && existsSync(listFile) ? { pools: JSON.parse(readFileSync(listFile, "utf8")) as PoolRow[], pages: 0 } : await listPools(t);
   const admitted = pools.filter((p) => p.quote !== "OTHER");
   const s: any = {
     poolPages: pages, poolsListed: pools.length, poolsAdmittedForFetch: admitted.length,
@@ -144,6 +147,6 @@ for (const t of tickers) {
 summary.finishedAt = new Date().toISOString();
 summary.calls = cg.summary();
 summary.wallMinutes = +((Date.parse(summary.finishedAt) - Date.parse(startedAt)) / 60000).toFixed(1);
-writeFileSync("logs/fetch-summary.json", JSON.stringify(summary, null, 1));
+writeFileSync(`logs/fetch-summary${ONLY ? "-" + ONLY.join("-") : ""}.json`, JSON.stringify(summary, null, 1));
 writeFileSync(`${RAW}/fetch-calllog.json`, JSON.stringify(cg.log));
 console.log("DONE", summary.calls, "wall min", summary.wallMinutes);

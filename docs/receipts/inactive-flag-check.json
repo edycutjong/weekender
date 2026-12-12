@@ -1,0 +1,32 @@
+{
+ "ranAt": "2026-12-12T02:48:50.727Z",
+ "ticker": "QQQx",
+ "targets": {
+  "85XzQ4KaupvZ5baL1Jfyq8EuKaPZFJgJoh67ur1TnmEZ": {
+   "pagesSearchedWithoutFlag": [
+    10,
+    11,
+    12
+   ],
+   "listedWithoutFlag": true,
+   "byPage": {
+    "10": false,
+    "11": true,
+    "12": false
+   }
+  },
+  "DePGSswuyJwYbPgpErsYbhGSADuSt1GCZJn79ShJKbNF": {
+   "pagesSearchedWithoutFlag": [
+    58,
+    59,
+    60
+   ],
+   "listedWithoutFlag": true,
+   "byPage": {
+    "58": false,
+    "59": true,
+    "60": false
+   }
+  }
+ }
+}

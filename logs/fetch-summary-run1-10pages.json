@@ -1,0 +1,1351 @@
+{
+ "startedAt": "2026-12-12T02:33:06.725Z",
+ "since": "2025-06-01T00:00:00.000Z",
+ "tickers": {
+  "SPYx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 14,
+   "poolsSkippedOtherPair": 186,
+   "byQuote": {
+    "USDC": 9,
+    "USDT": 1,
+    "SOL": 4
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "27x6aSxcAm6SoazoxmmTtFg6fWMQuNmdKJmHagq1DUZy",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 205935,
+     "calls": 3,
+     "candles": 2997,
+     "first": 1784952000,
+     "last": 1797040800
+    },
+    {
+     "addr": "4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 289791,
+     "calls": 5,
+     "candles": 4299,
+     "first": 1781524800,
+     "last": 1797040800
+    },
+    {
+     "addr": "Ad36eQiYRSJEKdTjCYR1UhFBKkWWr9MUf3iG4zM5pwHB",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 51816,
+     "calls": 1,
+     "candles": 907,
+     "first": 1793718000,
+     "last": 1797040800
+    },
+    {
+     "addr": "7sHMnvE7WqP7vQFWJGEnMT4vZg6Za9K7PpddDoXJCqME",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 72778,
+     "calls": 1,
+     "candles": 634,
+     "first": 1792162800,
+     "last": 1797037200
+    },
+    {
+     "addr": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 1880481,
+     "calls": 7,
+     "candles": 6766,
+     "first": 1770807600,
+     "last": 1797040800
+    },
+    {
+     "addr": "DAcfUT7Xnfm91xv4YZojgpYirLC3JfDG6PbtNqtaAkTn",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 4483,
+     "calls": 1,
+     "candles": 900,
+     "first": 1792148400,
+     "last": 1797040800
+    },
+    {
+     "addr": "Ph2aw6fSKja9MT39L27gwJcZi3F8hZL4xMnuVh36h8a",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 1622,
+     "calls": 5,
+     "candles": 4047,
+     "first": 1782392400,
+     "last": 1797037200
+    },
+    {
+     "addr": "EREEifFsydin66SPy8uyH7HPKJ7YjdfDf8xR2kDfyYRr",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "manifest",
+     "reserveUsd": 0,
+     "calls": 1,
+     "candles": 736,
+     "first": 1792144800,
+     "last": 1797037200
+    },
+    {
+     "addr": "2dN3fK8xTgYrwoCyt7EydAqVvPvCodYuwGqR2d8sKGFU",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 2604,
+     "calls": 1,
+     "candles": 497,
+     "first": 1792148400,
+     "last": 1797037200
+    },
+    {
+     "addr": "gef4pD5g6GJSjX7hfXKUfhCVpE89BzX9TXnXJNW6kSt",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 3870,
+     "calls": 5,
+     "candles": 4311,
+     "first": 1781456400,
+     "last": 1797040800
+    },
+    {
+     "addr": "AJ1q6xXr1eehwBUjdAy8NivQbNWA7NBoYA21hhVw4pUb",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 141,
+     "calls": 1,
+     "candles": 549,
+     "first": 1792850400,
+     "last": 1797033600
+    },
+    {
+     "addr": "7QHiB19FZmwDwsYe2xj4pDXKH9qy66UDcXgax5bjhGS2",
+     "quote": "USDT",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 26,
+     "calls": 1,
+     "candles": 62,
+     "first": 1795194000,
+     "last": 1797033600
+    },
+    {
+     "addr": "BS9uyGV6XmNnPkM4f3xgxCdQEaFv7RSKs6fwrpvYHxfL",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 307694,
+     "calls": 13,
+     "candles": 12290,
+     "first": 1751338800,
+     "last": 1797040800
+    },
+    {
+     "addr": "Fae5dWVntUt6zbWu2voXxioDpMii7SqQwtsxBmoVCsHR",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 150499,
+     "calls": 13,
+     "candles": 12613,
+     "first": 1751472000,
+     "last": 1797040800
+    }
+   ],
+   "coinId": "sp500-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12692,
+    "first": 1751353200000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "QQQx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 12,
+   "poolsSkippedOtherPair": 188,
+   "byQuote": {
+    "USDC": 9,
+    "USDT": 0,
+    "SOL": 3
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "FSLSua26xaXSLUG31SnyifgS6wgkRh5SirbCZW9zXNoG",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 153775,
+     "calls": 2,
+     "candles": 1765,
+     "first": 1787306400,
+     "last": 1797037200
+    },
+    {
+     "addr": "FknDV1F5n6QaA7rLmjquDjuU6wcPMNm5RYq7zWbqhpZw",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 43917,
+     "calls": 1,
+     "candles": 927,
+     "first": 1792152000,
+     "last": 1797037200
+    },
+    {
+     "addr": "8Z9m9PzPSMJymPHY7Rsbye4QCJHzxTrban5kcgujc6bw",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 19381,
+     "calls": 5,
+     "candles": 4634,
+     "first": 1778151600,
+     "last": 1797040800
+    },
+    {
+     "addr": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 2318311,
+     "calls": 6,
+     "candles": 5346,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "DLm3szGd5VdiiLXp8i89j95FuUN9KKWtYF7XfmVvLTML",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 28495,
+     "calls": 4,
+     "candles": 3878,
+     "first": 1782356400,
+     "last": 1797040800
+    },
+    {
+     "addr": "eV4ogmq1yriacUmvXnFr2shVnXDrVidDvVcU24irEEo",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 6109,
+     "calls": 1,
+     "candles": 514,
+     "first": 1792170000,
+     "last": 1797037200
+    },
+    {
+     "addr": "3GVB4bXtcrP3MM376mrcJDwfTNThvyorLmVgSTf6kxFt",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 15130,
+     "calls": 2,
+     "candles": 1850,
+     "first": 1787680800,
+     "last": 1797037200
+    },
+    {
+     "addr": "HXEEdnwBrFyCbGpR1ikrGSPgW5YYajq5zQZTXWeL99xh",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "manifest",
+     "reserveUsd": 0,
+     "calls": 1,
+     "candles": 660,
+     "first": 1792144800,
+     "last": 1797037200
+    },
+    {
+     "addr": "497MsYNZqpzwwuCK6fS6xjMS2XbkpcgGPaAnEUU1ZrdY",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 14808,
+     "calls": 1,
+     "candles": 2,
+     "first": 1781679600,
+     "last": 1781683200
+    },
+    {
+     "addr": "GXpH1e6UD6SdSa3Ztuf2UxqD6F3bZMA6eX2x2z48iUs9",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 7609,
+     "calls": 1,
+     "candles": 332,
+     "first": 1777971600,
+     "last": 1779264000
+    },
+    {
+     "addr": "EibwWLHyuFeqgU6fvi6g5FtDLF9kQsQL5HQXvcJNkDN8",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 1317,
+     "calls": 5,
+     "candles": 4190,
+     "first": 1781946000,
+     "last": 1797040800
+    },
+    {
+     "addr": "B6FEtQdwsq8Wuw4G52pW9WEWEA7ALGfyUgXDRKigDSHH",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 42749,
+     "calls": 12,
+     "candles": 11702,
+     "first": 1752926400,
+     "last": 1797040800
+    }
+   ],
+   "coinId": "nasdaq-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12660,
+    "first": 1751382000000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "NVDAx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 13,
+   "poolsSkippedOtherPair": 187,
+   "byQuote": {
+    "USDC": 6,
+    "USDT": 0,
+    "SOL": 7
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "8Xx3VeN92DsZksHs2nXMiJUcR5JBofqmbXqacoeUTj2g",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 66713,
+     "calls": 1,
+     "candles": 796,
+     "first": 1794178800,
+     "last": 1797040800
+    },
+    {
+     "addr": "8Vy5Rjb9vg5nLb8L1r4Di8p9py5BTkp8UJSMHG8AD2zs",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 118928,
+     "calls": 3,
+     "candles": 2867,
+     "first": 1785160800,
+     "last": 1797040800
+    },
+    {
+     "addr": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 2366653,
+     "calls": 6,
+     "candles": 5369,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "38rXq2BuwdNcfnwydw6S2srpNK9N4gVzf39f69suPMsF",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 319489,
+     "calls": 6,
+     "candles": 5258,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "7qqxVznunrtJKv4E9qvjJGnaLx4XbuNqKAY6WxwL9J8P",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 22424,
+     "calls": 1,
+     "candles": 490,
+     "first": 1795201200,
+     "last": 1797040800
+    },
+    {
+     "addr": "5wA2qjsigK29arVDutgC3JScvpoBGiE2Xy3z4K3Mf3RJ",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 27661,
+     "calls": 1,
+     "candles": 754,
+     "first": 1794240000,
+     "last": 1797040800
+    },
+    {
+     "addr": "2fNPNNwJmQdnDJJbNCQ24SwQj78gVJGtgdvD4MM21aaP",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 282673,
+     "calls": 1,
+     "candles": 602,
+     "first": 1792144800,
+     "last": 1797040800
+    },
+    {
+     "addr": "6R4r93V5fcMzc13CL2enEepDSYcr4Qx3ptZBDwudTXCo",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 123580,
+     "calls": 6,
+     "candles": 5403,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "FCn5zw4gAcfRpQgst5ThFuzBGXbbJ6RocVErgC4vJ9j1",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 151226,
+     "calls": 11,
+     "candles": 10480,
+     "first": 1753171200,
+     "last": 1797040800
+    },
+    {
+     "addr": "AFAvFjBHi3iGFMMgF1UTE4fahzGyAhAcfp8MHtaovUMH",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 8059,
+     "calls": 1,
+     "candles": 531,
+     "first": 1793109600,
+     "last": 1797030000
+    },
+    {
+     "addr": "4KqQN6u1pFKroFE2jVEhoepAMRKPcuAzWVDCgm9zRBYN",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 54230,
+     "calls": 2,
+     "candles": 1884,
+     "first": 1788192000,
+     "last": 1797037200
+    },
+    {
+     "addr": "DK8b6bEpVyVivRtGHzjsQhgcmdwjz4hKSgunPg6CS1H1",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 3056,
+     "calls": 1,
+     "candles": 302,
+     "first": 1792144800,
+     "last": 1797019200
+    },
+    {
+     "addr": "GjLusGo2z3mnXPmebhhNt9ocMDJgfdxrDFctVF8Ev3Kg",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 195812,
+     "calls": 10,
+     "candles": 9711,
+     "first": 1754668800,
+     "last": 1797040800
+    }
+   ],
+   "coinId": "nvidia-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12746,
+    "first": 1751047200000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "TSLAx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 16,
+   "poolsSkippedOtherPair": 184,
+   "byQuote": {
+    "USDC": 10,
+    "USDT": 0,
+    "SOL": 6
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "HHQUnUbmWLrYzkscDY1C3deEFbGtiGBGoHjpANogmvum",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 305636,
+     "calls": 2,
+     "candles": 1888,
+     "first": 1787580000,
+     "last": 1797040800
+    },
+    {
+     "addr": "6FQQyf7UcyU86TZC1cmAcfC4a18SJyDggEKtQfTJWmfs",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 132709,
+     "calls": 3,
+     "candles": 2984,
+     "first": 1783036800,
+     "last": 1797037200
+    },
+    {
+     "addr": "9p7abUFv31ycgu9kckvnoqMMvBy67dqTDM2m6HP9xokN",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 66558,
+     "calls": 6,
+     "candles": 5403,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "A3w2AHBj4Wo8oKucv7vY3eW9VY3QQd61YxANDujNWur2",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 5828,
+     "calls": 2,
+     "candles": 1298,
+     "first": 1791475200,
+     "last": 1797030000
+    },
+    {
+     "addr": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 1913256,
+     "calls": 8,
+     "candles": 7246,
+     "first": 1770807600,
+     "last": 1797040800
+    },
+    {
+     "addr": "26UY4D6pBHgxYdPWuBP3sfyc4jJf6qQjPDxCJPhtUx3H",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 8548,
+     "calls": 1,
+     "candles": 698,
+     "first": 1792144800,
+     "last": 1796997600
+    },
+    {
+     "addr": "BCZLEgknvcyCsJ9ERRN38U4gBTNn4ftU11fEtV3XHnK2",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 3275,
+     "calls": 1,
+     "candles": 620,
+     "first": 1792144800,
+     "last": 1797004800
+    },
+    {
+     "addr": "BZo52ztpRL2TwDWcqSScuaBrDKoV7VPSgcJFwTBqU4Xn",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 681,
+     "calls": 1,
+     "candles": 218,
+     "first": 1792159200,
+     "last": 1797019200
+    },
+    {
+     "addr": "ArDGEnxZJBmRMerrGsUEJFgLTnWu7tpCmcVy5ut8jbpy",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "manifest",
+     "reserveUsd": 0,
+     "calls": 1,
+     "candles": 868,
+     "first": 1792144800,
+     "last": 1796983200
+    },
+    {
+     "addr": "AbzmJavzxHKsSpzbcW8DRY2Jrjw2qQUeZtm6nTjvR4Qp",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 690,
+     "calls": 1,
+     "candles": 364,
+     "first": 1792148400,
+     "last": 1797040800
+    },
+    {
+     "addr": "XpaJ91s7Ct3gLji31kHHwLg4pN3rgD2zpix72hNS42v",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 3,
+     "calls": 1,
+     "candles": 408,
+     "first": 1792144800,
+     "last": 1797033600
+    },
+    {
+     "addr": "CnRC5rPniivKvWoymRMNGgZ4fSzjwKKoaVv83DNRH8xj",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 23461,
+     "calls": 1,
+     "candles": 11,
+     "first": 1773716400,
+     "last": 1773752400
+    },
+    {
+     "addr": "EYF6xVtA8EGqjFdx5bgc3i6jMmyr8t6rXMTyqbyvKaW3",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 14984,
+     "calls": 1,
+     "candles": 852,
+     "first": 1792144800,
+     "last": 1797033600
+    },
+    {
+     "addr": "4bBj3rfmQEbvD8aSu3qSuwPaVQ9Qt3QzKz8kZoaacMKF",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 23279,
+     "calls": 1,
+     "candles": 3,
+     "first": 1773759600,
+     "last": 1773766800
+    },
+    {
+     "addr": "CHGfdEfKFYDWGPASCsZnpkDzvpLKNEVoAb4UEorPPkGK",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 20570,
+     "calls": 12,
+     "candles": 11516,
+     "first": 1752044400,
+     "last": 1797040800
+    },
+    {
+     "addr": "CKmjDiqBCRqR8xk5FjnFiQXuCFsGchiLv9YwYVnE5RJ8",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 30955,
+     "calls": 13,
+     "candles": 12361,
+     "first": 1751313600,
+     "last": 1797040800
+    }
+   ],
+   "coinId": "tesla-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12715,
+    "first": 1751198400000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "AAPLx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 16,
+   "poolsSkippedOtherPair": 184,
+   "byQuote": {
+    "USDC": 8,
+    "USDT": 0,
+    "SOL": 8
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "Djdm88bGU5NLHvMEWCZqsbLGd28vL8KeS2mxejTnPzoW",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 13806,
+     "calls": 2,
+     "candles": 1014,
+     "first": 1792008000,
+     "last": 1797040800
+    },
+    {
+     "addr": "DTKDZVMq64STrLit7MbQw3q47TEpBBXkkGgnp88bbZec",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 12007,
+     "calls": 2,
+     "candles": 1001,
+     "first": 1793437200,
+     "last": 1797040800
+    },
+    {
+     "addr": "ApniVWuZbZoruTAJdyJcLBA4AVw4DKGdV5fHxo6qrAZT",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 258071,
+     "calls": 3,
+     "candles": 2181,
+     "first": 1789106400,
+     "last": 1797040800
+    },
+    {
+     "addr": "EHdow7Yhmr1ac8Qff9Co1LhSosr38puA6zLd4cbJLdpV",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 34338,
+     "calls": 1,
+     "candles": 842,
+     "first": 1792144800,
+     "last": 1797040800
+    },
+    {
+     "addr": "9ZzFS5poUyyd1BMogv9LmcihFvC7KTBC1mioTDtnCuGB",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 17170,
+     "calls": 2,
+     "candles": 1176,
+     "first": 1792188000,
+     "last": 1797037200
+    },
+    {
+     "addr": "9JsDnmZonykBmrybuYaZUYxr4DCbZZQTdYQzdFXtDr5F",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 9168,
+     "calls": 2,
+     "candles": 1340,
+     "first": 1792166400,
+     "last": 1797040800
+    },
+    {
+     "addr": "CNsYTuhHBkLQmoWtdoQxqkNxtyhXYvWvQJqzmG2evNEa",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 2362,
+     "calls": 1,
+     "candles": 965,
+     "first": 1792144800,
+     "last": 1797040800
+    },
+    {
+     "addr": "EUnoAwXybSenwkvQ3Qp4aWQxmw2AZrVCbAn6Sztjhbjo",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 1684,
+     "calls": 1,
+     "candles": 810,
+     "first": 1792148400,
+     "last": 1797037200
+    },
+    {
+     "addr": "HQijmgUPWBCYyvjBCymBVS9MZbJPmdJuvQXSfFtTZRz5",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 5666,
+     "calls": 2,
+     "candles": 1945,
+     "first": 1787990400,
+     "last": 1797040800
+    },
+    {
+     "addr": "5VgwxAPD37EHPqtW6v6gWq2bznPDqvpaGDuJoyGm6aJG",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 7442,
+     "calls": 1,
+     "candles": 663,
+     "first": 1792148400,
+     "last": 1797037200
+    },
+    {
+     "addr": "2aroyoSiEBD6ekngHERMkoK7JFBLaNCbfSng526vyE51",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "manifest",
+     "reserveUsd": 0,
+     "calls": 1,
+     "candles": 35,
+     "first": 1793408400,
+     "last": 1796832000
+    },
+    {
+     "addr": "3oJpVmbKATLWbKg4G3o1VBfDSMXQJwMv9VqgnS7yXf4R",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 1818,
+     "calls": 2,
+     "candles": 1690,
+     "first": 1788973200,
+     "last": 1797040800
+    },
+    {
+     "addr": "5S3NUMbm8aX6Jvj7TymRHwbP54ae7TX13Q7iFx5p1dK",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 30,
+     "calls": 1,
+     "candles": 95,
+     "first": 1792152000,
+     "last": 1797022800
+    },
+    {
+     "addr": "GoNYqNyhKXrg6n1qbsJbyosLovRvJvXx7xGDD5nNjcWm",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 8,
+     "calls": 1,
+     "candles": 227,
+     "first": 1792162800,
+     "last": 1796972400
+    },
+    {
+     "addr": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 284022,
+     "calls": 12,
+     "candles": 11349,
+     "first": 1751032800,
+     "last": 1797040800
+    },
+    {
+     "addr": "21xzJuNiW7pikhcYRp9WSUVQvE21CsVJSrTS6fm8r3iu",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 1068,
+     "calls": 12,
+     "candles": 11914,
+     "first": 1752681600,
+     "last": 1797040800
+    }
+   ],
+   "coinId": "apple-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12744,
+    "first": 1751043600000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "CRCLx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 21,
+   "poolsSkippedOtherPair": 179,
+   "byQuote": {
+    "USDC": 11,
+    "USDT": 0,
+    "SOL": 10
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "EGxN7NHMGQLwJC89cbfT1VQtgeNRTnfpYbKh88QnMP1F",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 567099,
+     "calls": 1,
+     "candles": 502,
+     "first": 1795150800,
+     "last": 1797040800
+    },
+    {
+     "addr": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 2155619,
+     "calls": 8,
+     "candles": 7282,
+     "first": 1770811200,
+     "last": 1797040800
+    },
+    {
+     "addr": "Hv44BZaqT5URrrAtGk6jvfbWKL2PytWA4ur2r1QnvtQa",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 486158,
+     "calls": 11,
+     "candles": 10551,
+     "first": 1754474400,
+     "last": 1797040800
+    },
+    {
+     "addr": "2YwUUKD4YVnK8jCn2K8H42yE9x6uKWjAdcCrEWn1f7rx",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 2188,
+     "calls": 1,
+     "candles": 569,
+     "first": 1792155600,
+     "last": 1797004800
+    },
+    {
+     "addr": "3zozghHn3cCmbAVPF3Bm5AiyT7VorSdHwTt2qJjLfDo2",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 189354,
+     "calls": 13,
+     "candles": 12066,
+     "first": 1751569200,
+     "last": 1797040800
+    },
+    {
+     "addr": "G39wywquKbHK8F2wZZZFX3fcsyG91VCCbbr6WEVp5axy",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 411094,
+     "calls": 13,
+     "candles": 12070,
+     "first": 1751299200,
+     "last": 1797040800
+    },
+    {
+     "addr": "2wWS1PWAzJP3bxfgKPDpyvW3pY7WMtiuRKR3zUbW1mLu",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 402,
+     "calls": 2,
+     "candles": 1539,
+     "first": 1789664400,
+     "last": 1797040800
+    },
+    {
+     "addr": "FS86ohSNYHW1B9vQDBVmeN68C5sBmhfCuK1ahE6HZs7",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 165,
+     "calls": 1,
+     "candles": 394,
+     "first": 1793887200,
+     "last": 1797040800
+    },
+    {
+     "addr": "5ThN8VGdJvRQUQcejyrGbe6KMpmuurgEw5q9J3L8qsK3",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 5368,
+     "calls": 8,
+     "candles": 7288,
+     "first": 1770652800,
+     "last": 1797040800
+    },
+    {
+     "addr": "HuAhgQ8EV9s6GGufF6Vb9gSSSiaXm9SeK2JLpQivaLST",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 966,
+     "calls": 3,
+     "candles": 2338,
+     "first": 1785916800,
+     "last": 1797040800
+    },
+    {
+     "addr": "5wZoi4gUp8PxZHMgCTDSyDDQDoem5t2vFKh4p4oTPNaH",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 671,
+     "calls": 1,
+     "candles": 184,
+     "first": 1792170000,
+     "last": 1796997600
+    },
+    {
+     "addr": "EXfRmJsgHpF22mqcX8bDmDG3nrtjw8mpisR6Kz7XzrAZ",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "manifest",
+     "reserveUsd": 0,
+     "calls": 1,
+     "candles": 809,
+     "first": 1792144800,
+     "last": 1797037200
+    },
+    {
+     "addr": "8xDbo7RF57nzyu4dJLZqsGpkvQ7FQkaVB8E4UV5JxAEM",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 29693,
+     "calls": 1,
+     "candles": 73,
+     "first": 1792594800,
+     "last": 1794250800
+    },
+    {
+     "addr": "4oaqZGwrg1uJx7g3VuWC55fQmYkmTfmKvzgywqvXmbTB",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 9640,
+     "calls": 1,
+     "candles": 25,
+     "first": 1791475200,
+     "last": 1791990000
+    },
+    {
+     "addr": "5ieArot7nbvPhZttc6b8RJySUQN6b5foCss63SF1dTh9",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 11,
+     "calls": 2,
+     "candles": 1986,
+     "first": 1787320800,
+     "last": 1797040800
+    },
+    {
+     "addr": "UcuYd8J1aRRNtLL3N1htuvEY7Lz3raZiP4JA9ZpkVga",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 4982,
+     "calls": 1,
+     "candles": 12,
+     "first": 1782849600,
+     "last": 1782982800
+    },
+    {
+     "addr": "9fhWexdQMvuH8dkAvCCyaBWTX3AoKYYQuBXWE5Xeekjb",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 4392,
+     "calls": 1,
+     "candles": 13,
+     "first": 1783994400,
+     "last": 1784037600
+    },
+    {
+     "addr": "zamoKMwmwDWyDCQ23pgdzzrtxUjFtTEfjc2N7UdqP6b",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 6250,
+     "calls": 1,
+     "candles": 10,
+     "first": 1789545600,
+     "last": 1789585200
+    },
+    {
+     "addr": "fEcraMALcKnajiM8haLrZx1qAnvAXeMH7ocuPAYcgRY",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "pancakeswap-v3-solana",
+     "reserveUsd": 169,
+     "calls": 4,
+     "candles": 3808,
+     "first": 1779408000,
+     "last": 1797040800
+    },
+    {
+     "addr": "CLULkoamsGqcv2pFn26NNqK7X7v1RvCd7mUB4HnqEe4t",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 2493,
+     "calls": 1,
+     "candles": 111,
+     "first": 1781722800,
+     "last": 1782306000
+    },
+    {
+     "addr": "4xtCQHrCCv1r5yWfXUT7GE8q3j6Hmavtcv8KRw7fjsaN",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 3307,
+     "calls": 1,
+     "candles": 10,
+     "first": 1773410400,
+     "last": 1773500400
+    }
+   ],
+   "coinId": "circle-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12705,
+    "first": 1751306400000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  },
+  "MSTRx": {
+   "poolPages": 10,
+   "poolsListed": 200,
+   "poolsAdmittedForFetch": 15,
+   "poolsSkippedOtherPair": 185,
+   "byQuote": {
+    "USDC": 10,
+    "USDT": 0,
+    "SOL": 5
+   },
+   "wrongSideAdmitted": 0,
+   "pools": [
+    {
+     "addr": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 730766,
+     "calls": 6,
+     "candles": 5289,
+     "first": 1777593600,
+     "last": 1797040800
+    },
+    {
+     "addr": "Fxy48ggDe67R8189bnmcsAtdhTMHhFHpMGUXc7CfJH4e",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 11301,
+     "calls": 3,
+     "candles": 2766,
+     "first": 1783368000,
+     "last": 1797040800
+    },
+    {
+     "addr": "HzyHKnwmRnnu3yZKzvqfhm2VeWo8V4qWtyNVGVLXrcjC",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 19952,
+     "calls": 1,
+     "candles": 546,
+     "first": 1792144800,
+     "last": 1797030000
+    },
+    {
+     "addr": "8yvEgE72BvZs86ZRr9j6ZHgn1zgVpBz2gTmwq7tMcgyH",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 44136,
+     "calls": 10,
+     "candles": 9638,
+     "first": 1754053200,
+     "last": 1797040800
+    },
+    {
+     "addr": "6We3wvmnQjLTkQbiFyR6AE3i8VaisazhuCnKKi6JrTFk",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 2901,
+     "calls": 1,
+     "candles": 36,
+     "first": 1796752800,
+     "last": 1797033600
+    },
+    {
+     "addr": "DmHek82VP6HtBmSz56wDrfr4nJysmtGQhpY7D5HVkGnX",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "byreal",
+     "reserveUsd": 80831,
+     "calls": 10,
+     "candles": 9994,
+     "first": 1758657600,
+     "last": 1797040800
+    },
+    {
+     "addr": "2LWKRFXzfEXSsKdYpr5SERM1qJZXdaYMfMjzuzNzcLHL",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 7101,
+     "calls": 2,
+     "candles": 1052,
+     "first": 1791993600,
+     "last": 1797037200
+    },
+    {
+     "addr": "RyhF4cksVZY7vcqJpoytHcxcGNKRp27PEGhSnEPpbGv",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 232336,
+     "calls": 13,
+     "candles": 12266,
+     "first": 1751302800,
+     "last": 1797040800
+    },
+    {
+     "addr": "CHSijZ92W1A5z93WzGjvBygtxN2LWgAt58uejMDmFVpY",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 1148,
+     "calls": 3,
+     "candles": 2443,
+     "first": 1786626000,
+     "last": 1797037200
+    },
+    {
+     "addr": "3aEUBMqwLV7114xVByKncFwGc3PVZRq1KHyJ4PWbxapG",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 10120,
+     "calls": 1,
+     "candles": 1,
+     "first": 1792501200,
+     "last": 1792501200
+    },
+    {
+     "addr": "47zLVkTD7SePkZWq8b8YiJ4gKHoAvnRq6U3MDodbhWWz",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "hadron",
+     "reserveUsd": 9768,
+     "calls": 1,
+     "candles": 20,
+     "first": 1791475200,
+     "last": 1791558000
+    },
+    {
+     "addr": "CK751YkvVdjWF6cC3Mcs6ibb16DQ417ohXDZ52CRC4xS",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 3279,
+     "calls": 1,
+     "candles": 695,
+     "first": 1792144800,
+     "last": 1796486400
+    },
+    {
+     "addr": "GA6QwE1Vy4EZDqGyZjy7wTjxtZcWenYtayro79m2rkg5",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "meteora",
+     "reserveUsd": 8848,
+     "calls": 1,
+     "candles": 1,
+     "first": 1753254000,
+     "last": 1753254000
+    },
+    {
+     "addr": "HKhP4dxDBc2AT4FNqoFQ38F9DVPbG9ysXQ7Vdoks7Xk4",
+     "quote": "SOL",
+     "side": "base",
+     "dex": "raydium-clmm",
+     "reserveUsd": 338,
+     "calls": 7,
+     "candles": 6989,
+     "first": 1765803600,
+     "last": 1796997600
+    },
+    {
+     "addr": "BCvzjDbADhnT3K35kc5TSeMAafNgu9KZVywUq9zWH2mA",
+     "quote": "USDC",
+     "side": "base",
+     "dex": "orca",
+     "reserveUsd": 672,
+     "calls": 8,
+     "candles": 7154,
+     "first": 1770894000,
+     "last": 1797037200
+    }
+   ],
+   "coinId": "microstrategy-xstock",
+   "coin": {
+    "calls": 7,
+    "points": 12704,
+    "first": 1751310000000,
+    "last": 1797040800000
+   },
+   "rwaPoints": 0
+  }
+ },
+ "sol": {
+  "calls": 7,
+  "points": 13419,
+  "first": 1748736000000,
+  "last": 1797040800000
+ },
+ "finishedAt": "2026-12-12T02:35:31.772Z",
+ "calls": {
+  "requests": 534,
+  "ok": 534,
+  "http429": 0,
+  "other": 0
+ },
+ "wallMinutes": 2.4
+}

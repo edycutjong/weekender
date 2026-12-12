@@ -1,0 +1,11 @@
+SOL { calls: 7, points: 13419, first: 1748736000000, last: 1797040800000 }
+MSTRx {
+  pages: 85,
+  listed: 1682,
+  admitted: 42,
+  byQuote: { USDC: 26, USDT: 1, SOL: 15 },
+  coinId: 'microstrategy-xstock',
+  calls: 336
+}
+DONE { requests: 336, ok: 336, http429: 0, other: 0 } wall min 1.6
+EXIT 0

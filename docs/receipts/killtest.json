@@ -1,0 +1,769 @@
+{
+ "ranAt": "2026-12-12T02:48:20.057Z",
+ "weekends": {
+  "completed": 76,
+  "first": "2025-W26",
+  "last": "2026-W49"
+ },
+ "constants": {
+  "STALE_MIN": 180,
+  "BETA_LOOKBACK": 13,
+  "BETA_MAX_LOOKBACK": 20,
+  "BETA_MIN_WINDOWS": 80,
+  "AC_MIN_WEEKENDS": 13,
+  "LADDER_STEPS": 2,
+  "series": "primary",
+  "minReserveUsd": 20000,
+  "minHistoryHours": 336,
+  "outlierPct": 2,
+  "transientJumpPct": 25,
+  "levelShiftJumpPct": 20,
+  "levelShiftMedianPct": 15
+ },
+ "k1": {
+  "tickerSet": [
+   "SPYx",
+   "QQQx",
+   "NVDAx",
+   "TSLAx",
+   "AAPLx",
+   "CRCLx"
+  ],
+  "per": {
+   "SPYx": {
+    "weekendsInRange": 73,
+    "usable": 73,
+    "rows": 61,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 0,
+    "excludedShare": 0,
+    "reasons": {},
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 5,
+    "rejected": {
+     "reserve": 11,
+     "quote": 6,
+     "noHistory": 0
+    },
+    "counts": {
+     "hoursPrinted": 12374,
+     "outlierDrops": 7,
+     "transientDrops": 0
+    },
+    "freshShareFAO": 1,
+    "faMultiPoolShare": 0.877
+   },
+   "QQQx": {
+    "weekendsInRange": 73,
+    "usable": 72,
+    "rows": 60,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 1,
+    "excludedShare": 0.0137,
+    "reasons": {
+     "stale-A": 1
+    },
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 4,
+    "rejected": {
+     "reserve": 7,
+     "quote": 5,
+     "noHistory": 0
+    },
+    "counts": {
+     "hoursPrinted": 11455,
+     "outlierDrops": 0,
+     "transientDrops": 1
+    },
+    "freshShareFAO": 0.949,
+    "faMultiPoolShare": 0.611
+   },
+   "NVDAx": {
+    "weekendsInRange": 74,
+    "usable": 74,
+    "rows": 62,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 0,
+    "excludedShare": 0,
+    "reasons": {},
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 6,
+    "rejected": {
+     "reserve": 7,
+     "quote": 12,
+     "noHistory": 0
+    },
+    "counts": {
+     "hoursPrinted": 11817,
+     "outlierDrops": 2,
+     "transientDrops": 0
+    },
+    "freshShareFAO": 0.977,
+    "faMultiPoolShare": 0.818
+   },
+   "TSLAx": {
+    "weekendsInRange": 73,
+    "usable": 73,
+    "rows": 61,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 0,
+    "excludedShare": 0,
+    "reasons": {},
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 4,
+    "rejected": {
+     "reserve": 6,
+     "quote": 8,
+     "noHistory": 2
+    },
+    "counts": {
+     "hoursPrinted": 12226,
+     "outlierDrops": 3,
+     "transientDrops": 0
+    },
+    "freshShareFAO": 0.995,
+    "faMultiPoolShare": 0.87
+   },
+   "AAPLx": {
+    "weekendsInRange": 74,
+    "usable": 74,
+    "rows": 62,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 0,
+    "excludedShare": 0,
+    "reasons": {},
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 3,
+    "rejected": {
+     "reserve": 5,
+     "quote": 9,
+     "noHistory": 0
+    },
+    "counts": {
+     "hoursPrinted": 12265,
+     "outlierDrops": 2,
+     "transientDrops": 0
+    },
+    "freshShareFAO": 0.986,
+    "faMultiPoolShare": 0.723
+   },
+   "CRCLx": {
+    "weekendsInRange": 73,
+    "usable": 73,
+    "rows": 61,
+    "evaluable": 49,
+    "firstEvaluable": "2026-W01",
+    "excluded": 0,
+    "excludedShare": 0,
+    "reasons": {},
+    "outcomeSubstituted": 0,
+    "levelShifts": [],
+    "pools": 3,
+    "rejected": {
+     "reserve": 32,
+     "quote": 21,
+     "noHistory": 0
+    },
+    "counts": {
+     "hoursPrinted": 12286,
+     "outlierDrops": 2,
+     "transientDrops": 0
+    },
+    "freshShareFAO": 0.986,
+    "faMultiPoolShare": 0.877
+   }
+  },
+  "passing": [
+   "SPYx",
+   "QQQx",
+   "NVDAx",
+   "TSLAx",
+   "AAPLx",
+   "CRCLx"
+  ],
+  "swappedInMSTRx": false,
+  "verdict": "PASS"
+ },
+ "volumeShareByQuote": {
+  "SPYx": {
+   "USDC": 0.942,
+   "USDT": 0,
+   "SOL": 0.058
+  },
+  "QQQx": {
+   "USDC": 0.794,
+   "USDT": 0,
+   "SOL": 0.206
+  },
+  "NVDAx": {
+   "USDC": 0.794,
+   "USDT": 0,
+   "SOL": 0.206
+  },
+  "TSLAx": {
+   "USDC": 0.873,
+   "USDT": 0,
+   "SOL": 0.127
+  },
+  "AAPLx": {
+   "USDC": 1,
+   "USDT": 0,
+   "SOL": 0
+  },
+  "CRCLx": {
+   "USDC": 0.925,
+   "USDT": 0,
+   "SOL": 0.075
+  },
+  "MSTRx": {
+   "USDC": null,
+   "USDT": null,
+   "SOL": null
+  }
+ },
+ "k1Diagnostics": {
+  "noReserveGate": {
+   "SPYx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 12
+   },
+   "QQQx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 8
+   },
+   "NVDAx": {
+    "inRange": 74,
+    "usable": 74,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 8
+   },
+   "TSLAx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 9
+   },
+   "AAPLx": {
+    "inRange": 74,
+    "usable": 74,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 8
+   },
+   "CRCLx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 23
+   },
+   "MSTRx": {
+    "inRange": 0,
+    "usable": 0,
+    "evaluable": 0,
+    "excludedShare": null,
+    "pools": 0
+   }
+  },
+  "allSeriesInclSol": {
+   "SPYx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 7
+   },
+   "QQQx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 5
+   },
+   "NVDAx": {
+    "inRange": 74,
+    "usable": 74,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 12
+   },
+   "TSLAx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 6
+   },
+   "AAPLx": {
+    "inRange": 74,
+    "usable": 74,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 3
+   },
+   "CRCLx": {
+    "inRange": 73,
+    "usable": 73,
+    "evaluable": 49,
+    "excludedShare": 0,
+    "pools": 6
+   },
+   "MSTRx": {
+    "inRange": 0,
+    "usable": 0,
+    "evaluable": 0,
+    "excludedShare": null,
+    "pools": 0
+   }
+  }
+ },
+ "k2": {
+  "per": {
+   "SPYx": {
+    "excludedShare": 0,
+    "reasons": {}
+   },
+   "QQQx": {
+    "excludedShare": 0.0137,
+    "reasons": {
+     "stale-A": 1
+    }
+   },
+   "NVDAx": {
+    "excludedShare": 0,
+    "reasons": {}
+   },
+   "TSLAx": {
+    "excludedShare": 0,
+    "reasons": {}
+   },
+   "AAPLx": {
+    "excludedShare": 0,
+    "reasons": {}
+   },
+   "CRCLx": {
+    "excludedShare": 0,
+    "reasons": {}
+   }
+  },
+  "tickersAtOrUnder15pct": [
+   "SPYx",
+   "QQQx",
+   "NVDAx",
+   "TSLAx",
+   "AAPLx",
+   "CRCLx"
+  ],
+  "verdict": "PASS"
+ },
+ "k3": {
+  "SPYx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 73,
+     "median": 16.2,
+     "p90": 38.5
+    },
+    "A": {
+     "n": 73,
+     "median": 17.2,
+     "p90": 63.2
+    },
+    "O": {
+     "n": 73,
+     "median": 17.2,
+     "p90": 42.9
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 42,
+     "p90": 60.8
+    },
+    "A": {
+     "n": 13,
+     "median": 33.1,
+     "p90": 66.8
+    },
+    "O": {
+     "n": 13,
+     "median": 56.4,
+     "p90": 89.5
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 68,
+     "median": 17.8,
+     "p90": 58.8
+    },
+    "A": {
+     "n": 60,
+     "median": 14.1,
+     "p90": 60.8
+    },
+    "O": {
+     "n": 70,
+     "median": 20.9,
+     "p90": 67.4
+    }
+   },
+   "activePools": {
+    "F": 2,
+    "A": 2,
+    "O": 3
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 23.1,
+    "n": 25,
+    "floorK": 46.2,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  },
+  "QQQx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 72,
+     "median": 16.4,
+     "p90": 44.1
+    },
+    "A": {
+     "n": 72,
+     "median": 20.7,
+     "p90": 51.4
+    },
+    "O": {
+     "n": 72,
+     "median": 15.8,
+     "p90": 42.8
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 31.1,
+     "p90": 59.3
+    },
+    "A": {
+     "n": 13,
+     "median": 22.4,
+     "p90": 51
+    },
+    "O": {
+     "n": 13,
+     "median": 52.3,
+     "p90": 78.1
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 48,
+     "median": 27.1,
+     "p90": 52.4
+    },
+    "A": {
+     "n": 40,
+     "median": 20.3,
+     "p90": 55.9
+    },
+    "O": {
+     "n": 54,
+     "median": 21.1,
+     "p90": 56.2
+    }
+   },
+   "activePools": {
+    "F": 2,
+    "A": 2,
+    "O": 2
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 21.7,
+    "n": 25,
+    "floorK": 43.4,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  },
+  "NVDAx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 74,
+     "median": 17.4,
+     "p90": 34.3
+    },
+    "A": {
+     "n": 74,
+     "median": 16.1,
+     "p90": 47.4
+    },
+    "O": {
+     "n": 74,
+     "median": 20.7,
+     "p90": 46.4
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 11.6,
+     "p90": 41.7
+    },
+    "A": {
+     "n": 13,
+     "median": 21.9,
+     "p90": 49.6
+    },
+    "O": {
+     "n": 13,
+     "median": 36.1,
+     "p90": 64
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 67,
+     "median": 26,
+     "p90": 52.4
+    },
+    "A": {
+     "n": 54,
+     "median": 24.8,
+     "p90": 60.8
+    },
+    "O": {
+     "n": 68,
+     "median": 22.6,
+     "p90": 64.2
+    }
+   },
+   "activePools": {
+    "F": 3,
+    "A": 2,
+    "O": 3
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 42.8,
+    "n": 25,
+    "floorK": 85.7,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  },
+  "TSLAx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 73,
+     "median": 12.1,
+     "p90": 33.4
+    },
+    "A": {
+     "n": 73,
+     "median": 13.4,
+     "p90": 42.9
+    },
+    "O": {
+     "n": 73,
+     "median": 18.4,
+     "p90": 34.4
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 13.5,
+     "p90": 41.6
+    },
+    "A": {
+     "n": 13,
+     "median": 16.6,
+     "p90": 33.2
+    },
+    "O": {
+     "n": 13,
+     "median": 26.2,
+     "p90": 52.1
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 67,
+     "median": 25.6,
+     "p90": 57.6
+    },
+    "A": {
+     "n": 60,
+     "median": 20,
+     "p90": 55.8
+    },
+    "O": {
+     "n": 68,
+     "median": 14.5,
+     "p90": 40.3
+    }
+   },
+   "activePools": {
+    "F": 3,
+    "A": 2,
+    "O": 3
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 29.6,
+    "n": 25,
+    "floorK": 59.2,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  },
+  "AAPLx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 74,
+     "median": 17.6,
+     "p90": 54.6
+    },
+    "A": {
+     "n": 74,
+     "median": 18.9,
+     "p90": 58.3
+    },
+    "O": {
+     "n": 74,
+     "median": 21.8,
+     "p90": 66.5
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 28.1,
+     "p90": 87.2
+    },
+    "A": {
+     "n": 13,
+     "median": 33.2,
+     "p90": 71.7
+    },
+    "O": {
+     "n": 13,
+     "median": 42.2,
+     "p90": 96.9
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 58,
+     "median": 17.7,
+     "p90": 43.6
+    },
+    "A": {
+     "n": 49,
+     "median": 19.4,
+     "p90": 52.4
+    },
+    "O": {
+     "n": 65,
+     "median": 13.7,
+     "p90": 55.6
+    }
+   },
+   "activePools": {
+    "F": 2,
+    "A": 2,
+    "O": 2
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 14.7,
+    "n": 24,
+    "floorK": 29.4,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  },
+  "CRCLx": {
+   "vsXstockCoin": {
+    "F": {
+     "n": 73,
+     "median": 18.7,
+     "p90": 39.2
+    },
+    "A": {
+     "n": 73,
+     "median": 15,
+     "p90": 44.7
+    },
+    "O": {
+     "n": 73,
+     "median": 21.4,
+     "p90": 53.1
+    }
+   },
+   "vsRwaAggregateDifferentInstrument": {
+    "F": {
+     "n": 12,
+     "median": 19,
+     "p90": 43.4
+    },
+    "A": {
+     "n": 13,
+     "median": 28.3,
+     "p90": 36.4
+    },
+    "O": {
+     "n": 13,
+     "median": 26.1,
+     "p90": 50.8
+    }
+   },
+   "crossPoolDispersionBps": {
+    "F": {
+     "n": 68,
+     "median": 15.8,
+     "p90": 50
+    },
+    "A": {
+     "n": 60,
+     "median": 18,
+     "p90": 49.4
+    },
+    "O": {
+     "n": 68,
+     "median": 18.4,
+     "p90": 50.3
+    }
+   },
+   "activePools": {
+    "F": 3,
+    "A": 2,
+    "O": 3
+   },
+   "floorKProvisionalBps": {
+    "medianNoiseFA90d": 18.8,
+    "n": 25,
+    "floorK": 37.6,
+    "note": "frozen in RULE.md at P1b, not here"
+   },
+   "medianDevOver100bps": []
+  }
+ }
+}
