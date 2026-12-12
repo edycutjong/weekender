@@ -24,7 +24,10 @@ const blockId = opt("--block") ?? (() => { throw new Error("--block <YYYY-Www> i
 const cluster = (opt("--cluster") ?? "devnet") as Cluster;
 if (!["mainnet", "devnet", "localnet"].includes(cluster)) throw new Error(`unknown cluster ${cluster}`);
 const replay = flag("--replay"), dryRun = flag("--dry-run");
-const doFetch = !replay && !flag("--no-fetch");
+// --test-fetch: exercise the live fetch + stability check on a PAST anchor without the time gates; only with --dry-run (never signs).
+const testFetch = flag("--test-fetch");
+if (testFetch && !dryRun) throw new Error("--test-fetch only runs with --dry-run");
+const doFetch = (!replay || testFetch) && !flag("--no-fetch");
 const waitMin = Number(opt("--stability-wait-min") ?? 10);
 const log = (...a: unknown[]) => console.log(...a);
 const iso = (s: number) => new Date(s * 1000).toISOString().replace(".000Z", "Z");
@@ -39,7 +42,7 @@ const lastAllowed = w.open - 90 * 60; // Mon 13:00 UTC on 14 Dec: the last allow
 log(`block ${blockId} · anchor ${iso(w.A)} · open ${iso(w.open)} · outcome hour ${iso(w.O)} · rule ${rule.hash8} · cluster ${cluster}${replay ? " · REPLAY" : ""}`);
 
 // ---- time gates (a live call only) ----
-if (!replay) {
+if (!replay && !testFetch) {
   if (now < w.A) throw new Error(`refusing: the anchor ${iso(w.A)} has not passed (the [A − 1 h, A) candle is not closed)`);
   if (now >= lastAllowed) throw new Error(`refusing: past the last allowed seal ${iso(lastAllowed)} (the bell is ${iso(w.open)})`);
   if (cluster === "mainnet" && waitMin < 10) throw new Error("mainnet: the stability check needs ≥ 10 minutes between fetches");
@@ -67,8 +70,9 @@ if (doFetch) { const l = await topup(cg!, c, tickers, w.A, hours); fetchLogs.pus
 let run = compute();
 log(`call computed in ${run.ms} ms from ${Object.values(run.snap.pools).reduce((s, p) => s + p.length, 0)} pools; inputs sha256 ${run.bytes.sha256.slice(0, 16)}…`);
 if (doFetch) {
+  const ticks = Math.max(1, Math.ceil(waitMin));
   log(`stability check: waiting ${waitMin} min before the second fetch …`);
-  await new Promise((r) => setTimeout(r, waitMin * 60_000));
+  for (let k = 0; k < ticks; k++) { await new Promise((r) => setTimeout(r, (waitMin * 60_000) / ticks)); log(`  … ${Math.round(((k + 1) * waitMin) / ticks)} min`); }
   const l = await topup(cg!, c, tickers, w.A, hours); fetchLogs.push(l); log("fetch #2", l);
   const run2 = compute();
   if (run2.bytes.sha256 !== run.bytes.sha256) {

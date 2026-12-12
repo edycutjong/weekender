@@ -69,5 +69,12 @@
    "floorBps": 20
   }
  ],
- "frozenAt": "2026-12-12T03:01:52.253Z"
+ "frozenAt": "2026-12-12T03:01:52.253Z",
+ "firstCommit": "fda6d3450ba153ec550b9bde6f9628bf1af812d0",
+ "firstCommitTime": "2026-12-12T03:02:00Z",
+ "githubPush": {
+  "pushedAtUtc": "2026-12-12T03:02:02Z",
+  "after": "fda6d34",
+  "source": "GET /repos/edycutjong/weekender/activity (GitHub server time; repo private until the human flips it)"
+ }
 }
