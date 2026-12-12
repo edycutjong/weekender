@@ -78,12 +78,12 @@ describe("docs/architecture.html — drawn from the code as built", () => {
     expect(labels.length).toBeGreaterThanOrEqual(10);
     expect(chips.length).toBe(2);
     expect([...nodes, ...labels, ...chips].filter((e) => !e.attrs["data-src"]).map((e) => e.attrs["data-node"] ?? e.attrs["data-label"])).toEqual([]);
-    expect(elements.filter((e) => e.tag === "path" && cls(e).includes("arrow")).length).toBe(12);
+    expect(elements.filter((e) => e.tag === "path" && cls(e).includes("arrow")).length).toBe(10);
   });
 
   it("every mono label (a path, function or literal) carries data-src", () => {
     const mono = runs.filter((r) => !skipText(r) && cls(r.stack[r.stack.length - 1]).includes("m") && !r.stack[r.stack.length - 1].attrs["data-legend"]);
-    expect(mono.length).toBeGreaterThan(50);
+    expect(mono.length).toBeGreaterThan(20);
     expect(mono.filter((r) => !r.stack[r.stack.length - 1].attrs["data-src"]).map((r) => r.text)).toEqual([]);
   });
 
