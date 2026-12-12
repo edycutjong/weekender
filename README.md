@@ -70,7 +70,7 @@ Full flow in Mermaid: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Chain | Solana Memo program, `@solana/web3.js`, Wallet Standard for "Seal mine" |
 | State | none: files in git (`data/`), the chain is the ledger; no database, no AI in the product |
 
-## 🏆 How CoinGecko API is used
+## 🏆 CoinGecko Integration: How CoinGecko API is used
 
 CoinGecko is the engine: the weekend series does not exist anywhere else in usable form. The key is a Pro key read server-side (`x-cg-pro-api-key`, base `https://pro-api.coingecko.com/api/v3`); it appears in no client bundle (checked: 0 hits in the live JS chunks and `.next/static`).
 
@@ -99,7 +99,7 @@ Row 1 of the 294: **2026-W01, SPYx, EST** (`pnpm backtest` writes the file; each
 | `model` · `floorBps` | −39.32 · 51.8 | the rule's raw forecast · the noise floor for SPYx |
 | `status` · `deployed` | abstain · 0 | |model| is under the floor, so the deployed call is NO CALL |
 
-## ⛓️ How Solana is used
+## ⛓️ Live Deployment: How Solana is used
 
 Solana is the notary, not decoration: a call only counts if its transaction landed **before the NYSE bell** and was signed by the desk. No wallet is needed to read anything; every page is a read-only call.
 
