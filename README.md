@@ -8,3 +8,11 @@ A public, on-chain-sealed call for Monday's NYSE open, computed from weekend tra
 Data by CoinGecko API.
 
 Work in progress. Run: `pnpm install`, then `pnpm spike` (needs `COINGECKO_API_KEY`).
+
+## 🏗️ Architecture
+
+<p align="center">
+  <a href="docs/architecture.png"><img src="docs/architecture.png" alt="Weekend Desk architecture, as built: CoinGecko Pro API candles feed one rule implementation that only sees rows ending by Sunday's 22:00 UTC anchor; the call is hashed and sealed in one Solana memo before Monday's bell, scored after it by reading the memo back from the chain, and anyone can re-hash the published files against the memo in a browser." width="100%"></a>
+</p>
+
+Drawn from the code at commit `9a18fab`. Source: [`docs/architecture.html`](docs/architecture.html) (open it in a browser). Every file, function and number on it is resolved against this repo by [`tests/architecture.test.ts`](tests/architecture.test.ts), so a rename breaks the test instead of leaving the diagram wrong.
