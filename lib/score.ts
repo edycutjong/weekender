@@ -59,3 +59,26 @@ export function scoreMemo(memo: Extract<ParsedMemo, { kind: "call" }>, outcomes:
     };
   });
 }
+
+export interface SealRow { signature: string; signer: string | null; slot: number; blockTime: number | null; failed: boolean; kind: string; blockId: string | null; accepted: boolean }
+export type Standing = "counted" | "duplicate" | "not-desk" | "not-counted";
+
+/**
+ * First valid seal per wallet per weekend counts; later ones are duplicates (complexity.md L5). A "wd1|" call memo counts only when the desk
+ * signed it. Not counted: failed transactions, late or malformed seals, rows that are not seals.
+ */
+export function standings(rows: SealRow[], desk: string): Map<string, Standing> {
+  const out = new Map<string, Standing>();
+  const groups = new Map<string, SealRow[]>();
+  for (const r of rows) {
+    if (r.failed || !r.accepted || !r.blockId || (r.kind !== "call" && r.kind !== "outside")) { out.set(r.signature, "not-counted"); continue; }
+    if (r.kind === "call" && r.signer !== desk) { out.set(r.signature, "not-desk"); continue; }
+    const k = `${r.kind}|${r.signer}|${r.blockId}`;
+    groups.set(k, [...(groups.get(k) ?? []), r]);
+  }
+  for (const g of groups.values()) {
+    g.sort((a, b) => a.slot - b.slot || (a.blockTime ?? 0) - (b.blockTime ?? 0) || (a.signature < b.signature ? -1 : 1));
+    g.forEach((r, i) => out.set(r.signature, i === 0 ? "counted" : "duplicate"));
+  }
+  return out;
+}

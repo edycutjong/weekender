@@ -1,21 +1,21 @@
 {
  "cluster": "localnet",
  "block": "2026-W49",
- "ranAtUtc": "2026-12-12T03:11:02.488Z",
+ "ranAtUtc": "2026-12-12T03:31:55.549Z",
  "verdict": "PASS",
  "note": "solana-test-validator (ephemeral local chain): proves the code path end to end, not a public timestamp",
  "rule": {
   "sha256": "7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
   "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
-  "signature": "5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg",
-  "explorer": "https://explorer.solana.com/tx/5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
+  "signature": "3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs",
+  "explorer": "https://explorer.solana.com/tx/3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
  },
  "seal": {
-  "signature": "biEU1x4HgZsnwk2mPi86LmCxVmyjaTQrvdkyxeVxvFebhZDFwCBTggVFcA5dMtCpPRpwmfMT7A59o9ZPjTksMuh",
-  "memo": "wd1|2026-W49|2026-12-06T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:ba2feed76bf6a7f1ad194f520d82500fbc624bbd383afa3443539789195a912e",
+  "signature": "4GuBJsK3ymXduKxQbV1vj5GkjXEve4MyHbvqsiy6n4icdymeat7yiQUV5PYLE3FZFDMNDDc2zDzqExbL37UpeHjk",
+  "memo": "wd1|2026-W49|2026-12-06T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:5a3bbcc7d5c28c5dca7f9530a8f8a343a42bac841ddeb8da85f4c6d5a1b0d46a",
   "bytes": 163,
-  "blockTimeUtc": "2026-12-12T03:09:02Z",
-  "explorer": "https://explorer.solana.com/tx/biEU1x4HgZsnwk2mPi86LmCxVmyjaTQrvdkyxeVxvFebhZDFwCBTggVFcA5dMtCpPRpwmfMT7A59o9ZPjTksMuh?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
+  "blockTimeUtc": "2026-12-12T03:31:17Z",
+  "explorer": "https://explorer.solana.com/tx/4GuBJsK3ymXduKxQbV1vj5GkjXEve4MyHbvqsiy6n4icdymeat7yiQUV5PYLE3FZFDMNDDc2zDzqExbL37UpeHjk?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104"
  },
  "score": [
   {

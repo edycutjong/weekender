@@ -52,22 +52,48 @@ export const memoIx = (signer: PublicKey, text: string) =>
 
 export interface SentMemo { signature: string; slot: number; blockTime: number | null; signer: string; memo: string; bytes: number; cluster: Cluster; explorer: string; tx: unknown }
 
-/** One shot: fresh blockhash → sign → send → confirm → getTransaction (recorded). Throws on any error; nothing is retried blindly. */
-export async function sendMemo(conn: Connection, kp: Keypair, text: string, cluster: Cluster): Promise<SentMemo> {
+export interface Signed { signature: string; blockhash: string; lastValidBlockHeight: number; memo: string; signer: string; cluster: Cluster; signedAtUtc: string }
+
+/**
+ * One shot: fresh blockhash → sign → onSigned (the caller persists the signature BEFORE anything is broadcast) → send → confirm →
+ * getTransaction. Throws on any error; nothing is retried blindly. A throw after onSigned leaves a pending record that resolvePending() settles.
+ */
+export async function sendMemo(conn: Connection, kp: Keypair, text: string, cluster: Cluster, onSigned?: (s: Signed) => void): Promise<SentMemo> {
   const bytes = Buffer.byteLength(text, "utf8");
   const { blockhash, lastValidBlockHeight } = await conn.getLatestBlockhash("confirmed");
   const tx = new Transaction({ feePayer: kp.publicKey, blockhash, lastValidBlockHeight }).add(memoIx(kp.publicKey, text));
   tx.sign(kp);
-  const signature = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false, preflightCommitment: "confirmed" });
+  const signature = bs58.encode(tx.signature!);
+  onSigned?.({ signature, blockhash, lastValidBlockHeight, memo: text, signer: kp.publicKey.toBase58(), cluster, signedAtUtc: new Date().toISOString() });
+  const sent = await conn.sendRawTransaction(tx.serialize(), { skipPreflight: false, preflightCommitment: "confirmed" });
+  if (sent !== signature) throw new Error(`RPC returned signature ${sent}, expected ${signature}`);
   const conf = await conn.confirmTransaction({ signature, blockhash, lastValidBlockHeight }, "confirmed");
   if (conf.value.err) throw new Error(`transaction ${signature} failed: ${JSON.stringify(conf.value.err)}`);
+  return fetchSent(conn, signature, text, bytes, kp.publicKey.toBase58(), cluster);
+}
+
+async function fetchSent(conn: Connection, signature: string, text: string, bytes: number, signer: string, cluster: Cluster): Promise<SentMemo> {
   let got: any = null;
   for (let i = 0; i < 20 && !got; i++) {
     got = await conn.getTransaction(signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
     if (!got) await new Promise((r) => setTimeout(r, 500));
   }
   if (!got) throw new Error(`transaction ${signature} confirmed but getTransaction returned nothing`);
-  return { signature, slot: got.slot, blockTime: got.blockTime ?? null, signer: kp.publicKey.toBase58(), memo: text, bytes, cluster, explorer: explorer(signature, cluster), tx: got };
+  return { signature, slot: got.slot, blockTime: got.blockTime ?? null, signer, memo: text, bytes, cluster, explorer: explorer(signature, cluster), tx: got };
+}
+
+/**
+ * Settle a pending (signed, maybe broadcast) memo: "landed" (returns the SentMemo), "failed" (landed with an error), "expired" (not found and
+ * its blockhash can no longer land: safe to sign again), or "unknown" (not found yet but the blockhash is still valid: wait, never re-sign).
+ */
+export async function resolvePending(conn: Connection, p: Signed): Promise<{ state: "landed" | "failed" | "expired" | "unknown"; sent?: SentMemo; err?: unknown }> {
+  const st = (await conn.getSignatureStatuses([p.signature], { searchTransactionHistory: true })).value[0];
+  if (st && st.err) return { state: "failed", err: st.err };
+  if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) {
+    return { state: "landed", sent: await fetchSent(conn, p.signature, p.memo, Buffer.byteLength(p.memo, "utf8"), p.signer, p.cluster) };
+  }
+  const height = await conn.getBlockHeight("confirmed");
+  return { state: height > p.lastValidBlockHeight ? "expired" : "unknown" };
 }
 
 /** data/chain/<cluster>-<sig>.json: the raw getTransaction JSON, the browser verifier's input (localnet rehearsals: data/rehearsal/chain/). */
@@ -91,9 +117,13 @@ export function memosInTx(tx: any): string[] {
   return out;
 }
 
-export interface LedgerRow { signature: string; slot: number; blockTime: number | null; err: unknown; memo: string | null; parsed: ParsedMemo | null }
+export interface LedgerRow { signature: string; slot: number; blockTime: number | null; err: unknown; memo: string | null; parsed: ParsedMemo | null; signer: string | null }
 
-/** Every signature touching the desk (paged, 1,000 per page), with its memo parsed. Failed transactions are kept and flagged, never scored. */
+/**
+ * Every signature touching the desk (paged, 1,000 per page), with its memo parsed. Failed transactions are kept and flagged, never scored.
+ * For every wd1 memo the fee payer (signer) is read with getTransaction: anyone can send a "wd1|…" memo plus a tag transfer to the desk,
+ * so a call counts as the desk's only when the desk signed it.
+ */
 export async function readLedger(conn: Connection, desk: PublicKey, maxPages = 20): Promise<LedgerRow[]> {
   const rows: LedgerRow[] = [];
   let before: string | undefined;
@@ -102,7 +132,13 @@ export async function readLedger(conn: Connection, desk: PublicKey, maxPages = 2
     for (const s of page) {
       const texts = memoTexts(s.memo);
       const wd = texts.find((t) => t.startsWith("wd1")) ?? null;
-      rows.push({ signature: s.signature, slot: s.slot, blockTime: s.blockTime ?? null, err: s.err, memo: wd ?? s.memo ?? null, parsed: wd ? parseMemo(wd) : null });
+      let signer: string | null = null;
+      if (wd) {
+        const tx: any = await conn.getTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
+        const k0 = tx?.transaction?.message?.staticAccountKeys?.[0] ?? tx?.transaction?.message?.accountKeys?.[0];
+        signer = k0 ? (typeof k0 === "string" ? k0 : k0.toBase58()) : null;
+      }
+      rows.push({ signature: s.signature, slot: s.slot, blockTime: s.blockTime ?? null, err: s.err, memo: wd ?? s.memo ?? null, parsed: wd ? parseMemo(wd) : null, signer });
     }
     if (page.length < 1000) break;
     before = page.at(-1)!.signature;

@@ -125,3 +125,10 @@ export function sundayOfBlock(id: string): string {
   if (isoWeekId(sunday) !== id) throw new Error(`block ${id} round-trip failed (${sunday})`);
   return sunday;
 }
+
+export const FIRST_SUNDAY = "2025-06-29"; // the first Sunday after the xStocks launch (30 Jun 2025)
+
+/** Every weekend from FIRST_SUNDAY through the block's Sunday (the block is the last element). */
+export function weekendsThrough(blockId: string): Weekend[] {
+  return weekendsBetween(FIRST_SUNDAY, sundayOfBlock(blockId));
+}

@@ -1,50 +1,17 @@
-// Build the sealed call: the input snapshot (every raw candle ≤ A of every primary-candidate pool, and every SOL point ≤ A), the rule run on
-// exactly that snapshot, and the canonical call JSON. Re-running runRule on a decompressed snapshot reproduces the call (verify_offline).
-import { gzipSync, gunzipSync } from "node:zlib";
-import { weekendsBetween, sundayOfBlock, type Weekend } from "./calendar.ts";
-import { HOUR, type RawPool } from "./stitch.ts";
+// Build the sealed call: the rule run on exactly the input snapshot (lib/snapshot.ts), and the canonical call JSON. Re-running runRule on a decompressed snapshot reproduces the call (verify_offline).
+import { weekendsThrough, type Weekend } from "./calendar.ts";
+import type { RawPool } from "./stitch.ts";
 import { runRule, type WeekendCall } from "./rule.ts";
-import { makeProvider, primaryCandidates } from "./rawstore.ts";
+import { makeProvider } from "./rawstore.ts";
 import { stitchParams, type LoadedRule } from "./ruleConstants.ts";
-import { canonical, sha256Hex, type CallJson } from "./canonical.ts";
-import type { SolPts } from "./quality.ts";
+import { canonical, type CallJson } from "./canonical.ts";
+import type { Snapshot } from "./snapshot.ts";
 import type { Ticker } from "./tickers.ts";
 
-export const FIRST_SUNDAY = "2025-06-29"; // the first Sunday after the xStocks launch (30 Jun 2025)
-
-export interface Snapshot {
-  v: 1; ruleHash: string; blockId: string; asOf: number;
-  pools: Record<string, RawPool[]>; // per ticker, sorted by address; ohlcv rows with candle END ≤ asOf
-  sol: SolPts; // points ≤ asOf
-}
+export { makeSnapshot, snapshotBytes, readSnapshotGz, type Snapshot } from "./snapshot.ts";
+export { weekendsThrough } from "./calendar.ts";
 
 const iso = (s: number) => new Date(s * 1000).toISOString().replace(".000Z", "Z");
-
-export function weekendsThrough(blockId: string): Weekend[] {
-  const sunday = sundayOfBlock(blockId);
-  return weekendsBetween(FIRST_SUNDAY, sunday);
-}
-
-/** Cut the raw store at the anchor. Only pools that can pass the primary quote + reserve gates are kept (the rest can never enter the call). */
-export function makeSnapshot(rule: LoadedRule, blockId: string, asOf: number, raw: Map<Ticker, RawPool[]>, sol: SolPts): Snapshot {
-  const pools: Record<string, RawPool[]> = {};
-  for (const t of rule.constants.tickers) {
-    pools[t] = primaryCandidates(raw.get(t) ?? [], rule.constants)
-      .map((p) => ({ addr: p.addr, quote: p.quote, side: p.side, reserveUsd: p.reserveUsd, dex: p.dex, createdAt: p.createdAt, ohlcv: p.ohlcv.filter((k) => k[0] + HOUR <= asOf) }))
-      .sort((a, b) => (a.addr < b.addr ? -1 : 1));
-  }
-  return { v: 1, ruleHash: rule.sha256, blockId, asOf, pools, sol: sol.filter(([t]) => t <= asOf) };
-}
-
-/** The snapshot's bytes (JSON) and their sha256: inputsSha256 binds these exact bytes; the .gz file is only their transport. */
-export function snapshotBytes(s: Snapshot) {
-  const json = JSON.stringify(s);
-  return { json, sha256: sha256Hex(json), gz: gzipSync(Buffer.from(json, "utf8"), { level: 9 }) };
-}
-export const readSnapshotGz = (buf: Buffer): { snap: Snapshot; sha256: string } => {
-  const json = gunzipSync(buf).toString("utf8");
-  return { snap: JSON.parse(json), sha256: sha256Hex(json) };
-};
 
 /** Run the rule on a snapshot only. The last weekend in the list is the block being called. */
 export function callFromSnapshot(rule: LoadedRule, snap: Snapshot): { calls: WeekendCall[]; weekends: Weekend[] } {

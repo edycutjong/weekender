@@ -2,7 +2,7 @@
 // and the score read from the memo (never re-derived). Synthetic transaction records, test-only.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { checkJson, checkSeal, scoreMemo } from "../lib/score.ts";
+import { checkJson, checkSeal, scoreMemo, standings } from "../lib/score.ts";
 import { deskMemo, parseMemo, type CallJson } from "../lib/canonical.ts";
 import { weekendFor } from "../lib/calendar.ts";
 
@@ -64,7 +64,31 @@ describe("scoreMemo (invariant 6: Ŝ from the memo)", () => {
     const other = { ...json, items: [{ ...json.items[0], shat: 500 }, json.items[1]] };
     expect(scoreMemo(memo, out, other)[0].shat).toBe(-40);
   });
-  it("score.ts and lib/score.ts never import the rule engine (no re-derivation path)", () => {
-    expect(readFileSync("lib/score.ts", "utf8")).not.toMatch(/from "\.\/rule\.ts"/);
+  it("scripts/score.ts and everything it imports never reach the rule engine (no re-derivation path)", () => {
+    const seen = new Set<string>();
+    const visit = (f: string) => {
+      if (seen.has(f)) return;
+      seen.add(f);
+      for (const m of readFileSync(f, "utf8").matchAll(/from "(\.{1,2}\/[^"]+\.ts)"/g)) visit(new URL(m[1], "file://" + process.cwd() + "/" + f).pathname.slice(process.cwd().length + 1));
+    };
+    visit("scripts/score.ts");
+    expect([...seen].filter((f) => /lib\/(rule|callbuild)\.ts$/.test(f))).toEqual([]);
+    expect(seen.has("lib/score.ts") && seen.has("lib/snapshot.ts")).toBe(true);
+  });
+});
+
+describe("standings: first valid seal per wallet per weekend; desk calls must be desk-signed", () => {
+  const D = "DESK", V = "VISITOR";
+  const row = (signature: string, signer: string, slot: number, kind = "call", extra: any = {}) => ({ signature, signer, slot, blockTime: 1000 + slot, failed: false, kind, blockId: "2026-W50", accepted: true, ...extra });
+  it("the earliest desk call counts, a later one is a duplicate, a call signed by another wallet is not the desk's", () => {
+    const st = standings([row("b", D, 20), row("a", D, 10), row("x", V, 5)], D);
+    expect([st.get("a"), st.get("b"), st.get("x")]).toEqual(["counted", "duplicate", "not-desk"]);
+  });
+  it("failed, late (not accepted) and other-block rows never count; outside seals dedupe per wallet", () => {
+    const st = standings([row("f", D, 1, "call", { failed: true }), row("l", D, 2, "call", { accepted: false }), row("u1", V, 3, "outside"), row("u2", V, 4, "outside"), row("w51", D, 5, "call", { blockId: "2026-W51" })], D);
+    expect([st.get("f"), st.get("l"), st.get("u1"), st.get("u2"), st.get("w51")]).toEqual(["not-counted", "not-counted", "counted", "duplicate", "counted"]);
+  });
+  it("exactly A + 60 min is still the main cohort (the cutoff is strictly after)", () => {
+    expect(checkSeal(memo, w.A + 60 * 60, w, 60).cohort).toBe("main");
   });
 });

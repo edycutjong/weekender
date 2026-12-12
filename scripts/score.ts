@@ -7,10 +7,12 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { Connection } from "@solana/web3.js";
 import { loadRule, stitchParams } from "../lib/ruleConstants.ts";
 import { loadPools, topup, makeProvider } from "../lib/rawstore.ts";
-import { readSnapshotGz, weekendsThrough } from "../lib/callbuild.ts";
+import { weekendsThrough } from "../lib/calendar.ts";
+import { readSnapshotGz } from "../lib/snapshot.ts";
 import { parseMemo, type CallJson } from "../lib/canonical.ts";
-import { memosInTx, recordTx, rpcUrl, type Cluster } from "../lib/chain.ts";
-import { checkJson, checkSeal, scoreMemo, type Outcome } from "../lib/score.ts";
+import { PublicKey } from "@solana/web3.js";
+import { loadDesk, memosInTx, readLedger, recordTx, rpcUrl, type Cluster } from "../lib/chain.ts";
+import { checkJson, checkSeal, scoreMemo, standings, type Outcome } from "../lib/score.ts";
 import { outcomeSide } from "../lib/quality.ts";
 import { CoinGecko } from "../lib/cg.ts";
 import type { Ticker } from "../lib/tickers.ts";
@@ -44,7 +46,27 @@ const text = memosInTx(tx).find((m) => m.startsWith("wd1|"));
 const memo = parseMemo(text ?? "");
 if (memo.kind !== "call") throw new Error(`no parseable wd1 call memo in ${sig}: ${text}`);
 if (memo.blockId !== blockId) throw new Error(`memo is for ${memo.blockId}, not ${blockId}`);
+// The desk must have signed it, and it must be the desk's FIRST valid seal of this block (later ones are duplicates, never scored).
+const desk = loadDesk();
+const deskAddr = cluster === "mainnet" ? desk.mainnet : desk.devnet; // localnet rehearsals sign with the devnet desk key
+const k0: any = (tx.transaction.message as any).staticAccountKeys?.[0] ?? (tx.transaction.message as any).accountKeys?.[0];
+const signer = typeof k0 === "string" ? k0 : k0?.toBase58();
+if (signer !== deskAddr) throw new Error(`refusing: ${sig} was signed by ${signer}, not the ${cluster} desk ${deskAddr}`);
 const seal = checkSeal(memo, tx.blockTime!, w, c.laterInformationMin);
+if (seal.accepted) {
+  const rows = (await readLedger(conn, new PublicKey(deskAddr))).map((r) => {
+    const p = r.parsed;
+    const ok = !!p && p.kind === "call" && p.blockId === blockId && !!r.blockTime && checkSeal(p, r.blockTime, w, c.laterInformationMin).accepted;
+    return { signature: r.signature, signer: r.signer, slot: r.slot, blockTime: r.blockTime, failed: r.err != null, kind: p?.kind ?? "none", blockId: p && p.kind === "call" ? p.blockId : null, accepted: ok };
+  });
+  const st = standings(rows, deskAddr);
+  const counted = rows.find((r) => r.blockId === blockId && st.get(r.signature) === "counted");
+  if (counted && counted.signature !== sig) {
+    throw new Error(`refusing: ${sig} is a DUPLICATE desk seal of ${blockId}; the counted (first valid) seal is ${counted.signature}. Score that one: --sig ${counted.signature}`);
+  }
+  const dups = rows.filter((r) => r.blockId === blockId && st.get(r.signature) === "duplicate").map((r) => r.signature);
+  if (dups.length) log(`NOTE: ${dups.length} later desk seal(s) of ${blockId} listed as duplicates, never scored: ${dups.join(", ")}`);
+}
 log(`seal ${sig.slice(0, 16)}… blockTime ${iso(tx.blockTime!)} · lag ${seal.sealLagMin} min · cohort ${seal.cohort} · ${seal.accepted ? "accepted" : seal.why}`);
 if (!seal.accepted && !rehearsal) {
   writeFileSync(`${base}score.json`, JSON.stringify({ blockId, signature: sig, status: seal.late ? "late" : "malformed", seal }, null, 1) + "\n");
@@ -55,7 +77,11 @@ if (!seal.accepted && !rehearsal) {
 const json: CallJson | null = existsSync(`${base}call.json`) ? JSON.parse(readFileSync(`${base}call.json`, "utf8")) : null;
 const jc = checkJson(memo, json);
 log(`call JSON: ${jc.label}`);
-if (jc.label === "MISMATCH") { log("MISMATCH: the stored call JSON does not hash to the sealed memo. Score withheld."); process.exit(2); }
+if (jc.label === "MISMATCH") {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${base}score.json`, JSON.stringify({ blockId, signature: sig, status: "withheld", reason: "MISMATCH: the stored call JSON does not hash to the sealed memo", json: jc }, null, 1) + "\n");
+  log("MISMATCH: the stored call JSON does not hash to the sealed memo. Score withheld."); process.exit(2);
+}
 if (memo.ruleHash8 !== rule.hash8) log(`NOTE: the memo was sealed under rule ${memo.ruleHash8}; this checkout is rule ${rule.hash8}`);
 
 // 3. the outcome hours only (step k is read from the stitch truncated at O + (k + 1) h)

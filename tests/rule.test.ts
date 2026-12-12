@@ -130,3 +130,14 @@ describe("betaDark lookback (hand-built window counts)", () => {
     expect(betaDark(ws, 20, c).weekends).toBe(13);
   });
 });
+
+describe("SOL after the anchor cannot move the call", () => {
+  it("perturbing every SOL point after A leaves the call unchanged", () => {
+    const i = world.weekends.length - 2;
+    const A = world.weekends[i].A;
+    const solP = world.sol.map(([t, p]) => [t, t > A ? p * 1.5 : p] as [number, number]);
+    const base = runRule({ rule, weekends: world.weekends, sol: world.sol, series: makeProvider(world.pools, stitchParams(c)), tickers: SYN_TICKERS }, i)[i];
+    const pert = runRule({ rule, weekends: world.weekends, sol: solP, series: makeProvider(world.pools, stitchParams(c)), tickers: SYN_TICKERS }, i)[i];
+    expect(pert.items.map((x) => [x.model, x.lo, x.hi, x.beta])).toEqual(base.items.map((x) => [x.model, x.lo, x.hi, x.beta]));
+  });
+});

@@ -7,12 +7,12 @@
  "chain": {
   "localnet": {
    "memo": "wd1rule|7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
-   "signature": "5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg",
-   "slot": 17,
-   "blockTimeUtc": "2026-12-12T03:08:52.000Z",
+   "signature": "3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs",
+   "slot": 3,
+   "blockTimeUtc": "2026-12-12T03:31:11.000Z",
    "signer": "Djh7xhGhH9HvMz8ZT5dT4fjvKkuMevyk3vir7gCTQ2gG",
-   "explorer": "https://explorer.solana.com/tx/5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104",
-   "record": "data/rehearsal/chain/localnet-5Jx7R5z67fGUD4MkZamMhV1bx33MeQxuWWVY4o4Y6TViJW7dkRzpSdPw7pojkHwLzUfemPb4zGkKcUHEANRzhYmg.json"
+   "explorer": "https://explorer.solana.com/tx/3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A18104",
+   "record": "data/rehearsal/chain/localnet-3WifMvkUy6XPwo1aZ7Ns4HTDL5o43ehEu3SquVBFjiPjMvHuxHp5dp1FDGgkVqhTJUyCFKvqxRAV6of1R8UrhnWs.json"
   }
  }
 }
