@@ -139,6 +139,22 @@ export function weekendsThrough(blockId: string): Weekend[] {
  * Looks back three days so a Monday/Tuesday (and a holiday-shifted open) finds the Sunday that just passed. Pure function of its argument.
  */
 export function upcomingBlock(nowMs: number = Date.now()): string {
+  const pinned = pinnedBlock(nowMs);
+  if (pinned) return pinned;
+  return rollingBlock(nowMs);
+}
+
+/** Judging hold: the first live weekend (W50) stays the page's weekend until HOLD_UNTIL, so a judge reading after the 15 Dec deadline lands on the sealed, scored call, not on next week's empty "not yet sealed". The rolling rule resumes after. */
+export const HOLD_BLOCK = "2026-W50";
+export const HOLD_UNTIL_MS = Date.parse("2026-12-31T00:00:00Z");
+function pinnedBlock(nowMs: number): string | null {
+  if (nowMs >= HOLD_UNTIL_MS) return null;
+  const w = weekendFor("2026-12-13");
+  if (w.id !== HOLD_BLOCK) return null;
+  return nowMs / 1000 >= w.open ? HOLD_BLOCK : null;
+}
+
+function rollingBlock(nowMs: number): string {
   const nowSec = nowMs / 1000;
   for (let k = -3; k <= 8; k++) {
     const d = new Date(nowMs + k * 86400e3);

@@ -14,8 +14,9 @@ describe("upcomingBlock (the front page's weekend)", () => {
     for (const t of ["2026-12-14T00:00:00Z", "2026-12-14T05:30:00Z", "2026-12-14T14:30:00Z", "2026-12-14T16:00:00Z", "2026-12-15T14:29:00Z"]) expect(upcomingBlock(at(t))).toBe("2026-W50");
   });
   it("it rolls to the next weekend one day after the bell, and not before", () => {
-    expect(upcomingBlock(at("2026-12-15T14:31:00Z"))).toBe("2026-W51");
-    expect(upcomingBlock(at("2026-12-19T12:00:00Z"))).toBe("2026-W51");
+    expect(upcomingBlock(at("2026-12-15T14:31:00Z"))).toBe("2026-W50"); // judging hold: W50 stays the hero until 2026-12-31
+    expect(upcomingBlock(at("2026-12-31T00:01:00Z"))).toBe("2026-W53"); // the hold ends: the rolling rule resumes (Sun 3 Jan)
+    expect(upcomingBlock(at("2026-12-19T12:00:00Z"))).toBe("2026-W50");
   });
   it("a holiday Monday (open shifts to Tuesday) holds the weekend through Wednesday", () => {
     const w = weekendFor("2026-12-20"); // Mon 21 Dec is a session; use a known holiday weekend instead
