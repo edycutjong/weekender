@@ -18,7 +18,7 @@ export default async function LedgerPage() {
       </section>
       {errors.length > 0 && <div className="strip" style={{ marginTop: 18 }}><b>RPC</b><span>{errors.join(" · ")} — rows from that cluster are missing; the explorer links on the front page still work.</span></div>}
       <section className="sheet">
-        <div className="sheet-h"><h2>{rows.length} memos</h2><span className="note">mainnet first by time; devnet rows are rehearsals and receipts</span></div>
+        <div className="sheet-h"><h2>{rows.length} memos</h2><span className="note">newest first; each row says mainnet or devnet — devnet rows are rehearsals and receipts, not the live record</span></div>
         <div className="tscroll">
           <table className="t">
             <thead><tr><th>When (UTC)</th><th>Signer</th><th className="txt">Kind</th><th>Block</th><th className="txt">Timing</th><th className="txt">Score</th><th>Memo</th></tr></thead>
