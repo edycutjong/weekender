@@ -1,0 +1,12 @@
+# Default gitleaks rules, plus one allowlist: recorded public API responses (CoinGecko fixtures, Solana RPC JSON).
+# Their base58 token/pool/wallet addresses trip `generic-api-key`. No credential is ever written into these files:
+# the CoinGecko key is sent as a header and never stored (checked by an exact-match grep of the key against git history).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "recorded public API responses (base58 Solana addresses)"
+paths = [
+  '''^data/fixtures/.*\.json$''',
+  '''^data/chain/.*\.json$''',
+]
