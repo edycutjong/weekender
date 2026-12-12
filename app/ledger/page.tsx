@@ -21,13 +21,15 @@ export default async function LedgerPage() {
         <div className="sheet-h"><h2>{rows.length} memos</h2><span className="note">mainnet first by time; devnet rows are rehearsals and receipts</span></div>
         <div className="tscroll">
           <table className="t">
-            <thead><tr><th>When (UTC)</th><th>Cluster</th><th>Kind</th><th>Block</th><th>Timing</th><th>Memo</th></tr></thead>
+            <thead><tr><th>When (UTC)</th><th>Cluster</th><th>Signer</th><th>Kind</th><th>Block</th><th>Timing</th><th>Score</th><th>Memo</th></tr></thead>
             <tbody>{rows.map((r) => (
               <tr key={r.signature + r.memo}>
                 <td className="data"><a href={r.explorer} target="_blank" rel="noopener">{r.blockTimeUtc.replace("T", " ").replace("Z", "")}</a></td>
-                <td>{r.cluster === "mainnet" ? <b>mainnet</b> : "devnet"}</td><td>{KIND[r.kind] ?? r.kind}</td><td className="data">{r.blockId ?? "—"}</td>
-                <td style={{ fontSize: 16 }}>{r.timing ?? "—"}</td>
-                <td className="data" style={{ fontSize: 16, wordBreak: "break-all", textAlign: "left", maxWidth: 420 }}>{r.memo}</td>
+                <td>{r.cluster === "mainnet" ? <b>mainnet</b> : "devnet"}</td>
+                <td className="data">{r.signer ? `${r.signer.slice(0, 4)}…${r.signer.slice(-4)}` : "—"}{r.signerIsDesk ? " (desk)" : ""}</td>
+                <td>{KIND[r.kind] ?? r.kind}</td><td className="data">{r.blockId ?? "—"}</td>
+                <td>{r.timing ?? "—"}</td><td>{r.score ?? "—"}</td>
+                <td className="data" style={{ textAlign: "left" }} title={r.memo}>{r.memo.length > 34 ? `${r.memo.slice(0, 22)}…${r.memo.slice(-8)}` : r.memo}</td>
               </tr>
             ))}</tbody>
           </table>

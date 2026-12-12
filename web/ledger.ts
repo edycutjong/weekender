@@ -1,10 +1,24 @@
 import "server-only";
-import { deskMemos, explorerTx, type Cluster } from "./chain";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DESK, deskMemos, explorerTx, getTx, txSigner, type Cluster } from "./chain";
 import { weekendFor, sundayOfBlock } from "../lib/calendar.ts";
 
 export interface LedgerEntry {
   cluster: Cluster; signature: string; explorer: string; slot: number; blockTimeUtc: string; kind: string; blockId: string | null;
-  memo: string; timing: string | null;
+  memo: string; timing: string | null; signer: string | null; signerIsDesk: boolean; score: string | null;
+}
+
+/** One-line score summary from the committed score file (mainnet: data/calls/; devnet rehearsals: data/rehearsal/devnet-<block>/). */
+function scoreOf(cluster: Cluster, blockId: string): string | null {
+  const f = join(process.cwd(), cluster === "mainnet" ? `data/calls/${blockId}.score.json` : `data/rehearsal/devnet-${blockId}/score.json`);
+  if (!existsSync(f)) return null;
+  const sc = JSON.parse(readFileSync(f, "utf8"));
+  if (!sc.items) return sc.status ?? null;
+  const called = sc.items.filter((i: any) => !i.nc && i.hit !== null);
+  const hits = called.filter((i: any) => i.hit).length;
+  const nc = sc.items.filter((i: any) => i.nc).length;
+  return `${called.length ? `${hits} hit / ${called.length - hits} miss` : "no call scored"}${nc ? ` · ${nc} NO CALL` : ""}${sc.rehearsal ? " (rehearsal, not counted)" : ""}`;
 }
 const iso = (t: number) => new Date(t * 1000).toISOString().replace(".000Z", "Z");
 
@@ -13,7 +27,9 @@ export async function ledger(): Promise<{ rows: LedgerEntry[]; errors: string[] 
   const rows: LedgerEntry[] = [], errors: string[] = [];
   for (const cluster of ["mainnet", "devnet"] as Cluster[]) {
     try {
-      for (const m of await deskMemos(cluster)) {
+      const memos = await deskMemos(cluster);
+      const signers = await Promise.all(memos.map((m) => getTx(m.signature, cluster).then(txSigner).catch(() => null)));
+      for (const [k, m] of memos.entries()) {
         let timing: string | null = null;
         if (m.parsed.kind === "call") {
           try {
@@ -25,6 +41,8 @@ export async function ledger(): Promise<{ rows: LedgerEntry[]; errors: string[] 
         rows.push({
           cluster, signature: m.signature, explorer: explorerTx(m.signature, cluster), slot: m.slot, blockTimeUtc: iso(m.blockTime),
           kind: m.parsed.kind, blockId: "blockId" in m.parsed ? m.parsed.blockId : null, memo: m.memo, timing,
+          signer: signers[k], signerIsDesk: signers[k] === DESK[cluster],
+          score: m.parsed.kind === "call" ? scoreOf(cluster, m.parsed.blockId) : null,
         });
       }
     } catch (e: any) { errors.push(`${cluster}: ${e.message}`); }

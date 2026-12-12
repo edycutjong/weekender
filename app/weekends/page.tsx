@@ -14,7 +14,7 @@ export default async function WeekendsPage({ searchParams }: { searchParams: Pro
         <h1 style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>Every weekend, read by the same rule</h1>
         <p className="hero-sub">Pick a weekend, or let the rule pick the two that hurt or flatter it most. The pens, the SOL-explained ghost, the call and the open are the frozen rule&apos;s own numbers. <Link href="/method">How the numbers are made →</Link></p>
       </section>
-      <Replay data={{ weekends: web.weekends, tickers: web.tickers, featured: web.featured, pools: web.pools }} initial={w} />
+      <Replay data={{ weekends: web.weekends, tickers: web.tickers, featured: web.featured, pools: web.pools }} initial={w} exclusions={bt.exclusions.perTicker} />
     </>
   );
 }
