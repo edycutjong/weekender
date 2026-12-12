@@ -38,11 +38,20 @@ describe("invariant 4: the sealed call IS the rule's call", () => {
 
 describe("seal.ts refusals (spawned; each refuses before any network call)", () => {
   const seal = (...a: string[]) => spawnSync("npx", ["tsx", "scripts/seal.ts", ...a], { encoding: "utf8", timeout: 60_000 });
-  it("refuses before the anchor", () => {
-    const r = seal("--block", "2026-W51", "--cluster", "devnet", "--dry-run");
+  it("refuses before the anchor (a block two weeks from now)", () => {
+    const d = new Date(Date.now() + 14 * 86400_000);
+    d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7));
+    const sunday = d.toISOString().slice(0, 10);
+    const r = seal("--block", isoWeekId(sunday), "--cluster", "devnet", "--dry-run");
     expect(r.status).not.toBe(0);
-    expect(r.stderr).toMatch(/the anchor 2026-12-20T22:00:00Z has not passed/);
+    expect(r.stderr).toContain(`the anchor ${sunday}T22:00:00Z has not passed`);
   });
+  it("a live seal refuses --no-fetch, a non-numeric wait, and < 10 minutes on mainnet; --force-new is refused on mainnet", () => {
+    expect(seal("--block", "2026-W49", "--cluster", "devnet", "--no-fetch").stderr).toMatch(/always fetches the inputs twice/);
+    expect(seal("--block", "2026-W49", "--cluster", "devnet", "--stability-wait-min", "abc").stderr).toMatch(/must be a number of minutes/);
+    expect(seal("--block", "2026-W49", "--cluster", "mainnet", "--stability-wait-min", "2").stderr).toMatch(/needs ≥ 10 minutes/);
+    expect(seal("--block", "2026-W49", "--cluster", "mainnet", "--force-new").stderr).toMatch(/--force-new is refused on mainnet/);
+  }, 60_000);
   it("refuses a replay on mainnet", () => {
     const r = seal("--block", "2026-W49", "--cluster", "mainnet", "--replay");
     expect(r.stderr).toMatch(/never sealed on mainnet/);

@@ -16,3 +16,11 @@ data/rehearsal/localnet-*/
 data/rehearsal/chain/localnet-*
 data/rehearsal/chain/ledger-localnet.json
 data/rehearsal/*/inputs.json.gz
+
+# seal attempts that never landed / in flight: kept locally, never published
+data/calls/*.unsent-*
+data/calls/*.void-*
+data/calls/*.pending.json
+data/rehearsal/*/*.unsent-*
+data/rehearsal/*/*.void-*
+data/rehearsal/*/seal.pending.json

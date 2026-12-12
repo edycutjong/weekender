@@ -14,9 +14,9 @@ import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { loadRule } from "../lib/ruleConstants.ts";
 import { loadPools, loadSol, topup } from "../lib/rawstore.ts";
 import { callFromSnapshot, toCallJson } from "../lib/callbuild.ts";
-import { makeSnapshot, snapshotBytes } from "../lib/snapshot.ts";
+import { makeSnapshot, snapshotBytes, readSnapshotGz } from "../lib/snapshot.ts";
 import { weekendsThrough } from "../lib/calendar.ts";
-import { callSha256, canonical, deskMemo, memoBody, parseMemo } from "../lib/canonical.ts";
+import { callSha256, canonical, deskMemo, memoBody, parseMemo, sha256Hex } from "../lib/canonical.ts";
 import { loadDesk, memosInTx, readLedger, recordTx, resolvePending, rpcUrl, sendMemo, signerFor, type Cluster, type SentMemo, type Signed } from "../lib/chain.ts";
 import { CoinGecko } from "../lib/cg.ts";
 import type { Ticker } from "../lib/tickers.ts";
@@ -33,6 +33,13 @@ const testFetch = flag("--test-fetch");
 if (testFetch && !dryRun) throw new Error("--test-fetch only runs with --dry-run");
 const doFetch = (!replay || testFetch) && !flag("--no-fetch");
 const waitMin = Number(opt("--stability-wait-min") ?? 10);
+const live = !replay && !testFetch;
+// Flag checks first (no clock, no network): a live seal always fetches twice, ≥ 10 minutes apart on mainnet.
+if (!Number.isFinite(waitMin) || waitMin < 0) throw new Error(`--stability-wait-min must be a number of minutes, got "${opt("--stability-wait-min")}"`);
+if (live && !doFetch) throw new Error("refusing: a live seal always fetches the inputs twice (--no-fetch is for --replay / --dry-run only)");
+if (live && cluster === "mainnet" && waitMin < 10) throw new Error("mainnet: the stability check needs ≥ 10 minutes between fetches");
+if (replay && cluster === "mainnet") throw new Error("a replay is never sealed on mainnet");
+if (flag("--force-new") && cluster === "mainnet") throw new Error("--force-new is refused on mainnet: one seal per block");
 const log = (...a: unknown[]) => console.log(...a);
 const iso = (s: number) => new Date(s * 1000).toISOString().replace(".000Z", "Z");
 
@@ -46,7 +53,6 @@ const lastAllowed = w.open - 90 * 60; // Mon 13:00 UTC on 14 Dec: the last allow
 log(`block ${blockId} · anchor ${iso(w.A)} · open ${iso(w.open)} · outcome hour ${iso(w.O)} · rule ${rule.hash8} · cluster ${cluster}${replay ? " · REPLAY" : ""}`);
 
 // ---- time gates (a live call only) ----
-const live = !replay && !testFetch;
 function assertTime(t: number) {
   if (!live) return;
   if (t < w.A) throw new Error(`refusing: the anchor ${iso(w.A)} has not passed (the [A − 1 h, A) candle is not closed)`);
@@ -54,11 +60,8 @@ function assertTime(t: number) {
 }
 assertTime(now);
 if (live) {
-  if (cluster === "mainnet" && waitMin < 10) throw new Error("mainnet: the stability check needs ≥ 10 minutes between fetches");
   if (now > w.A + c.laterInformationMin * 60) log(`NOTE: now is more than ${c.laterInformationMin} min after the anchor: this seal will be scored in the "later information" cohort.`);
 }
-if (replay && cluster === "mainnet") throw new Error("a replay is never sealed on mainnet");
-if (flag("--force-new") && cluster === "mainnet") throw new Error("--force-new is refused on mainnet: one seal per block");
 const forceNew = flag("--force-new");
 
 const dir = replay || cluster !== "mainnet" ? `data/rehearsal/${cluster}-${blockId}` : "data/calls";
@@ -67,16 +70,25 @@ const pendingFile = `${base}seal.pending.json`;
 const tickers = c.tickers as Ticker[];
 const fetchLogs: unknown[] = [];
 
-function finalize(sent: SentMemo, callSha: string, inputsSha: string): never {
+function finalize(sent: SentMemo, callSha: string, inputsSha: string, fetches: unknown[] = fetchLogs): never {
   const onChain = memosInTx(sent.tx);
   if (!onChain.includes(sent.memo)) throw new Error(`read-back mismatch: the transaction's memo is not the memo sent (${JSON.stringify(onChain)})`);
+  // The files on disk must be this memo's pre-images, whatever path led here (fresh send or a recovered pending).
+  const pm = parseMemo(sent.memo);
+  const fileSha = existsSync(`${base}call.json`) ? sha256Hex(readFileSync(`${base}call.json`)) : null;
+  const gzSha = existsSync(`${base}inputs.json.gz`) ? readSnapshotGz(readFileSync(`${base}inputs.json.gz`)).sha256 : null;
+  const callOnDisk = fileSha ? JSON.parse(readFileSync(`${base}call.json`, "utf8")) : null;
+  const why = pm.kind !== "call" ? "memo does not parse" : pm.blockId !== blockId ? `memo is for ${pm.blockId}` : pm.sha256 !== callSha ? "memo sha256 ≠ the call hash"
+    : fileSha !== callSha ? `${base}call.json is not the memo's pre-image` : gzSha !== inputsSha || callOnDisk?.inputsSha256 !== inputsSha ? `${base}inputs.json.gz is not the sealed input snapshot`
+    : sent.signer !== kp!.publicKey.toBase58() ? "signed by another key" : null;
+  if (why) throw new Error(`refusing to finalise ${sent.signature}: ${why}. The pending record is kept; nothing was deleted.`);
   const chainFile = recordTx(sent.signature, cluster, sent.tx);
   const seal = {
     blockId, cluster, replay, signature: sent.signature, slot: sent.slot, blockTime: sent.blockTime, blockTimeUtc: sent.blockTime ? iso(sent.blockTime) : null,
     signer: sent.signer, memo: sent.memo, bytes: sent.bytes, callSha256: callSha, inputsSha256: inputsSha, ruleSha256: rule.sha256,
     sealLagMin: sent.blockTime ? Math.round((sent.blockTime - w.A) / 60) : null, beforeOpen: sent.blockTime ? sent.blockTime < w.open : null,
     cohort: sent.blockTime && sent.blockTime > w.A + c.laterInformationMin * 60 ? "later-information" : "main",
-    explorer: sent.explorer, chainRecord: chainFile, fetches: fetchLogs,
+    explorer: sent.explorer, chainRecord: chainFile, fetches,
   };
   writeFileSync(`${base}seal.json`, JSON.stringify(seal, null, 1) + "\n");
   if (existsSync(pendingFile)) unlinkSync(pendingFile);
@@ -96,15 +108,19 @@ if (!dryRun) {
   conn = new Connection(rpcUrl(cluster), "confirmed");
   if (existsSync(`${base}seal.json`) && !forceNew) throw new Error(`${base}seal.json exists: this block is already sealed on ${cluster} (one seal per block)`);
   if (existsSync(pendingFile)) {
-    const p: Signed & { callSha256: string; inputsSha256: string } = JSON.parse(readFileSync(pendingFile, "utf8"));
+    const p: Signed & { callSha256: string; inputsSha256: string; fetches?: unknown[] } = JSON.parse(readFileSync(pendingFile, "utf8"));
+    if (p.cluster !== cluster || p.signer !== kp.publicKey.toBase58()) throw new Error(`refusing: ${pendingFile} belongs to ${p.cluster}/${p.signer}, not this run`);
+    log(`an earlier run signed ${p.signature.slice(0, 16)}… at ${p.signedAtUtc}: checking the chain (an "expired" verdict needs two reads ≥ 30 s apart) …`);
     const r = await resolvePending(conn, p);
-    log(`an earlier run signed ${p.signature.slice(0, 16)}… at ${p.signedAtUtc}: ${r.state}`);
-    if (r.state === "landed") { log("it landed: finalising that seal instead of signing again"); finalize(r.sent!, p.callSha256, p.inputsSha256); }
+    log(`  → ${r.state}`);
+    if (r.state === "landed") { log("it landed: finalising that seal instead of signing again"); finalize(r.sent!, p.callSha256, p.inputsSha256, p.fetches ?? []); }
     if (r.state === "unknown") throw new Error("refusing: that transaction can still land (its blockhash is valid). Wait 2 minutes and run the same command again.");
-    renameSync(pendingFile, `${base}seal.void-${p.signature.slice(0, 8)}.json`);
-    log(`it ${r.state === "failed" ? "failed on chain" : "expired without landing"}: recorded as void; a new seal may be signed`);
+    const tag = `void-${p.signature.slice(0, 8)}`;
+    for (const f of ["call.json", "inputs.json.gz"]) if (existsSync(`${base}${f}`)) renameSync(`${base}${f}`, `${base}${f.replace(".json", `.${tag}.json`)}`);
+    renameSync(pendingFile, `${base}seal.${tag}.json`);
+    log(`it ${r.state === "failed" ? "failed on chain" : "expired without landing"}: its pending record, call and inputs are kept as *.${tag}.*; a new seal may be signed`);
   }
-  const prior = (await readLedger(conn, kp.publicKey, 2)).filter((r) => !r.err && r.parsed?.kind === "call" && r.parsed.blockId === blockId && r.signer === kp!.publicKey.toBase58());
+  const prior = (await readLedger(conn, kp.publicKey, 20)).filter((r) => !r.err && r.parsed?.kind === "call" && r.parsed.blockId === blockId && r.signer === kp!.publicKey.toBase58());
   if (prior.length && !forceNew) throw new Error(`refusing: the desk already sealed ${blockId} on ${cluster}: ${prior.map((r) => r.signature).join(", ")}`);
   const bal = await conn.getBalance(kp.publicKey);
   log(`signer ${kp.publicKey.toBase58()} balance ${bal / LAMPORTS_PER_SOL} SOL on ${cluster} · no earlier seal of ${blockId} on chain`);
@@ -173,5 +189,5 @@ for (const f of ["call.json", "inputs.json.gz"]) if (existsSync(`${base}${f}`)) 
 writeFileSync(`${base}call.json`, canonical(call)); // the exact pre-image of the memo's sha256 field
 writeFileSync(`${base}inputs.json.gz`, run.bytes.gz);
 const callSha = callSha256(call);
-const sent = await sendMemo(conn!, kp!, memo, cluster, (s) => writeFileSync(pendingFile, JSON.stringify({ ...s, callSha256: callSha, inputsSha256: call.inputsSha256 }, null, 1) + "\n"));
+const sent = await sendMemo(conn!, kp!, memo, cluster, (s) => writeFileSync(pendingFile, JSON.stringify({ ...s, callSha256: callSha, inputsSha256: call.inputsSha256, fetches: fetchLogs }, null, 1) + "\n"));
 finalize(sent, callSha, call.inputsSha256);

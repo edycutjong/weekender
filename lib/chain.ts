@@ -15,6 +15,8 @@ export const LOCALNET_RPC = process.env.LOCALNET_RPC_URL ?? "http://127.0.0.1:18
 
 export interface Desk { mainnet: string; devnet: string; localnet?: string }
 export const loadDesk = (path = "desk.json"): Desk => JSON.parse(readFileSync(path, "utf8"));
+/** The desk address per cluster: localnet rehearsals sign with the devnet desk key. */
+export const deskAddrFor = (cluster: Cluster, desk: Desk = loadDesk()) => (cluster === "mainnet" ? desk.mainnet : desk.devnet);
 
 export function rpcUrl(cluster: Cluster): string {
   const env = process.env.SOLANA_RPC_URL;
@@ -83,17 +85,28 @@ async function fetchSent(conn: Connection, signature: string, text: string, byte
 }
 
 /**
- * Settle a pending (signed, maybe broadcast) memo: "landed" (returns the SentMemo), "failed" (landed with an error), "expired" (not found and
- * its blockhash can no longer land: safe to sign again), or "unknown" (not found yet but the blockhash is still valid: wait, never re-sign).
+ * Settle a pending (signed, maybe broadcast) memo: "landed" (returns the SentMemo), "failed" (landed with an error), "expired" (not found in two
+ * reads ≥ 30 s apart and the finalized block height is > 150 past its lastValidBlockHeight: it can never land, safe to sign again), or
+ * "unknown" (anything else: wait, never re-sign).
  */
-export async function resolvePending(conn: Connection, p: Signed): Promise<{ state: "landed" | "failed" | "expired" | "unknown"; sent?: SentMemo; err?: unknown }> {
-  const st = (await conn.getSignatureStatuses([p.signature], { searchTransactionHistory: true })).value[0];
-  if (st && st.err) return { state: "failed", err: st.err };
-  if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) {
-    return { state: "landed", sent: await fetchSent(conn, p.signature, p.memo, Buffer.byteLength(p.memo, "utf8"), p.signer, p.cluster) };
-  }
-  const height = await conn.getBlockHeight("confirmed");
-  return { state: height > p.lastValidBlockHeight ? "expired" : "unknown" };
+export async function resolvePending(conn: Connection, p: Signed, opts: { recheckMs?: number; heightMargin?: number } = {}): Promise<{ state: "landed" | "failed" | "expired" | "unknown"; sent?: SentMemo; err?: unknown }> {
+  const { recheckMs = 30_000, heightMargin = 150 } = opts;
+  const read = async () => {
+    const st = (await conn.getSignatureStatuses([p.signature], { searchTransactionHistory: true })).value[0];
+    if (st && st.err) return { state: "failed" as const, err: st.err };
+    if (st && (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized")) {
+      return { state: "landed" as const, sent: await fetchSent(conn, p.signature, p.memo, Buffer.byteLength(p.memo, "utf8"), p.signer, p.cluster) };
+    }
+    return st ? { state: "unknown" as const } : null; // seen but not yet confirmed → unknown; not seen → maybe expired
+  };
+  const first = await read();
+  if (first) return first;
+  if ((await conn.getBlockHeight("finalized")) <= p.lastValidBlockHeight + heightMargin) return { state: "unknown" };
+  // "expired" voids a signature, so it needs a second null read after a pause: a lagging RPC must not turn a landed seal into a second one.
+  await new Promise((r) => setTimeout(r, recheckMs));
+  const second = await read();
+  if (second) return second;
+  return { state: (await conn.getBlockHeight("finalized")) > p.lastValidBlockHeight + heightMargin ? "expired" : "unknown" };
 }
 
 /** data/chain/<cluster>-<sig>.json: the raw getTransaction JSON, the browser verifier's input (localnet rehearsals: data/rehearsal/chain/). */

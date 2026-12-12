@@ -4,7 +4,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { loadRule } from "../lib/ruleConstants.ts";
-import { loadDesk, readLedger, rpcUrl, type Cluster } from "../lib/chain.ts";
+import { deskAddrFor, loadDesk, readLedger, rpcUrl, type Cluster } from "../lib/chain.ts";
 import { checkSeal, standings } from "../lib/score.ts";
 import { weekendsThrough } from "../lib/calendar.ts";
 
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const cluster = ((args.includes("--cluster") ? args[args.indexOf("--cluster") + 1] : "devnet") as Cluster);
 const c = loadRule().constants;
 const desk = loadDesk();
-const addr = cluster === "mainnet" ? desk.mainnet : cluster === "devnet" ? desk.devnet : (desk.localnet ?? desk.devnet);
+const addr = deskAddrFor(cluster, desk);
 const rows = await readLedger(new Connection(rpcUrl(cluster), "confirmed"), new PublicKey(addr));
 const out = rows.map((r) => {
   const p = r.parsed;

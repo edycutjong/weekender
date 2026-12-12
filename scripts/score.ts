@@ -11,7 +11,7 @@ import { weekendsThrough } from "../lib/calendar.ts";
 import { readSnapshotGz } from "../lib/snapshot.ts";
 import { parseMemo, type CallJson } from "../lib/canonical.ts";
 import { PublicKey } from "@solana/web3.js";
-import { loadDesk, memosInTx, readLedger, recordTx, rpcUrl, type Cluster } from "../lib/chain.ts";
+import { deskAddrFor, loadDesk, memosInTx, readLedger, recordTx, rpcUrl, type Cluster } from "../lib/chain.ts";
 import { checkJson, checkSeal, scoreMemo, standings, type Outcome } from "../lib/score.ts";
 import { outcomeSide } from "../lib/quality.ts";
 import { CoinGecko } from "../lib/cg.ts";
@@ -48,7 +48,7 @@ if (memo.kind !== "call") throw new Error(`no parseable wd1 call memo in ${sig}:
 if (memo.blockId !== blockId) throw new Error(`memo is for ${memo.blockId}, not ${blockId}`);
 // The desk must have signed it, and it must be the desk's FIRST valid seal of this block (later ones are duplicates, never scored).
 const desk = loadDesk();
-const deskAddr = cluster === "mainnet" ? desk.mainnet : desk.devnet; // localnet rehearsals sign with the devnet desk key
+const deskAddr = deskAddrFor(cluster, desk);
 const k0: any = (tx.transaction.message as any).staticAccountKeys?.[0] ?? (tx.transaction.message as any).accountKeys?.[0];
 const signer = typeof k0 === "string" ? k0 : k0?.toBase58();
 if (signer !== deskAddr) throw new Error(`refusing: ${sig} was signed by ${signer}, not the ${cluster} desk ${deskAddr}`);

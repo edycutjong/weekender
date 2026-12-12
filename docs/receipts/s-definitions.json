@@ -1,8 +1,10 @@
 {
- "ranAtUtc": "2026-12-12T03:28:18.741Z",
+ "ranAtUtc": "2026-12-12T03:38:53.231Z",
  "rule": "7c8c05db",
  "tickerWeekendsCompared": 435,
  "sDiffers": 0,
  "availabilityDiffers": 0,
+ "pAWithA": "P(A) from the stitch at A vs at the next anchor",
+ "pADiffers": 0,
  "examples": []
 }
