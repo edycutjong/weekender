@@ -89,11 +89,11 @@ export default function Verify({ receipts }: { receipts: Receipt[] }) {
     <div className="verify">
       {receipts.map((rc) => {
         const s = st[rc.id];
-        const verdict = s && !s.running && !s.error ? (s.checks.every((c) => c.ok !== false) ? "MATCH" : "MISMATCH") : null;
+        const verdict = s && !s.running && !s.error ? (s.checks.every((c) => c.ok !== false) ? (rc.replay ? "MATCH · LATE REHEARSAL" : "MATCH") : "MISMATCH") : null;
         return (
           <div className="v-item" key={rc.id}>
             <div>
-              <div className="v-title">{rc.title} {verdict && <span className={`stamp stamp-sm ${verdict === "MATCH" ? "st-hit" : "st-miss"} stamp-in`}>{verdict}</span>}</div>
+              <div className="v-title">{rc.title} {verdict && <span className={`stamp stamp-sm ${verdict === "MISMATCH" ? "st-miss" : rc.replay ? "st-replay" : "st-hit"} stamp-in`}>{verdict}</span>}</div>
               <div className="muted" style={{ fontSize: 16 }}>{rc.note}</div>
               <div className="v-memo">{rc.cluster.toUpperCase()} · {rc.signature.slice(0, 20)}…</div>
               <div className="v-links"><a href={rc.explorer} rel="noopener" target="_blank">Open on Solana Explorer ↗</a><a href={rc.file} target="_blank">{rc.fileLabel} (the bytes hashed) ↗</a></div>

@@ -308,3 +308,16 @@ footer.foot p { margin: 0 0 6px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 code { overflow-wrap: anywhere; }
+
+/* interaction feedback (interaction-qa) */
+.brand .brand-mark { transition: color .15s ease; }
+.brand:hover .brand-mark { color: var(--before); }
+.lane-chart .playhead { transition: opacity .15s ease; }
+.lane-chart:hover .playhead, .lane-chart:focus-visible .playhead { opacity: .9; }
+.lane-chart:hover { background: rgba(31, 95, 139, 0.035); }
+details > summary { transition: color .15s ease; }
+details > summary:hover { color: var(--before); }
+.v-own input { transition: border-color .15s ease, box-shadow .15s ease; }
+.v-own input:hover { border-color: var(--ink); }
+.v-own input:focus { border-color: var(--ink); box-shadow: 0 0 0 2px var(--before); outline: none; }
+.chip:active, .tick:active, .btn:active { transform: translateY(1px) scale(0.99); }

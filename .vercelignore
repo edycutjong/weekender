@@ -1,0 +1,13 @@
+node_modules
+.next
+data/raw
+data/fixtures
+data/rehearsal/localnet-*
+data/rehearsal/chain
+data/rehearsal/*/inputs.json.gz
+data/kappa-inputs.csv.bak
+logs
+coverage
+.env
+.env.*
+!.env.example
