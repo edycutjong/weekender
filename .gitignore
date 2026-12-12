@@ -26,3 +26,9 @@ data/rehearsal/*/*.void-*
 data/rehearsal/*/seal.pending.json
 data/calls/*.seal.lock
 data/rehearsal/*/seal.lock
+
+# web
+public/raw/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
