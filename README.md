@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" alt="Weekend Desk icon" width="144">
+  <img src="docs/assets/icon-animated.svg" alt="Weekend Desk icon" width="144">
   <h1>Weekend Desk</h1>
   <p><em>The NYSE is closed, the tokens aren't. A call for Monday's open, made from weekend xStock trading, to be sealed on Solana before the bell and scored after it.</em></p>
   <img src="docs/assets/readme-hero-animated.svg" alt="Weekend Desk: the chart roll for 2026-W47 NVDAx, replayed by the frozen rule v1, not on chain. A steel-blue pen draws the weekend while the NYSE is shut, the call is fixed at Sunday's 22:00 UTC anchor, and after Monday's bell the pen runs vermilion to the open, stamped WRONG WAY · OUT OF BAND." width="100%">
@@ -19,6 +19,8 @@
   ![CoinGecko](https://img.shields.io/badge/Data_by-CoinGecko_API-8DC63F?style=flat)
   ![Tests](https://img.shields.io/badge/tests-164_passing-2ea44f?style=flat)
   [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+  [![CI](https://github.com/edycutjong/weekender/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/weekender/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/weekender?sort=semver)](https://github.com/edycutjong/weekender/releases/latest)
 
 </div>
 
@@ -200,11 +202,24 @@ DESK_KEYPAIR=~/.config/weekender/desk-devnet.json   # devnet only; never inside 
 ## 🧪 Testing & CI
 
 ```bash
-pnpm test        # 164 tests
+pnpm lint
 pnpm typecheck
+pnpm test        # 164 tests
 pnpm verify      # offline, no network
 ```
-`.github/workflows/ci.yml` runs typecheck and tests on push; it is guarded to skip while the repository is private, so it starts running once the repo is public.
+
+GitHub Actions (`.github/workflows/`):
+
+| Workflow | What it does |
+|---|---|
+| `ci.yml` | lint, `tsc --noEmit`, unit tests, production build on every push and pull request |
+| `codeql.yml` | CodeQL static analysis for JavaScript/TypeScript |
+| `security.yml` | gitleaks over the full history, `pnpm audit` (high and above blocks), dependency review on pull requests |
+| `e2e.yml` | smoke test of the live site (pages return 200 with their key text) and Lighthouse CI budgets (`lighthouserc.json`) |
+| `release.yml` | [release-please](https://github.com/googleapis/release-please): Conventional Commits on `main` produce the next semantic version, `CHANGELOG.md` and the GitHub Release |
+| `deploy.yml` | deploys to Vercel production only when a release is published (or run by hand), then smoke-tests the live site |
+
+Dependabot keeps npm packages and Actions current. See [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) for the commit convention.
 
 ## 📁 Project Structure
 
