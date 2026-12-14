@@ -32,3 +32,6 @@ public/raw/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+
+# Lighthouse
+.lighthouseci/

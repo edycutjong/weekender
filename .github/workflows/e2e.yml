@@ -1,0 +1,39 @@
+name: e2e
+# Black-box checks against the LIVE site (https://weekender.edycu.dev). No secrets needed.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: live smoke (200 + key text)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/smoke.sh https://weekender.edycu.dev
+
+  lighthouse:
+    name: lighthouse ci (budgets in lighthouserc.json)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # scoped @lhci/cli from devDependencies; never bare `npx lhci` (a squatted package of that name exists)
+      - run: pnpm exec lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          if-no-files-found: ignore

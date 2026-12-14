@@ -1,0 +1,26 @@
+name: release
+# Conventional Commits on main -> release-please opens/updates a release PR (version bump + CHANGELOG.md).
+# Merging that PR tags vX.Y.Z and publishes the GitHub Release; then deploy.yml is dispatched for the tag.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: rp
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      # Releases created with GITHUB_TOKEN do not fire `release: published`, so dispatch the deploy explicitly.
+      - name: Deploy the new release
+        if: ${{ steps.rp.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "${{ steps.rp.outputs.tag_name }}"

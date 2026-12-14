@@ -3,20 +3,29 @@ on:
   push:
     branches: [main]
   pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
-  test:
-    # Dormant while the repo is private (private-repo Actions minutes are not spent); runs once the repo is public.
-    if: ${{ !github.event.repository.private }}
+  quality:
+    name: lint, typecheck, test, build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - uses: pnpm/action-setup@v4   # version comes from "packageManager" in package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm test
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
