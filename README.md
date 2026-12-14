@@ -9,9 +9,13 @@
   <br/>
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://weekender.edycu.dev)
-  [![Built for Long Tail](https://img.shields.io/badge/Superteam_Earn-Long_Tail_×_CoinGecko-8b5cf6?style=for-the-badge)](https://superteam.fun/earn/hackathon/long-tail/)
+  [![Demo Video](https://img.shields.io/badge/▶_Demo-Video_(3_min)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Vjt2CrfEWnM)
   [![Pitch deck](https://img.shields.io/badge/Pitch_deck-11_sheets-1F5F8B?style=for-the-badge)](https://weekender.edycu.dev/pitch)
   [![Judge's guide](https://img.shields.io/badge/Judge's_guide-60--second_check-14201F?style=for-the-badge)](https://weekender.edycu.dev/judge)
+  [![X Post](https://img.shields.io/badge/𝕏_Launch-Post-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2132428099434524715)
+  [![dev.to](https://img.shields.io/badge/DEV-Write--up-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/my-pre-registered-rule-for-mondays-open-cant-beat-no-move-i-sealed-this-weeks-call-on-solana-1efg)
+  [![Built for Long Tail](https://img.shields.io/badge/Superteam_Earn-Long_Tail_×_CoinGecko-8b5cf6?style=for-the-badge)](https://superteam.fun/earn/hackathon/long-tail/)
+  [![Track](https://img.shields.io/badge/🏁_Track-Analytics%2C_Data_%26_Media-b45309?style=for-the-badge)](https://superteam.fun/earn/hackathon/long-tail/)
 
   <br/>
 
