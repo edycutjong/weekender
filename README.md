@@ -19,7 +19,7 @@
   ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
   ![Solana](https://img.shields.io/badge/Solana-Memo_program-14F195?style=flat&logo=solana&logoColor=black)
   ![CoinGecko](https://img.shields.io/badge/Data_by-CoinGecko_API-8DC63F?style=flat)
-  ![Tests](https://img.shields.io/badge/tests-164_passing-2ea44f?style=flat)
+  ![Tests](https://img.shields.io/badge/tests-177_passing-2ea44f?style=flat)
   [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
   [![CI](https://github.com/edycutjong/weekender/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/weekender/actions/workflows/ci.yml)
   [![Release](https://img.shields.io/github/v/release/edycutjong/weekender?sort=semver)](https://github.com/edycutjong/weekender/releases/latest)
@@ -68,7 +68,7 @@ Full flow in Mermaid: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 | Layer | Choice |
 |---|---|
-| Language / tests | TypeScript (Node ≥ 22), pnpm, Vitest (164 tests in 19 files) |
+| Language / tests | TypeScript (Node ≥ 22), pnpm, Vitest (177 tests in 20 files) |
 | Web | Next.js 15 App Router, hand-written CSS, Big Shoulders + IBM Plex; deployed on Vercel at [weekender.edycu.dev](https://weekender.edycu.dev) |
 | Data | CoinGecko Pro API (server-side only) |
 | Chain | Solana Memo program, `@solana/web3.js`, Wallet Standard for "Seal mine" |
@@ -132,7 +132,7 @@ The six rows in the table are **devnet**. One mainnet Memo exists: the live 2026
 
 | Check | Result | Reproduce |
 |---|---|---|
-| Unit + integration tests | 164 passed, 19 files | `pnpm test` ([`docs/receipts/tests-2026-12-12.txt`](docs/receipts/tests-2026-12-12.txt)) |
+| Unit + integration tests | 177 passed, 20 files | `pnpm test` ([`docs/receipts/tests-2026-12-14.txt`](docs/receipts/tests-2026-12-14.txt)) |
 | Typecheck | clean (exit 0) | `pnpm typecheck` (same receipt) |
 | Backtest from the committed fixture | byte-identical `data/backtest.json`, 25.2 s | `pnpm backtest` |
 | Offline verify, no network | 28/28 checks | `pnpm verify` |
@@ -206,7 +206,7 @@ DESK_KEYPAIR=~/.config/weekender/desk-devnet.json   # devnet only; never inside 
 ```bash
 pnpm lint
 pnpm typecheck
-pnpm test        # 164 tests
+pnpm test        # 177 tests
 pnpm verify      # offline, no network
 ```
 
