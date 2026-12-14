@@ -1,5 +1,5 @@
 // Submission readiness gate: every check is a command with a yes/no answer; exit 1 on any FAIL. Run from build/ (the repo root).
-//   tsx scripts/check_submission_readiness.ts [--live https://weekend-desk.vercel.app] [--links ../submission/links.md] [--video path/to/demo.mp4]
+//   tsx scripts/check_submission_readiness.ts [--live https://weekender.edycu.dev] [--links ../submission/links.md] [--video path/to/demo.mp4]
 // Checks: judge docs exist and carry no placeholders · README links a MAINNET transaction (not only devnet) · "Data by CoinGecko API" on the
 // README and in the page shell · no key-shaped string in any tracked file · .env.example present and empty · 2–4 README images · demo video ≤ 3:00
 // (ffprobe) and a hosted video URL · no hard-coded N / ticker count that disagrees with data/backtest.json · no workflow-internal strings in judge

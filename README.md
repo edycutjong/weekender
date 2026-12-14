@@ -8,7 +8,7 @@
 
   <br/>
 
-  [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://weekend-desk.vercel.app)
+  [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://weekender.edycu.dev)
   [![Built for Long Tail](https://img.shields.io/badge/Superteam_Earn-Long_Tail_×_CoinGecko-8b5cf6?style=for-the-badge)](https://superteam.fun/earn/hackathon/long-tail/)
 
   <br/>
@@ -27,10 +27,10 @@
 ## 📸 See it in Action
 
 <p align="center">
-  <a href="https://weekend-desk.vercel.app/weekends?w=2026-W47"><img src="docs/broll.gif" alt="The live /weekends page replaying 2026-W47 at its own replay speed (the weekend from Friday's close to two hours after the outcome hour in 2.6 seconds): two of the six pens (SPYx, QQQx) draw the weekend in steel blue while the NYSE is shut, pass the anchor where the call is fixed, and turn vermilion for the hour of Monday's bell; each lane then shows its call, its band and the open 30 minutes after the bell, both stamped WRONG WAY · OUT OF BAND." width="100%"></a>
+  <a href="https://weekender.edycu.dev/weekends?w=2026-W47"><img src="docs/broll.gif" alt="The live /weekends page replaying 2026-W47 at its own replay speed (the weekend from Friday's close to two hours after the outcome hour in 2.6 seconds): two of the six pens (SPYx, QQQx) draw the weekend in steel blue while the NYSE is shut, pass the anchor where the call is fixed, and turn vermilion for the hour of Monday's bell; each lane then shows its call, its band and the open 30 minutes after the bell, both stamped WRONG WAY · OUT OF BAND." width="100%"></a>
 </p>
 
-A real capture of the live site, played at the page's own replay speed (the weekend from Friday's close to two hours after the outcome hour, in 2.6 s, eased, with post-bell hours drawn 4× wider): [`/weekends?w=2026-W47`](https://weekend-desk.vercel.app/weekends?w=2026-W47), two of its six lanes (SPYx, QQQx). That weekend is the one the page's own "Largest model error" chip points to, picked by the rule, not by hand. It is a replay by the frozen rule v1 (not sealed at the time), and every call on it went the wrong way.
+A real capture of the live site, played at the page's own replay speed (the weekend from Friday's close to two hours after the outcome hour, in 2.6 s, eased, with post-bell hours drawn 4× wider): [`/weekends?w=2026-W47`](https://weekender.edycu.dev/weekends?w=2026-W47), two of its six lanes (SPYx, QQQx). That weekend is the one the page's own "Largest model error" chip points to, picked by the rule, not by hand. It is a replay by the frozen rule v1 (not sealed at the time), and every call on it went the wrong way.
 
 <p align="center">
   <img src="docs/screenshots/call-pending.png" alt="The front page on 2026-12-12: the call for Monday 14 Dec, stamped NOT YET SEALED with the countdown to the Sunday 22:00 UTC anchor and the NYSE bell; below it the NVDAx weekend split (+652 bps, of which +102 SOL and +550 the rest) and the in-sample return rate κ = 0.06 with its 95% interval [−0.67, 1.13]." width="100%">
@@ -65,7 +65,7 @@ Full flow in Mermaid: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 | Layer | Choice |
 |---|---|
 | Language / tests | TypeScript (Node ≥ 22), pnpm, Vitest (164 tests in 19 files) |
-| Web | Next.js 15 App Router, hand-written CSS, Big Shoulders + IBM Plex; deployed on Vercel at [weekend-desk.vercel.app](https://weekend-desk.vercel.app) |
+| Web | Next.js 15 App Router, hand-written CSS, Big Shoulders + IBM Plex; deployed on Vercel at [weekender.edycu.dev](https://weekender.edycu.dev) |
 | Data | CoinGecko Pro API (server-side only) |
 | Chain | Solana Memo program, `@solana/web3.js`, Wallet Standard for "Seal mine" |
 | State | none: files in git (`data/`), the chain is the ledger; no database, no AI in the product |
@@ -220,7 +220,7 @@ tests/             Vitest suites
 
 ## 📽️ Demo Materials
 
-Live site: [weekend-desk.vercel.app](https://weekend-desk.vercel.app) · walkthrough and what to click: [`DEMO.md`](DEMO.md). The demo video is not recorded yet; a link will be added here when it is.
+Live site: [weekender.edycu.dev](https://weekender.edycu.dev) · walkthrough and what to click: [`DEMO.md`](DEMO.md). The demo video is not recorded yet; a link will be added here when it is.
 
 ## 📄 License
 

@@ -137,7 +137,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
       <div style={{ display: "flex", padding: "8px 40px 0" }}><Trace w={w} tk={tk} width={1120} height={232} /></div>
       <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 40px", fontFamily: "BS", fontWeight: 600, fontSize: 24, letterSpacing: 2 }}>
         <span style={{ color: C.before }}>STEEL PEN · NYSE SHUT</span>
-        <span style={{ display: "flex", alignItems: "center", color: C.ink, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}><img src={MARK} width={30} height={30} style={{ marginRight: 10 }} alt="" />WEEKEND DESK<span style={{ fontFamily: "Mono", fontWeight: 500, fontSize: 19, letterSpacing: 0, color: C.muted, marginLeft: 12, marginTop: 6 }}>weekend-desk.vercel.app</span></span>
+        <span style={{ display: "flex", alignItems: "center", color: C.ink, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}><img src={MARK} width={30} height={30} style={{ marginRight: 10 }} alt="" />WEEKEND DESK<span style={{ fontFamily: "Mono", fontWeight: 500, fontSize: 19, letterSpacing: 0, color: C.muted, marginLeft: 12, marginTop: 6 }}>weekender.edycu.dev</span></span>
         <span style={{ color: C.after }}>VERMILION PEN · FROM THE BELL</span>
       </div>
       <div style={{ position: "absolute", left: 70, top: 316, display: "flex", background: "rgba(227,234,235,0.86)", border: `4px dashed ${hit === null ? C.muted : hit ? C.hit : C.after}`, color: hit === null ? C.muted : hit ? C.hit : C.after, padding: "4px 14px 1px", fontFamily: "BS", fontWeight: 800, fontSize: 26, transform: "rotate(-2deg)", letterSpacing: 2 }}>

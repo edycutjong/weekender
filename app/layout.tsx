@@ -10,7 +10,7 @@ const display = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", 
 const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-data", display: "swap" });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://weekend-desk.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://weekender.edycu.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
