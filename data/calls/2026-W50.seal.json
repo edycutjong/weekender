@@ -1,0 +1,38 @@
+{
+ "blockId": "2026-W50",
+ "cluster": "mainnet",
+ "replay": false,
+ "signature": "5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r",
+ "slot": 481216893,
+ "blockTime": 1797209807,
+ "blockTimeUtc": "2026-12-14T00:56:47Z",
+ "signer": "96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz",
+ "memo": "wd1|2026-W50|2026-12-13T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:9cc41b231e93f7b4ccc1d5a563b52ef1aaee88397889bede98a17130537bd4d6",
+ "bytes": 163,
+ "callSha256": "9cc41b231e93f7b4ccc1d5a563b52ef1aaee88397889bede98a17130537bd4d6",
+ "inputsSha256": "75fb1602d83369aeb074f13ae38573ac360d0245e5dcad605690f3c719e79065",
+ "ruleSha256": "7c8c05db6e059ee12a0d1c044f8e6e33a1d668681651add083a35a4e628c5602",
+ "sealLagMin": 177,
+ "beforeOpen": true,
+ "cohort": "later-information",
+ "explorer": "https://explorer.solana.com/tx/5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r",
+ "chainRecord": "data/chain/mainnet-5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r.json",
+ "fetches": [
+  {
+   "calls": 28,
+   "pools": 27,
+   "merged": 790,
+   "changed": 31,
+   "solPoints": 1002,
+   "at": "2026-12-14T00:45:18.283Z"
+  },
+  {
+   "calls": 28,
+   "pools": 27,
+   "merged": 0,
+   "changed": 0,
+   "solPoints": 1002,
+   "at": "2026-12-14T00:56:09.746Z"
+  }
+ ]
+}
