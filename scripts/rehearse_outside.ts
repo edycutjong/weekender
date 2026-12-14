@@ -2,7 +2,7 @@
 // transaction the web page builds (lib/outside.ts), the desk's address lists it, scripts/score_outside.ts scores it. The reader is funded by us
 // (devnet, ~0.002 SOL) and the result is labelled a rehearsal: it proves the code path, never an outside user.
 //   tsx scripts/rehearse_outside.ts --block 2026-W49 --picks SPYx:up,NVDAx:flat,TSLAx:down
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
@@ -17,7 +17,8 @@ const picks = (opt("--picks") ?? "SPYx:up,NVDAx:flat,TSLAx:down").split(",").map
 const conn = new Connection(rpcUrl("devnet"), "confirmed");
 const deskDevnet = new PublicKey(loadDesk().devnet);
 const keyPath = join(KEYDIR, "reader-devnet.json");
-if (!existsSync(keyPath)) { mkdirSync(KEYDIR, { recursive: true }); writeFileSync(keyPath, JSON.stringify([...Keypair.generate().secretKey]), { mode: 0o600 }); }
+mkdirSync(KEYDIR, { recursive: true });
+try { writeFileSync(keyPath, JSON.stringify([...Keypair.generate().secretKey]), { mode: 0o600, flag: "wx" }); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; }
 const reader = readKeypair(keyPath);
 console.log("reader (devnet throwaway):", reader.publicKey.toBase58());
 if ((await conn.getBalance(reader.publicKey)) < 200_000) {

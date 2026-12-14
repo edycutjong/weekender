@@ -2,7 +2,7 @@
 // Labelled everywhere as a record commitment, NOT a pre-open call. Human signs on mainnet:
 //   tsx scripts/record_memo.ts --cluster mainnet --keypair ~/.config/weekender/desk-mainnet.json --confirm-mainnet
 // Refuses when RULE.md or data/backtest.json differ from the committed files.
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { Connection, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { loadRule } from "../lib/ruleConstants.ts";
@@ -14,7 +14,7 @@ const opt = (k: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : undef
 const cluster = (opt("--cluster") ?? "devnet") as Cluster;
 const bt = opt("--backtest") ?? "data/backtest.json";
 if (!existsSync(bt)) throw new Error(`${bt} does not exist yet (P1c writes it)`);
-if (execSync(`git status --porcelain RULE.md ${bt}`).toString().trim()) throw new Error("RULE.md or the backtest file has uncommitted changes: commit first");
+if (execFileSync("git", ["status", "--porcelain", "--", "RULE.md", bt]).toString().trim()) throw new Error("RULE.md or the backtest file has uncommitted changes: commit first");
 const rule = loadRule();
 const memo = `${rule.constants.memo.recordPrefix}|${rule.sha256}|${sha256Hex(readFileSync(bt))}`;
 const kp = signerFor(cluster, { keypairPath: opt("--keypair"), confirmMainnet: args.includes("--confirm-mainnet"), desk: loadDesk() });

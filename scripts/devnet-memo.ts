@@ -4,7 +4,7 @@
 //  3. a second "visitor" wallet sends an outside-seal memo + a 0-lamport tag transfer to the desk (1,000 lamports if 0 is not listed)
 //  4. getSignaturesForAddress(desk) must list both, and its `memo` field must carry the FULL desk memo text
 // Raw getTransaction JSON is saved to data/chain/devnet-<sig>.json; the receipt to docs/receipts/devnet-k4.json.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
@@ -22,7 +22,7 @@ mkdirSync("docs/receipts", { recursive: true });
 
 const desk = loadKp("desk-devnet.json");
 const visitorFile = join(KEYDIR, "visitor-devnet.json");
-if (!existsSync(visitorFile)) writeFileSync(visitorFile, JSON.stringify([...Keypair.generate().secretKey]), { mode: 0o600 });
+try { writeFileSync(visitorFile, JSON.stringify([...Keypair.generate().secretKey]), { mode: 0o600, flag: "wx" }); } catch (e) { if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e; }
 const visitor = loadKp("visitor-devnet.json");
 const out: any = { ranAt: new Date().toISOString(), cluster: "devnet", rpc: RPC.replace(/api-key=[^&]+/, "api-key=***"), desk: desk.publicKey.toBase58(), visitor: visitor.publicKey.toBase58() };
 

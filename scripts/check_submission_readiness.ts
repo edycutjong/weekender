@@ -4,7 +4,7 @@
 // README and in the page shell · no key-shaped string in any tracked file · .env.example present and empty · 2–4 README images · demo video ≤ 3:00
 // (ffprobe) and a hosted video URL · no hard-coded N / ticker count that disagrees with data/backtest.json · no workflow-internal strings in judge
 // copy · tracked-file names are judge-safe · the live URL answers on every route.
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
@@ -51,7 +51,7 @@ const KEYS: [string, RegExp][] = [
 const keyHits: string[] = [];
 for (const f of tracked) {
   if (f === SELF || /\.(png|jpe?g|gif|mp4|gz|woff2?|ico|lock)$|pnpm-lock/.test(f)) continue;
-  let s: string; try { if (statSync(f).size > 3_000_000) continue; s = readFileSync(f, "utf8"); } catch { continue; }
+  let s: string; try { const buf = readFileSync(f); if (buf.length > 3_000_000) continue; s = buf.toString("utf8"); } catch { continue; }
   for (const [name, re] of KEYS) if (re.test(s)) keyHits.push(`${f} (${name})`);
 }
 add("no key-shaped string in any tracked file", keyHits.length === 0, keyHits.length ? keyHits.slice(0, 5).join("; ") : `${tracked.length} tracked files scanned`);

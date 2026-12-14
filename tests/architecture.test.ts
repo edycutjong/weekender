@@ -4,7 +4,7 @@
 //   path#symbol      the file contains `symbol` as a whole word
 //   path~literal     the file contains the literal (%20 = space, %22 = ")
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { closeSync, existsSync, fstatSync, openSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const HTML = readFileSync("docs/architecture.html", "utf8");
@@ -46,10 +46,14 @@ function resolve(ref: string): string | null {
   const hash = ref.indexOf("#"), tilde = ref.indexOf("~");
   const cut = [hash, tilde].filter((i) => i > 0).sort((a, b) => a - b)[0] ?? ref.length;
   const path = ref.slice(0, cut);
-  if (!existsSync(path)) return `${path}: no such file or directory`;
-  if (cut === ref.length) return null;
-  if (statSync(path).isDirectory()) return `${path}: is a directory, cannot hold ${ref.slice(cut)}`;
-  const body = readFileSync(path, "utf8");
+  let fd: number;
+  try { fd = openSync(path, "r"); } catch { return `${path}: no such file or directory`; }
+  let body: string;
+  try {
+    if (cut === ref.length) return null;
+    if (fstatSync(fd).isDirectory()) return `${path}: is a directory, cannot hold ${ref.slice(cut)}`;
+    body = readFileSync(fd, "utf8");
+  } finally { closeSync(fd); }
   if (ref[cut] === "#") {
     const sym = ref.slice(cut + 1);
     return new RegExp(`\\b${sym.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(body) ? null : `${path}: symbol ${sym} not found`;
