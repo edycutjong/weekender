@@ -1,0 +1,40 @@
+{
+ "cluster": "mainnet",
+ "desk": "96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz",
+ "readAtUtc": "2026-12-14T03:41:21.272Z",
+ "rows": [
+  {
+   "signature": "5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r",
+   "slot": 481216893,
+   "blockTimeUtc": "2026-12-14T00:56:47.000Z",
+   "blockTime": 1797209807,
+   "signer": "96PXSTamCUNhHbmjdvkW8fdKgzS7qEZ8RecQfQFaQjEz",
+   "failed": false,
+   "kind": "call",
+   "blockId": "2026-W50",
+   "memo": "wd1|2026-W50|2026-12-13T22:00Z|7c8c05db|SPYx:NC,QQQx:NC,NVDAx:NC,TSLAx:NC,AAPLx:NC,CRCLx:NC|sha256:9cc41b231e93f7b4ccc1d5a563b52ef1aaee88397889bede98a17130537bd4d6",
+   "check": {
+    "accepted": true,
+    "late": false,
+    "malformed": false,
+    "cohort": "later-information",
+    "sealLagMin": 177,
+    "why": null
+   },
+   "standing": "counted"
+  },
+  {
+   "signature": "3WBZaMK6zMWSmcfkWDaszKuUo9XzSDWtwkr2kxJt6t8jB7iEJdJ1ERuEibBqsFnRYC7HRycbj4hq6QQrbErFhJp6",
+   "slot": 480457646,
+   "blockTimeUtc": "2026-12-12T03:41:22.000Z",
+   "blockTime": 1797046882,
+   "signer": null,
+   "failed": false,
+   "kind": "no-wd1-memo",
+   "blockId": null,
+   "memo": null,
+   "check": null,
+   "standing": "not-counted"
+  }
+ ]
+}
