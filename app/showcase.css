@@ -1,0 +1,72 @@
+/* Shared by /pitch and /judge: the live seal card, the floor strips and the terminal. Tokens only from globals.css :root. */
+
+/* ------------------------------------------------------------------ live seal card */
+.sc-seal { border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 88%, white); padding: 16px 18px 18px; display: grid; gap: 10px; position: relative; align-self: start; min-width: 0; }
+.sc-seal::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--rule); pointer-events: none; }
+.sc-seal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: relative; }
+.sc-seal-net { font-size: 16px; color: var(--muted); }
+.sc-seal-rows { margin: 0; display: grid; gap: 0; position: relative; }
+.sc-seal-rows div { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 16px; border-bottom: 1px dotted var(--rule-2); padding: 5px 0; }
+.sc-seal-rows dt { font-family: var(--font-display), sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.sc-seal-rows dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.sc-seal-link { justify-self: start; position: relative; }
+.sc-seal-note { margin: 0; font-size: 16px; }
+
+/* ------------------------------------------------------------------ floor strips: the live call, ticker by ticker */
+.sc-floors { border: 2px solid var(--ink); background: color-mix(in srgb, var(--bg) 92%, white); min-width: 0; }
+.sc-fl-row { display: grid; grid-template-columns: 6.2em minmax(13em, 1fr) minmax(0, 2.1fr) minmax(9.5em, .8fr); gap: 16px; align-items: center; padding: 7px 14px; border-bottom: 1px solid var(--rule); }
+.sc-fl-head { font-family: var(--font-display), sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 16px; color: var(--muted); border-bottom: 2px solid var(--ink); padding-top: 9px; padding-bottom: 9px; }
+.sc-fl-axis { text-transform: none; letter-spacing: 0; font-size: 16px; margin-left: 6px; }
+.sc-fl-tk { font-size: 24px; line-height: 1; text-transform: none; letter-spacing: .02em; }
+.sc-fl-split { font-size: 16px; white-space: nowrap; }
+.sc-sol { color: var(--before); }
+.sc-rest { color: var(--ink); }
+.sc-fl-cell { display: grid; gap: 3px; min-width: 0; }
+.sc-fl-track {
+  position: relative; height: 26px; border-left: 1px solid var(--rule-2); border-right: 1px solid var(--rule-2);
+  background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--rule) calc(10% - 1px) 10%);
+}
+.sc-fl-floor { position: absolute; top: 3px; bottom: 3px; background: var(--floor); border: 1.5px dashed var(--muted); transform-origin: 50% 50%; transition: transform .7s cubic-bezier(.2, .8, .2, 1) calc(var(--j, 0) * 90ms); }
+.sc-fl-zero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--ink); }
+.sc-fl-dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--before); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--before); transition: transform .45s cubic-bezier(.2, 1.6, .4, 1) calc(var(--j, 0) * 90ms + 450ms), opacity .2s ease calc(var(--j, 0) * 90ms + 450ms); }
+.sc-fl-open { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; background: var(--after); }
+.sc-fl-read { font-size: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-fl-verdict { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sc-fl-S { color: var(--after); font-size: 18px; }
+.sc-fl-key { margin: 0; padding: 8px 14px; font-size: 16px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.sc-k-floor, .sc-k-dot, .sc-k-open { display: inline-block; vertical-align: middle; }
+.sc-k-floor { width: 26px; height: 14px; background: var(--floor); border: 1.5px dashed var(--muted); }
+.sc-k-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--before); margin-left: 8px; }
+.sc-k-open { width: 4px; height: 16px; background: var(--after); margin-left: 8px; }
+@media screen { [data-arm]:not([data-on]) .sc-fl-floor { transform: scaleX(0); } }
+@media screen { [data-arm]:not([data-on]) .sc-fl-dot { transform: scale(0); opacity: 0; } }
+@media screen and (max-width: 860px) {
+  .sc-fl-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 12px; }
+  .sc-fl-head { display: none; }
+  .sc-fl-split { grid-column: 1 / -1; order: 3; white-space: normal; }
+  .sc-fl-cell { grid-column: 1 / -1; order: 4; }
+  .sc-fl-verdict { order: 2; justify-content: flex-end; }
+}
+
+/* ------------------------------------------------------------------ terminal (an instrument read-out: ink panel, paper type) */
+.tm { border: 2px solid var(--ink); background: var(--ink); color: color-mix(in srgb, var(--bg) 92%, white); min-width: 0; align-self: start; }
+.tm-bar { display: flex; gap: 12px; align-items: center; padding: 7px 12px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 70%, var(--rule-2)); font-family: var(--font-data), monospace; font-size: 16px; color: var(--rule); }
+.tm-dots { display: inline-flex; gap: 6px; }
+.tm-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: color-mix(in srgb, var(--ink) 60%, var(--rule-2)); }
+.tm-dots i:first-child { background: var(--before); }
+.tm-dots i:nth-child(2) { background: var(--after); }
+.tm-body { margin: 0; padding: 14px 16px 16px; font-family: var(--font-data), monospace; font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; font-variant-numeric: tabular-nums; }
+.tm-body:focus-visible { outline: 2px solid var(--bg); outline-offset: -4px; }
+.tm-ps { color: color-mix(in srgb, var(--before) 40%, white); user-select: none; }
+.tm-cmd { color: color-mix(in srgb, var(--bg) 70%, white); }
+.tm-hash, .tm-plain { color: color-mix(in srgb, var(--bg) 92%, white); }
+.tm-pass { color: color-mix(in srgb, var(--hit) 38%, white); }
+.tm-fail { color: color-mix(in srgb, var(--after) 45%, white); }
+.tm-dim { color: var(--rule); }
+.tm-rest { visibility: hidden; }
+.tm-caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 1px; vertical-align: -0.18em; background: color-mix(in srgb, var(--bg) 92%, white); }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-caret { animation: tmBlink 1s steps(1) infinite; }
+  @keyframes tmBlink { 50% { opacity: 0; } }
+}
+@media print { .tm-rest { visibility: visible; } .tm-caret { display: none; } }

@@ -54,6 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <h3>Not advice</h3>
               <p>A pre-registered statistic with a public record. &ldquo;SOL-explained&rdquo; is a regression share, not causation. Read the <Link href="/method">method</Link>.</p>
             </div>
+            <div>
+              <h3>For judges</h3>
+              <p><Link href="/judge">The judge&apos;s guide</Link>: a 60-second check, each criterion mapped to evidence. <Link href="/pitch">The pitch deck</Link>, eleven sheets. <a href="https://github.com/edycutjong/weekender" rel="noopener">Source on GitHub</a>.</p>
+            </div>
           </div>
         </footer>
       </body>

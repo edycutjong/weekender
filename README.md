@@ -10,6 +10,8 @@
 
   [![Live Demo](https://img.shields.io/badge/🚀_Live-Demo-06b6d4?style=for-the-badge)](https://weekender.edycu.dev)
   [![Built for Long Tail](https://img.shields.io/badge/Superteam_Earn-Long_Tail_×_CoinGecko-8b5cf6?style=for-the-badge)](https://superteam.fun/earn/hackathon/long-tail/)
+  [![Pitch deck](https://img.shields.io/badge/Pitch_deck-11_sheets-1F5F8B?style=for-the-badge)](https://weekender.edycu.dev/pitch)
+  [![Judge's guide](https://img.shields.io/badge/Judge's_guide-60--second_check-14201F?style=for-the-badge)](https://weekender.edycu.dev/judge)
 
   <br/>
 
