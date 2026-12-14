@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0](https://github.com/edycutjong/weekender/compare/weekender-v0.1.0...weekender-v1.0.0) (2026-12-14)
+## [1.0.0](https://github.com/edycutjong/weekender/releases/tag/v1.0.0) (2026-12-14)
 
 
 ### Features
