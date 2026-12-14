@@ -4,7 +4,7 @@
   <p><em>The NYSE is closed, the tokens aren't. A call for Monday's open, made from weekend xStock trading, to be sealed on Solana before the bell and scored after it.</em></p>
   <img src="docs/assets/readme-hero-animated.svg" alt="Weekend Desk: the chart roll for 2026-W47 NVDAx, replayed by the frozen rule v1, not on chain. A steel-blue pen draws the weekend while the NYSE is shut, the call is fixed at Sunday's 22:00 UTC anchor, and after Monday's bell the pen runs vermilion to the open, stamped WRONG WAY · OUT OF BAND." width="100%">
 
-  <p><strong>Status 2026-12-14:</strong> the frozen rule, the backtest record and a full seal-to-score rehearsal are on Solana <strong>devnet</strong>. The live 2026-W50 call is <strong>sealed on mainnet</strong> (Mon 14 Dec 00:56:47Z, before the NYSE open, cohort <em>later-information</em>) and <strong>every one of its six tickers is NO CALL</strong>: the rule refused small edges, so there is no direction to score. It is <strong>not scored yet</strong>; scoring happens after Monday's open. Every number below is printed by a script or log in this repo, or is marked as a manual check.</p>
+  <p><strong>Status 2026-12-14:</strong> the frozen rule, the backtest record and a full seal-to-score rehearsal are on Solana <strong>devnet</strong>. The live 2026-W50 call is <strong>sealed on mainnet</strong> (Mon 14 Dec 00:56:47Z, before the NYSE open, cohort <em>later-information</em>) and <strong>every one of its six tickers is NO CALL</strong>: the rule refused small edges, so there is no direction to score. It was <strong>scored after the bell</strong> (Mon 14 Dec 16:00Z, outcome hour 15:00Z, no substitution): six NO CALLs leave no direction to hit or miss, so the record is <strong>0 calls, 0 hits, 0 misses</strong>; the realized weekend-to-outcome moves are printed in <code>data/calls/2026-W50.score.json</code>. Every number below is printed by a script or log in this repo, or is marked as a manual check.</p>
 
   <br/>
 
@@ -122,7 +122,7 @@ The six rows in the table are **devnet**. One mainnet Memo exists: the live 2026
 
 | What | Signature | Slot | Block time (UTC) | Signer | Explorer |
 |---|---|---|---|---|---|
-| **MAINNET** 2026-W50 live call `wd1|2026-W50|…` (all six NC; cohort later-information; not scored yet) | `5FgHZJPkhz…T3Bk7r` | 481216893 | 2026-12-14 00:56:47Z | desk `96PX…QjEz` | [open](https://explorer.solana.com/tx/5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r) |
+| **MAINNET** 2026-W50 live call `wd1|2026-W50|…` (all six NC; cohort later-information; scored 2026-12-14 16:00Z: 0 calls) | `5FgHZJPkhz…T3Bk7r` | 481216893 | 2026-12-14 00:56:47Z | desk `96PX…QjEz` | [open](https://explorer.solana.com/tx/5FgHZJPkhzPVBPDmHPuip51LZb3AKSxRYgK5VGeQWFLj4dncrRENggobWTsyPwkKKZ6W78MZv5ikT4i3ZsT3Bk7r) |
 | desk K4 memo-size test (test values −999, rule hash 00000000, not a call) | `3J5dXBdCRP…zgGLvp` | 532132086 | 2026-12-12 03:44:34Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/3J5dXBdCRPMhQ2dp4r4nYzrPPXbCmvgfV9ChB79gZF6CqgRpfXxJ7uTiZGHtfaKdqboqaBryCjCkRFhpkzzgGLvp?cluster=devnet) |
 | tag transfer to the desk (K4, discovery check) | `5Z42YZW4iu…ejWxFX` | 532132095 | 2026-12-12 03:44:36Z | visitor `TAC2…qr2j` | [open](https://explorer.solana.com/tx/5Z42YZW4iuvBEsMBueVzkopWVbXmB4cG734qgScKNryLnC4R33Hp9zTVbXsxEMtx7DDin7UqSDiHdPZP6aejWxFX?cluster=devnet) |
 | rule pre-registration `wd1rule|7c8c05db…` | `45LnuLUF8E…NJ7D3B` | 532132136 | 2026-12-12 03:44:46Z | desk `Djh7…Q2gG` | [open](https://explorer.solana.com/tx/45LnuLUF8EofSoSzisQMXctAyq1BBgutwzvzB81rJvSmzTq1Knntmm4cKTHbYpqG8FBa7rP2LM4ZGi7WUENJ7D3B?cluster=devnet) |
@@ -161,7 +161,7 @@ The six rows in the table are **devnet**. One mainnet Memo exists: the live 2026
 2. "Explained by SOL" is a regression share, not causation.
 3. About 49 weekends per ticker is a small sample; the intervals are wide and κ's contains 0.
 4. The reserve gate uses the reserve at fetch time (survivorship): pools that died are in no weekend.
-5. Backtested weekends are replays by the frozen rule, not seals made at the time; only transactions that landed before an open carry SEALED. The one mainnet seal, 2026-W50, landed before the open but 177 minutes after the anchor, so it is in the later-information cohort, and its call is NO CALL on all six tickers; it is not scored yet.
+5. Backtested weekends are replays by the frozen rule, not seals made at the time; only transactions that landed before an open carry SEALED. The one mainnet seal, 2026-W50, landed before the open but 177 minutes after the anchor, so it is in the later-information cohort, and its call is NO CALL on all six tickers; it was scored after the bell (outcome hour 15:00Z): nothing to hit or miss, and the abstentions are published with the outcomes (SPYx −37.2, QQQx +60.3, NVDAx −35.8, TSLAx +321.1, AAPLx −23.5, CRCLx −143.9 bps).
 6. Thin pools can print large moves: NVDAx +2286 bps on the page's featured weekend is checked against CoinGecko's own `nvidia-xstock` coin (+2204 over the same hours), so it is an on-chain price move, not a NYSE one.
 
 ### What we got wrong
