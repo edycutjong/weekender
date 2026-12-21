@@ -35,16 +35,16 @@
     "lhci": "lhci autorun"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.17.0",
+    "@lhci/cli": "^0.18.0",
     "@next/eslint-plugin-next": "^15.5.29",
     "@types/node": "^22.20.8",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {
